@@ -1,0 +1,166 @@
+# Book Spotlight: Build Plan
+
+Build one phase at a time. At the end of each phase: run `tests.html`, check the list below, write any decisions in `docs/DECISIONS.md`, then stop and summarise for Brad. Do not start the next phase until he says go.
+
+Section numbers refer to `docs/SPEC.md`.
+
+---
+
+## Phase 0: Scaffold and connection test
+
+**Goal:** a running skeleton, and proof that the network calls work from GitHub Pages behind a school filter.
+
+- Create the file structure from `CLAUDE.md`, `index.html`, `config.js`, `storage.js`, `strings.js` and an empty `tests.html`.
+- Build the 1920 x 1080 scaled stage (7.1) with the `?grid=1` overlay showing slots, sign area and bottom bar.
+- Add demo CSVs in `/demo` that mirror the real sheet: at least 20 books across all genres and statuses, plus deliberate problems (a missing author, a misspelled genre, 4 genres, a duplicate, a blank status) and a Settings CSV in the real card layout.
+- Add a temporary `connection-test.html` that tries every network call in 5.2 and 6.1 and shows "Working" or "Blocked" for each.
+
+**Done when**
+
+- [ ] The stage scales correctly at 1920 x 1080, 1366 x 768 and a non-16:9 window.
+- [ ] `?grid=1` shows the layout regions.
+- [ ] The connection test runs from GitHub Pages. Report the results to Brad, including whether published-sheet CSV fetches work and whether the known tab gids survive "Make a copy".
+
+---
+
+## Phase 1: Reading the sheet
+
+**Goal:** the kiosk understands the sheet completely, with no visuals yet beyond a debug view.
+
+- `sheet.js`: link validation and key extraction, CSV fetching with known gids and discovery fallback, 5-minute polling, Refresh Now hook (5).
+- A robust CSV parser (quoted fields, commas and newlines inside quotes).
+- `books.js`: every rule in 4.1, with row numbers and column letters kept.
+- `settings.js`: label scanning, defaults, limits, clamping, Theme Calendar block, Tab Order fill-in (3.3, 4.2).
+- `flags.js`: detection for every sheet-based flag in section 10, with card text and cell references.
+- A temporary debug page listing parsed books, settings and flags.
+- `?demo=1` uses the demo CSVs.
+
+**Done when**
+
+- [ ] Every rule in sections 4.1 and 4.2 has a passing test.
+- [ ] Every sheet-based flag in section 10 is detected from the demo data, with the correct cell reference.
+- [ ] Settings labels with grey default text and line breaks are read correctly.
+- [ ] A real published sheet connects and parses.
+
+---
+
+## Phase 2: Shelves and the open book
+
+**Goal:** students can browse.
+
+- Render the scene placeholder, sign text (Banner Title), the 3 by 3 grid and the bottom bar (7.2, 7.3).
+- Spotlight page and genre tabs with basic composition from S and G (8.2, 8.3), without refresh or surprise picks yet.
+- Bottom bar: Spotlight, genres in Tab Order that have visible books, Surprise Me at the end, with hover and press spotlight effects.
+- Stand-in covers for every book (6.3) for now.
+- Open book view with dim backdrop, slide out and back, X and tap-outside close (7.4).
+- Idle Reset and Open Book Auto-Close (8.8).
+- Empty spots in empty slots with sayings (8.10), using simple placeholder art.
+- No sheet connected screen (5.3).
+
+**Done when**
+
+- [ ] Every genre tab shows only its books; tabs with no visible books are hidden.
+- [ ] Books never move position between pages; only the scenery changes.
+- [ ] Rapid tapping cannot open two books or break the view.
+- [ ] Idle timers return to the Spotlight page.
+
+---
+
+## Phase 3: Book lookup and summaries
+
+**Goal:** real covers, summaries and details.
+
+- `lookup.js`: Open Library, then Wikipedia and iTunes for covers, optional Google Books with auto-disable (6.1).
+- Sheet overrides, including the Google Drive link conversion (6.2).
+- Caching, concurrency limit and gentle pacing.
+- Summary cleaning, approval keys, rejection, and the visibility rule (4.3, 6.4).
+- Open book view shows real cover, summary, rating, pages and year when available.
+
+**Done when**
+
+- [ ] Typed Cover Link, Summary and Star Rating always win.
+- [ ] A book with an unapproved auto summary is not visible.
+- [ ] A changed summary needs re-approval.
+- [ ] Missing covers show the stand-in and raise No Cover Found.
+- [ ] Reloading the page does not repeat lookups for cached books.
+
+---
+
+## Phase 4: Teacher panel
+
+**Goal:** the librarian can set up and manage the kiosk without touching code.
+
+- Corner hold gesture, passcode keypad with lockout, Missing Passcode fallback (11.1).
+- Main screen with live counts, unseen badges, No sheet connected banner, switches (11.3).
+- Setup page: Template link, steps, paste and Connect, Check connections, Last synced, Disconnect (11.4).
+- Things to Check carousel with seen tracking and the combined summaries card (10, 11.5).
+- Summaries to Review carousel with check and X (11.6).
+- The owl and Owl Alert (11.2).
+- Sound switch and volume, Refresh Now, Clear New Ribbons.
+
+**Done when**
+
+- [ ] A brand-new kiosk can be connected from the panel alone.
+- [ ] Counts update live: approving drops the review count immediately; fixing the sheet drops the flag count on the next sync.
+- [ ] The owl appears only when something is unseen and Owl Alert is TRUE.
+- [ ] Switches survive a sheet sync and a page reload.
+
+---
+
+## Phase 5: Rotation, surprise picks and the extras
+
+**Goal:** the shelves stay fresh on their own.
+
+- Fairness tracking (8.6).
+- Surprise picks: periods aligned to midnight, chance roll, random slot, ribbon, the five arrival animations and the checkbox and Reduced Motion rules (8.4).
+- Shelf Refresh with all eligibility and timing rules, including the 15-second wait after a book closes and never swapping the last-closed book (8.5).
+- Pause Rotation with Pause Length and early un-pause (8.7).
+- The New ribbon with the fresh-kiosk rule and Clear New Ribbons (8.11).
+- Recommendations strip (8.9).
+- Surprise Me sweep and idle wiggle (8.8).
+
+**Done when**
+
+- [ ] With exactly 9 Spotlight + Shelf books and some Shelf Only books, the Spotlight page still refreshes.
+- [ ] A genre tab with 9 or fewer books never refreshes.
+- [ ] The surprise pick never changes mid-period and is never swapped out by Shelf Refresh.
+- [ ] Opening and closing books repeatedly delays refresh as specified.
+- [ ] Recommendations prefer books not on screen.
+- [ ] Tests cover the slot logic using a fake clock.
+
+---
+
+## Phase 6: Themes and scenes
+
+**Goal:** every room and season, ready for Brad's art.
+
+- Scenes registry for the No Theme scene, nine genre rooms and 13 seasonal scenes (9.4).
+- Theme resolution for Auto Theme, No Theme and Seasonal, re-checked at midnight and on sync (9.2).
+- Theme Overlap, Theme Off and Bad Date flags.
+- Genre room touches at random columns per row (9.3).
+- Empty spot styles and tap animations per scene, with the global cooldown and wiggle (8.10).
+- Placeholder art for everything, following `ASSETS.md`, built so dropping Brad's image files into `assets/scenes/` replaces the placeholders with no code changes.
+- Gentle ambient motion per scene, off under Reduced Motion.
+
+**Done when**
+
+- [ ] A `?date=YYYY-MM-DD` query parameter lets Brad preview any day's theme.
+- [ ] A `?scene=<id>` parameter previews any scene directly.
+- [ ] Theme resolution tests cover events beating seasons, shortest event winning, ties going to the later start, and ranges that cross New Year.
+- [ ] Adding a background image file replaces its placeholder automatically.
+
+---
+
+## Phase 7: Polish and handover
+
+- Sounds with graceful handling of missing files (13).
+- Reduced Motion and Text Size checked across every view.
+- Kiosk hardening and performance (14). Leave the kiosk running in demo mode for at least an hour to check for memory growth.
+- Remove `connection-test.html` and debug pages, or hide them behind `?debug=1`.
+- Write `README.md` for Brad: how to run locally, how to deploy to GitHub Pages, how to add art and sounds, and where to change wording (`strings.js`).
+- Final check of every section of SPEC.md, listing anything not implemented.
+
+**Done when**
+
+- [ ] Every SPEC section is implemented or listed as a known gap.
+- [ ] The app is deployed to GitHub Pages and the Kiosk link works.
