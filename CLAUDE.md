@@ -12,7 +12,7 @@ Project skills in `.claude/skills/`:
 
 - `phase-checkpoint`: run at the end of every phase.
 - `kiosk-qa`: hands-on touchscreen checks before finishing any phase that changes what people see.
-- `add-scene-art`: use when Brad supplies art or sounds.
+- `add-scene-art`: use when Brad supplies student art pieces, scans or sounds. It also records artist credits.
 - `deploy-pages`: publish to GitHub Pages, only when Brad asks.
 
 If the `frontend-design` plugin is installed, use it for visual polish only. The layout, slot positions, scenes and behaviour in `docs/SPEC.md` always win over its suggestions.
@@ -61,7 +61,9 @@ js/
   storage.js        localStorage wrapper with namespaced keys
   sound.js          sound playback, mute and volume
 assets/
-  scenes/           background art (placeholders until Brad supplies files)
+  scenes/           one folder per scene of student art pieces (see docs/ASSETS.md)
+  touches/          seasonal decoration pieces
+  credits.json      student artist credits
   sounds/           page-flip, whoosh (supplied by Brad)
   icons/            owl, ribbons, stand-in cover frame
 demo/

@@ -139,7 +139,9 @@ Section numbers refer to `docs/SPEC.md`.
 - Theme Overlap, Theme Off and Bad Date flags.
 - Genre room touches at random columns per row (9.3).
 - Empty spot styles and tap animations per scene, with the global cooldown and wiggle (8.10).
-- Placeholder art for everything, following `ASSETS.md`, built so dropping Brad's image files into `assets/scenes/` replaces the placeholders with no code changes.
+- Layered scenes built from separate art pieces: background, extras, sign, surfaces with stand lines, decorations, books and empty spots, in the order in SPEC 9.5.
+- Per-piece placeholders following `ASSETS.md`, so dropping a student's file into its scene folder replaces just that piece with no code changes.
+- The Art by credits screen and button, reading `assets/credits.json` (SPEC 7.5).
 - Gentle ambient motion per scene, off under Reduced Motion.
 
 **Done when**
@@ -147,7 +149,9 @@ Section numbers refer to `docs/SPEC.md`.
 - [ ] A `?date=YYYY-MM-DD` query parameter lets Brad preview any day's theme.
 - [ ] A `?scene=<id>` parameter previews any scene directly.
 - [ ] Theme resolution tests cover events beating seasons, shortest event winning, ties going to the later start, and ranges that cross New Year.
-- [ ] Adding a background image file replaces its placeholder automatically.
+- [ ] Adding any single piece (for example only a sign) replaces just that placeholder, and the rest of the scene still looks finished.
+- [ ] `?grid=1` shows the red stand lines, and a surface with a custom stand line sits correctly.
+- [ ] The Art by button appears only when `credits.json` has entries, and the screen groups artists by scene.
 
 ---
 

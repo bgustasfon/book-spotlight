@@ -34,7 +34,8 @@ This is the source of truth for the kiosk. The librarian-facing manual ("Book Sp
 | Empty spot | A themed placeholder drawn in a slot when a shelf has fewer than nine books. |
 | Surprise pick | One random Shelf Only book shown on the Spotlight page with a Surprise Pick ribbon. |
 | Shelf Refresh | Periodic swapping of some books on a shelf while the kiosk is idle. |
-| Scene | The background art and decorations for a page: a genre room, the No Theme Spotlight page, or a seasonal Spotlight page. |
+| Scene | Everything behind and around the books on a page: a genre room, the No Theme Spotlight page, or a seasonal Spotlight page. Built from separate art pieces (section 9.5). |
+| Art piece | One separate image the kiosk layers into a scene: a background, sign, surface, empty spot, decoration or extra. |
 | Flag / card | A problem detected by the kiosk, shown as a card in Things to Check. |
 | Teacher panel | Hidden adult screen opened by holding the top right corner for 5 seconds. |
 
@@ -254,6 +255,7 @@ Setup has a **Check connections** button that tests the sheet, Open Library sear
 | --- | --- | --- |
 | Sign area | 560, 30, 800, 110 | Where each scene draws the Banner Title text |
 | Book grid | 3 rows x 3 columns, centred | Fixed for every page and scene |
+| Surfaces | 3 rows, 1000 px wide, centred on x = 960 | What each row of books stands on. Top edges sit at the book bottoms (below) |
 | Bottom bar | 0, 930, 1920, 150 | Bookmarks, reachable by shorter students |
 
 **Book slots** (fixed in `config.js`, centred in each cell):
@@ -265,6 +267,7 @@ Setup has a **Check connections** button that tests the sheet, Open Library sear
 ### 7.3 Bottom bar (bookmarks)
 
 - Items, left to right: **Spotlight**, then each genre in Tab Order **that has at least one visible book**, then a gold **Surprise Me** button at the end.
+- A small, quiet **Art by** button (a palette icon) sits at the far right of the bar, after Surprise Me. It is only shown when `assets/credits.json` has at least one entry (7.5).
 - Bookmarks are dim but readable. On mouse hover, or the moment a finger presses down, a soft spotlight starts; the selected bookmark is brighter, slightly larger, and takes on its genre's style (colour and a small motif).
 - Touch targets at least 90 px tall.
 
@@ -275,6 +278,25 @@ Setup has a **Check connections** button that tests the sheet, Open Library sear
 - A large X button (at least 90 px) and tapping outside the book both close it. It slides back into its slot.
 - Text Size scales only this view's text: Normal 1.0, Large 1.2, Extra Large 1.4.
 - Sounds: page-flip on open, whoosh on close (if sound is on).
+
+### 7.5 Art by (credits screen)
+
+The scene art is made by students in the school's art classes, and each artist is credited on the kiosk.
+
+- **Data:** `assets/credits.json`, kept in the repository and edited by Claude Code when art is added (the `add-scene-art` skill). Never read credits from the Google Sheet. Format:
+
+```json
+[
+  { "name": "Maya R.", "piece": "Background", "scene": "room-sci-fi" },
+  { "name": "Jordan T.", "piece": "Snow globe decoration", "scene": "touches-christmas" }
+]
+```
+
+- **Names are first name and last initial only.** The kiosk is a public website. If an entry looks like a full name, Claude Code must ask Brad before adding it.
+- **Screen:** opened from the Art by button. A full-screen panel in the No Theme style, titled "Art by", grouped by scene in a friendly order (Spotlight page, genre rooms in Tab Order, seasonal decorations, seasonal scenes), each line reading "Maya R., Background". Pieces with several artists list each name.
+- If the list is longer than the screen, it scrolls by touch and slowly auto-scrolls when untouched (no auto-scroll under Reduced Motion).
+- A large X closes it. Idle Reset also closes it.
+- If `credits.json` is missing, empty or invalid, hide the Art by button and log a console warning only.
 
 ---
 
@@ -380,13 +402,15 @@ A teacher panel switch. Freezes Shelf Refresh and surprise pick changes on all s
 
 ### 9.3 Genre room touches
 
-Each theme has three small decorations, one per row. Each is placed at a **random column** of its row, at the shelf edge beside or below a book, never covering a cover. Choose the random columns when the theme or page changes, and keep them stable for the session.
+Each theme has three small decorations, one per row, each a separate art piece (9.5). Each is placed at a **random column** of its row, standing on that row's surface in the gap beside a book, never covering a cover. Choose the random columns when the theme or page changes, and keep them stable for the session. Scale decorations to fit a 110 x 110 box, keeping their shape.
 
 ### 9.4 Scenes registry
 
-Build a registry in `themes.js`: one entry per scene with `id`, `kind` (`room`, `noTheme`, `season`), background asset path, placeholder colours, sign style, empty spot style id, tap animation id, and (for seasons) the three genre room touches. Every scene uses the **same** slot positions.
+Build a registry in `themes.js`: one entry per scene with `id`, `kind` (`room`, `noTheme`, `season`), its art folder, placeholder colours, sign placement tweaks, per-surface stand lines (9.5), empty spot tap animation id, the list of optional extras with how each moves, and (for seasons) the three genre room touches. Every scene uses the **same** slot positions.
 
-Scene content (from the manual's appendix). Until Brad supplies art, render each scene as a placeholder (see `ASSETS.md`):
+Scene ids (also the art folder names): `no-theme`; `room-adventure-fantasy`, `room-sci-fi`, `room-mystery-thrillers`, `room-scary-stories`, `room-real-life`, `room-graphic-novels`, `room-true-stories`, `room-sports`; `season-back-to-school`, `season-fall`, `season-thanksgiving`, `season-halloween`, `season-christmas`, `season-winter`, `season-lunar-new-year`, `season-valentines-day`, `season-presidents-day`, `season-st-patricks-day`, `season-spring`, `season-earth-day`, `season-summer`.
+
+Scene content (from the manual's appendix and the student art pitch). These describe each art piece; students may interpret them freely. Until a piece arrives, render a placeholder for that piece only (see `ASSETS.md`):
 
 **Genre rooms and No Theme**
 
@@ -421,6 +445,26 @@ Scene content (from the manual's appendix). Until Brad supplies art, render each
 | Summer | Beach shack counter | Poolside lounge chair | Floating shelf at the pool edge | Sparkling water, a beach ball | Inflatable ring; splashes and bobs | Sunscreen, beach ball, sun wearing sunglasses |
 
 Ambient background motion (drifting leaves, snow, sparkles, the robot, the ghost) is subtle, slow and off under Reduced Motion.
+
+### 9.5 Layering art pieces
+
+Scenes are **not** single painted images. Each scene is assembled from separate art pieces made by students (hand-drawn and scanned, or digital), and the kiosk places them. File names and sizes are in `ASSETS.md`.
+
+**Layer order, back to front:**
+
+1. **Background:** fills the stage (1920 x 1080), `object-fit: cover`.
+2. **Extras (optional):** small pieces that move gently (a robot rolling by, a ghost peeking, falling leaves). Each extra's position and motion live in the scene registry. Placed behind the surfaces unless the registry says otherwise.
+3. **Sign:** fitted inside the sign area (7.2), keeping its shape, centred. The Banner Title is drawn on top, centred within the middle 80% of the sign's width and height, auto-sized to fit, in a colour chosen per scene for contrast.
+4. **Surfaces:** one image per row. Each is scaled to **1000 px wide**, keeping its shape, centred on x = 960, and positioned so its **stand line** sits exactly at that row's book bottom (y = 440, 680, 910). The stand line defaults to the image's top edge; the registry can set it as a percentage down the image (for example 18% for a desk whose top is drawn in perspective). If a scene supplies one `surface` image instead of three, use it for all three rows. A surface may extend down behind the row below, but never over a book.
+5. **Decorations:** the seasonal genre room touches (9.3).
+6. **Books and empty spots:** in their fixed slots. Empty spot art is fitted inside the 210 x 300 slot, keeping its shape, standing on the surface, with the saying drawn on it.
+7. **Ribbons**, then the **bottom bar**.
+
+**Missing pieces:** each piece falls back to its own placeholder independently, so a scene can mix finished student art with placeholders while batches arrive. A missing image must never show a broken-image icon.
+
+**Loading:** for each piece, try `.webp`, then `.png`, then `.jpg`. Preload the current scene's pieces and the Spotlight page's pieces; load others when first needed.
+
+**Alignment tools:** `?grid=1` draws the slots, the sign area and a red line at each row's book bottom, so stand lines can be checked against student art. `?scene=<id>` previews any scene.
 
 ---
 
