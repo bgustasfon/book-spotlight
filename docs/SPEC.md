@@ -207,7 +207,7 @@ Look up each visible-candidate book once, cache the result, and only re-look-up 
 - Rating: `ratings_average` rounded to one decimal, shown only if `ratings_count` is at least 3.
 - Page count: `number_of_pages_median`. Year: `first_publish_year`.
 
-**Backup cover sources** (used in order only if Open Library has no cover):
+**Backup cover sources** (used in order only if Open Library has no cover, or its cover image turns out to be a placeholder: under 100 px wide, or not taller than it is wide. Open Library's cover server has been seen returning a 79 x 79 grey square with a success status):
 
 1. **Wikipedia** (no key): `https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=<title> <author> novel&gsrlimit=1&prop=pageimages&piprop=original`. Use the image only if the page title closely matches the book title.
 2. **Apple iTunes Search** (no key): `https://itunes.apple.com/search?term=<title> <author>&media=ebook&limit=5`. Use `artworkUrl100` with `100x100` replaced by `600x600`, only if `trackName` closely matches the title.

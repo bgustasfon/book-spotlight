@@ -17,9 +17,9 @@ Section numbers refer to `docs/SPEC.md`.
 
 **Done when**
 
-- [ ] The stage scales correctly at 1920 x 1080, 1366 x 768 and a non-16:9 window.
-- [ ] `?grid=1` shows the layout regions.
-- [ ] The connection test runs from GitHub Pages. Report the results to Brad, including whether published-sheet CSV fetches work and whether the known tab gids survive "Make a copy".
+- [x] The stage scales correctly at 1920 x 1080, 1366 x 768 and a non-16:9 window.
+- [x] `?grid=1` shows the layout regions.
+- [x] The connection test runs from GitHub Pages. Report the results to Brad, including whether published-sheet CSV fetches work and whether the known tab gids survive "Make a copy".
 
 ---
 
