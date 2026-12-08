@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Spotlight sheet debug</title>
+  <style>
+    body { margin: 0; padding: 24px 32px 60px; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: #faf7f2; color: #222; }
+    h1 { margin: 0 0 4px; font-size: 26px; }
+    h2 { margin: 30px 0 8px; font-size: 20px; }
+    .muted { color: #6b5f50; font-size: 14px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+    button { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 8px; border: 0; background: #5b3b25; color: #fff; cursor: pointer; }
+    button.secondary { background: #e8dccb; color: #3b2a1c; }
+    input[type=url] { font: inherit; flex: 1; min-width: 320px; padding: 9px 12px; border: 2px solid #cdbca4; border-radius: 8px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; background: #fff; }
+    th, td { text-align: left; padding: 6px 9px; border-bottom: 1px solid #eadfce; vertical-align: top; }
+    th { color: #6b5f50; font-weight: 600; background: #f3ece1; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    .card { background: #fff; border-left: 6px solid #b3261e; border-radius: 8px; padding: 10px 14px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .card .name { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #b3261e; font-weight: 700; }
+    .card .top { font-weight: 600; margin: 4px 0; }
+    .card .bottom { color: #6b5f50; font-size: 14px; margin-top: 6px; }
+    .state-ok { color: #1b6e2f; } .state-hidden, .state-duplicate, .state-missing { color: #b3261e; }
+    #status { font-weight: 600; }
+    .err { color: #b3261e; }
+  </style>
+</head>
+<body>
+  <h1>Book Spotlight sheet debug</h1>
+  <p class="muted">Temporary Phase 1 tool. Shows exactly what the kiosk reads from the sheet. Removed or hidden behind ?debug=1 in Phase 7.</p>
+
+  <div class="row">
+    <button id="demo">Demo data</button>
+    <button id="demo-flags" class="secondary">Demo with settings mistakes</button>
+  </div>
+  <div class="row">
+    <input id="link" type="url" placeholder="Publish to web link: https://docs.google.com/spreadsheets/d/e/2PACX-.../pubhtml" autocomplete="off">
+    <button id="connect">Connect this sheet</button>
+  </div>
+  <p class="muted">Connecting saves the sheet on this browser, so the kiosk page (without ?demo) uses it too.</p>
+  <div class="row"><button id="refresh" class="secondary">Refresh now</button> <span id="status"></span></div>
+
+  <h2>Things to Check (<span id="card-count">0</span>)</h2>
+  <div id="cards" class="cards"></div>
+
+  <h2>Settings</h2>
+  <table><thead><tr><th>Setting</th><th>Value used</th><th>Cell</th></tr></thead><tbody id="settings"></tbody></table>
+
+  <h2>Tab order</h2>
+  <p id="tabs"></p>
+
+  <h2>Theme Calendar</h2>
+  <table><thead><tr><th>Row</th><th>Theme</th><th>Type</th><th>On</th><th>Start</th><th>End</th></tr></thead><tbody id="themes"></tbody></table>
+
+  <h2>Books (<span id="book-count">0</span> shown of <span id="entry-count">0</span> rows)</h2>
+  <table><thead><tr><th>Row</th><th>State</th><th>Title</th><th>Author</th><th>Genres</th><th>Status</th><th>Rating</th><th>Summary</th></tr></thead><tbody id="books"></tbody></table>
+
+  <script type="module">
+    import { createSheetSync, liveLoader, loadDemoTabs, extractKey } from './js/sheet.js';
+    import { load, save } from './js/storage.js';
+    import { STRINGS } from './js/strings.js';
+
+    const $ = (id) => document.getElementById(id);
+    let sync = null;
+
+    function td(text, cls) {
+      const cell = document.createElement('td');
+      cell.textContent = text ?? '';
+      if (cls) cell.className = cls;
+      return cell;
+    }
+    function tr(...cells) {
+      const row = document.createElement('tr');
+      row.append(...cells);
+      return row;
+    }
+    const md = (d) => (d ? `${d.month}/${d.day}` : 'unreadable');
+
+    function render(data, state) {
+      $('status').textContent = `Synced ${new Date(state.lastSyncedAt).toLocaleTimeString()}${data.discovered ? ' (tab ids found by discovery)' : ''}`;
+      $('status').className = '';
+
+      $('card-count').textContent = data.cards.length;
+      $('cards').replaceChildren(...data.cards.map((c) => {
+        const el = document.createElement('div');
+        el.className = 'card';
+        for (const [cls, text] of [['name', c.name], ['top', c.top], ['middle', c.middle], ['bottom', c.bottom]]) {
+          const d = document.createElement('div');
+          d.className = cls;
+          d.textContent = text;
+          el.append(d);
+        }
+        return el;
+      }));
+
+      const s = data.settings;
+      $('settings').replaceChildren(...Object.keys(s).filter((k) => k !== 'tabOrder').map((k) =>
+        tr(td(k), td(Array.isArray(s[k]) ? JSON.stringify(s[k]) : String(s[k])), td(
+          // Sayings are five separate cells, saying1 to saying5.
+          k === 'sayings'
+            ? ([1, 2, 3, 4, 5].map((n) => data.settingCells[`saying${n}`]).filter(Boolean).join(', ') || 'not found, default')
+            : (data.settingCells[k] ?? 'not found, default'))),
+      ));
+      $('tabs').textContent = s.tabOrder.map((t, i) => `${i + 1}. ${t}`).join('   ');
+
+      $('themes').replaceChildren(...data.themes.map((t) =>
+        tr(td(t.row), td(t.name), td(t.type), td(t.on ? 'TRUE' : 'FALSE'), td(md(t.start)), td(md(t.end)))));
+
+      $('book-count').textContent = data.books.length;
+      $('entry-count').textContent = data.entries.length;
+      $('books').replaceChildren(...data.entries.map((b) => tr(
+        td(b.row), td(b.state, `state-${b.state}`), td(b.title), td(b.author), td(b.genres.join(', ')),
+        td(b.status), td(b.rating ?? ''), td(b.summary ? `${b.summary.slice(0, 60)}${b.summary.length > 60 ? '...' : ''}` : ''),
+      )));
+    }
+
+    function start(loader, label) {
+      sync?.stop();
+      $('status').textContent = `Loading ${label}...`;
+      $('status').className = '';
+      sync = createSheetSync({
+        load: loader,
+        onUpdate: render,
+        onError: (err) => {
+          $('status').textContent = `${label}: ${err.code ?? err.name} (${err.message}). ${STRINGS.sheet.connectionError}`;
+          $('status').className = 'err';
+        },
+      });
+      sync.start();
+    }
+
+    $('demo').onclick = () => start(() => loadDemoTabs(), 'demo data');
+    $('demo-flags').onclick = () => start(() => loadDemoTabs({ settingsFile: 'settings-flags.csv' }), 'demo with mistakes');
+    $('connect').onclick = () => {
+      const result = extractKey($('link').value);
+      if (!result.ok) {
+        $('status').textContent = result.reason === 'editLink' ? STRINGS.sheet.editLink : STRINGS.sheet.notALink;
+        $('status').className = 'err';
+        return;
+      }
+      save('sheetKey', result.key);
+      start(liveLoader(result.key), 'your sheet');
+    };
+    $('refresh').onclick = () => sync?.refreshNow();
+
+    const key = load('sheetKey');
+    if (key) {
+      $('link').value = `https://docs.google.com/spreadsheets/d/e/${key}/pubhtml`;
+      start(liveLoader(key), 'your sheet');
+    } else {
+      start(() => loadDemoTabs(), 'demo data');
+    }
+  </script>
+</body>
+</html>

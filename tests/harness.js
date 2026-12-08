@@ -1,6 +1,7 @@
 // A tiny test runner for tests.html: no framework, no build step.
 
 const results = [];
+const pending = [];
 let currentGroup = '';
 
 export function group(name, fn) {
@@ -9,13 +10,29 @@ export function group(name, fn) {
   currentGroup = '';
 }
 
+// fn may be async; report() waits for every test to settle.
 export function test(name, fn) {
+  const groupName = currentGroup;
+  const index = pending.length;
+  const run = (async () => {
+    try {
+      await fn();
+      results.push({ index, group: groupName, name, ok: true });
+    } catch (err) {
+      results.push({ index, group: groupName, name, ok: false, message: err.message });
+    }
+  })();
+  pending.push(run);
+}
+
+export async function assertRejects(promise, check = () => true, label = '') {
   try {
-    fn();
-    results.push({ group: currentGroup, name, ok: true });
+    await promise;
   } catch (err) {
-    results.push({ group: currentGroup, name, ok: false, message: err.message });
+    if (!check(err)) throw new Error(`${label} rejected with the wrong error: ${err.message}`.trim());
+    return;
   }
+  throw new Error(`${label} expected a rejection`.trim());
 }
 
 export function assertEqual(actual, expected, label = '') {
@@ -39,7 +56,10 @@ export function getResults() {
   return results;
 }
 
-export function report(target) {
+export async function report(target) {
+  await Promise.all(pending);
+  // Async tests finish out of order; list them in the order they were written.
+  results.sort((a, b) => a.index - b.index);
   const failed = results.filter((r) => !r.ok);
   const summary = document.createElement('h2');
   summary.className = failed.length ? 'fail' : 'pass';

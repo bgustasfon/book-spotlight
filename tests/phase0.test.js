@@ -92,7 +92,8 @@ group('Copy rules (SPEC 15)', () => {
     const texts = [];
     const walk = (v) => {
       if (typeof v === 'string') texts.push(v);
-      else if (typeof v === 'function') texts.push(String(v(1)));
+      // Card text builders take different arguments, so check their source, which holds the wording.
+      else if (typeof v === 'function') texts.push(String(v));
       else if (v && typeof v === 'object') Object.values(v).forEach(walk);
     };
     walk(STRINGS);

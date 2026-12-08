@@ -21,7 +21,8 @@
   <script type="module">
     import { report } from './tests/harness.js';
     import './tests/phase0.test.js';
-    report(document.getElementById('out'));
+    import './tests/phase1.test.js';
+    await report(document.getElementById('out'));
   </script>
 </body>
 </html>

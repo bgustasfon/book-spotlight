@@ -56,11 +56,12 @@ css/
 js/
   main.js           boot, routing between views, timers
   config.js         constants: tab gids, template URL, storage keys, timings
-  sheet.js          published-sheet URL handling, CSV fetch, parsing
+  csv.js            CSV parser and A1 cell references
+  sheet.js          published-sheet URL handling, CSV fetch, discovery, polling
   settings.js       read settings by label, defaults, limits, clamping
   books.js          book rows, validation, status, genres
   lookup.js         cover, summary, rating lookup with source fallbacks and cache
-  flags.js          every flag: detection, card text, cell reference
+  flags.js          turns problems found by books.js and settings.js into cards: text and cell reference
   shelf.js          slot assignment, Spotlight composition, Shelf Refresh, surprise picks
   themes.js         Theme Calendar resolution, scenes registry, seasonal touches
   ui/
@@ -79,7 +80,8 @@ assets/
   icons/            owl, ribbons, stand-in cover frame
 demo/
   books.csv         sample Books tab
-  settings.csv      sample Settings tab
+  settings.csv      sample Settings tab (clean)
+  settings-flags.csv  Settings tab with one mistake per settings flag (?demo=flags)
 docs/
   SPEC.md  BUILD_PLAN.md  ASSETS.md  DECISIONS.md
 ```

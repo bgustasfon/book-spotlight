@@ -37,10 +37,10 @@ Section numbers refer to `docs/SPEC.md`.
 
 **Done when**
 
-- [ ] Every rule in sections 4.1 and 4.2 has a passing test.
-- [ ] Every sheet-based flag in section 10 is detected from the demo data, with the correct cell reference.
-- [ ] Settings labels with grey default text and line breaks are read correctly.
-- [ ] A real published sheet connects and parses.
+- [x] Every rule in sections 4.1 and 4.2 has a passing test.
+- [x] Every sheet-based flag in section 10 is detected from the demo data, with the correct cell reference.
+- [x] Settings labels with grey default text and line breaks are read correctly.
+- [x] A real published sheet connects and parses.
 
 ---
 
