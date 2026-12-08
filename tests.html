@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Spotlight tests</title>
+  <style>
+    body { margin: 0; padding: 24px 32px; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: #faf7f2; color: #222; }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    h2 { font-size: 20px; }
+    ul { list-style: none; padding: 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+    li { padding: 3px 0; }
+    .pass { color: #1b6e2f; }
+    .fail { color: #b3261e; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Book Spotlight tests</h1>
+  <p>Pure-logic checks. Each phase adds its own test file below.</p>
+  <div id="out"></div>
+  <script type="module">
+    import { report } from './tests/harness.js';
+    import './tests/phase0.test.js';
+    report(document.getElementById('out'));
+  </script>
+</body>
+</html>

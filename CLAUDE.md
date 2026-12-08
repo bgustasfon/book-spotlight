@@ -12,10 +12,19 @@ Project skills in `.claude/skills/`:
 
 - `phase-checkpoint`: run at the end of every phase.
 - `kiosk-qa`: hands-on touchscreen checks before finishing any phase that changes what people see.
+- `draw-scene-art`: use whenever you draw or change Claude's SVG art for a scene, sign, surface, empty spot, extra or decoration.
 - `add-scene-art`: use when Brad supplies student art pieces, scans or sounds. It also records artist credits.
 - `deploy-pages`: publish to GitHub Pages, only when Brad asks.
 
 If the `frontend-design` plugin is installed, use it for visual polish only. The layout, slot positions, scenes and behaviour in `docs/SPEC.md` always win over its suggestions.
+
+## Working folder
+
+This folder **is** Brad's git clone of the `book-spotlight` repo (remote `origin`, branch `main`). Brad commits and pushes himself with GitHub Desktop, using this folder. Read-only git commands (`git status`, `git diff`, `git log`) are fine for working out what changed. Never commit, push, pull, switch branches or otherwise change git state unless Brad asks in chat. At the end of every phase or change, list the files created, changed or deleted, and suggest a commit message, so he can check them in GitHub Desktop before committing.
+
+The older copy at `Documents/GitHub/book-spotlight` is no longer used. Don't edit it or tell Brad to copy files into it.
+
+`Background Information/` holds Brad's reference documents (the manual, the master sheet and his build guide). It is listed in `.gitignore` so it never reaches the public repo. Read them for context, but never move them into the kiosk or remove them from `.gitignore`.
 
 ## How to work
 
@@ -28,10 +37,12 @@ If the `frontend-design` plugin is installed, use it for visual polish only. The
 
 - **Plain HTML, CSS and JavaScript ES modules. No framework, no build step, no npm runtime dependencies.** It must run as static files on GitHub Pages.
 - **No external CDNs, web fonts or scripts.** The kiosk runs behind a school content filter. Everything ships in the repository. Use a system font stack, or self-hosted font files in `assets/fonts/` if a display font is wanted.
+- **Animation: no libraries.** Use CSS keyframes and transitions, and the browser's built-in Web Animations API (`element.animate()`) for multi-step sequences such as the paper airplane or the Surprise Me sweep. Animate only `transform` and `opacity`. Every animation has a plain fade fallback for Reduced Motion. Shared helpers live in `js/ui/animations.js`.
+- **Art: Claude draws it as SVG.** Every scene piece has a Claude-drawn `.svg` in its folder (see `docs/ASSETS.md` and the `draw-scene-art` skill). A student's `.webp`, `.png` or `.jpg` with the same name always wins over the `.svg`. Never generate raster images or call image-generation services.
 - The only network calls allowed are: the published Google Sheet CSV URLs, and the book lookup sources listed in SPEC section 6.
 - Runs full screen in Chrome on a landscape touchscreen of unknown resolution. Build on a fixed 1920 x 1080 "stage" scaled to fit the screen (SPEC section 7.1).
 - Must work with touch **and** mouse. Hover effects exist for mouse users, but nothing may depend on hover.
-- Local development: `python3 -m http.server 8000` from the repo root, then open `http://localhost:8000/?demo=1`.
+- Local development: `python3 -m http.server 8001` from the repo root, then open `http://localhost:8001/?demo=1`. Port 8001, because Brad often has another project's server running on 8000.
 
 ## File structure
 
@@ -61,9 +72,9 @@ js/
   storage.js        localStorage wrapper with namespaced keys
   sound.js          sound playback, mute and volume
 assets/
-  scenes/           one folder per scene of student art pieces (see docs/ASSETS.md)
-  touches/          seasonal decoration pieces
-  credits.json      student artist credits
+  scenes/           one folder per scene: Claude's SVG pieces, plus any student pieces (see docs/ASSETS.md)
+  touches/          seasonal decoration pieces (Phase 8)
+  credits.json      student artist credits (Claude's art is not credited)
   sounds/           page-flip, whoosh (supplied by Brad)
   icons/            owl, ribbons, stand-in cover frame
 demo/

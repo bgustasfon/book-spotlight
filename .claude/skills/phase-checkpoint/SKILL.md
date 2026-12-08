@@ -7,7 +7,7 @@ description: Wraps up a Book Spotlight build phase. Use at the end of every phas
 
 Run this at the end of every phase. Do not start the next phase afterwards.
 
-1. **Tests.** Open `tests.html` (serve the repo with `python3 -m http.server 8000`) and confirm every test passes. Fix failures before continuing.
+1. **Tests.** Open `tests.html` (serve the repo with `python3 -m http.server 8001`) and confirm every test passes. Fix failures before continuing.
 2. **Checklist.** Go through the phase's "Done when" list in `docs/BUILD_PLAN.md`. Mark each item met or not met, with a one-line reason for anything not met.
 3. **Console.** Load `/?demo=1` and confirm there are no console errors. If a real sheet is connected, load `/` too.
 4. **Decisions.** Add any choice you made where the spec was silent to `docs/DECISIONS.md`: date, phase, the decision, and why.
@@ -17,5 +17,5 @@ Run this at the end of every phase. Do not start the next phase afterwards.
    - What is not finished or was guessed, and why.
    - Any question he needs to answer before the next phase.
    - No jargon. No em dashes.
-7. **Commit.** Commit the phase with the message `Phase N: <short title>`.
+7. **What changed.** This folder is Brad's git clone (see CLAUDE.md, "Working folder"). Run `git status --short` to check your list, but do not commit or push. End the summary with a list, grouped by folder, of every file **created**, **changed** or **deleted** this phase, with each file's path from the project root, and call out deletions clearly. Then give the GitHub Desktop steps: open the `book-spotlight` repository, check that the changed files listed match, type the summary `Phase N: <short title>`, click **Commit to main**, then **Push origin**. Pushing updates the live kiosk, so if the phase isn't ready to go live, tell him he can commit now and push later.
 8. **Stop** and wait for Brad to say go.

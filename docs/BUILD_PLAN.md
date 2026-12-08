@@ -54,7 +54,7 @@ Section numbers refer to `docs/SPEC.md`.
 - Stand-in covers for every book (6.3) for now.
 - Open book view with dim backdrop, slide out and back, X and tap-outside close (7.4).
 - Idle Reset and Open Book Auto-Close (8.8).
-- Empty spots in empty slots with sayings (8.10), using simple placeholder art.
+- Empty spots in empty slots with sayings (8.10): the shared folded paper tent card, with its paper airplane tap animation, the global cooldown and the wiggle. Use CSS and the Web Animations API, with a fade or wiggle fallback under Reduced Motion.
 - No sheet connected screen (5.3).
 
 **Done when**
@@ -112,7 +112,7 @@ Section numbers refer to `docs/SPEC.md`.
 **Goal:** the shelves stay fresh on their own.
 
 - Fairness tracking (8.6).
-- Surprise picks: periods aligned to midnight, chance roll, random slot, ribbon, the five arrival animations and the checkbox and Reduced Motion rules (8.4).
+- Surprise picks: periods aligned to midnight, chance roll, random slot, ribbon, the two arrival animations (spotlight drop, slide and bounce) and the Surprise Pick Animations and Reduced Motion rules (8.4).
 - Shelf Refresh with all eligibility and timing rules, including the 15-second wait after a book closes and never swapping the last-closed book (8.5).
 - Pause Rotation with Pause Length and early un-pause (8.7).
 - The New ribbon with the fresh-kiosk rule and Clear New Ribbons (8.11).
@@ -130,27 +130,28 @@ Section numbers refer to `docs/SPEC.md`.
 
 ---
 
-## Phase 6: Themes and scenes
+## Phase 6: Scenes, themes and Claude's art
 
-**Goal:** every room and season, ready for Brad's art.
+**Goal:** every genre room and the No Theme Spotlight page look finished, with Claude-drawn SVG art that students can replace piece by piece.
 
-- Scenes registry for the No Theme scene, nine genre rooms and 13 seasonal scenes (9.4).
-- Theme resolution for Auto Theme, No Theme and Seasonal, re-checked at midnight and on sync (9.2).
+- Scenes registry for the No Theme scene, the eight genre rooms and the 13 seasonal scenes (9.4). Seasonal entries hold their palettes and touch names but no art yet (Phase 8).
+- Theme resolution for Auto Theme, No Theme and Seasonal, re-checked at midnight and on sync (9.2). Until a seasonal scene has art, the Spotlight page shows No Theme (9.1).
 - Theme Overlap, Theme Off and Bad Date flags.
-- Genre room touches at random columns per row (9.3).
-- Empty spot styles and tap animations per scene, with the global cooldown and wiggle (8.10).
-- Layered scenes built from separate art pieces: background, extras, sign, surfaces with stand lines, decorations, books and empty spots, in the order in SPEC 9.5.
-- Per-piece placeholders following `ASSETS.md`, so dropping a student's file into its scene folder replaces just that piece with no code changes.
+- Layered scenes built from separate art pieces: background, extras, sign, surfaces with stand lines, books and empty spots, in the order in SPEC 9.5.
+- The piece loader: student `.webp`, `.png`, `.jpg`, then Claude's `.svg`, then the code placeholder (`ASSETS.md`).
+- Claude draws every piece for `no-theme` and the eight `room-*` scenes as SVG, using the `draw-scene-art` skill. Check each one at `?demo=1&scene=<id>&grid=1`.
+- The empty spot tent card picks up each scene's palette.
 - The Art by credits screen and button, reading `assets/credits.json` (SPEC 7.5).
-- Gentle ambient motion per scene, off under Reduced Motion.
+- Gentle ambient motion on `extra-*` pieces with CSS, off under Reduced Motion.
 
 **Done when**
 
 - [ ] A `?date=YYYY-MM-DD` query parameter lets Brad preview any day's theme.
 - [ ] A `?scene=<id>` parameter previews any scene directly.
 - [ ] Theme resolution tests cover events beating seasons, shortest event winning, ties going to the later start, and ranges that cross New Year.
-- [ ] Adding any single piece (for example only a sign) replaces just that placeholder, and the rest of the scene still looks finished.
-- [ ] `?grid=1` shows the red stand lines, and a surface with a custom stand line sits correctly.
+- [ ] `no-theme` and all eight genre rooms have finished Claude SVG art for every piece.
+- [ ] Dropping a single student piece (for example only a `sign.png`) replaces just Claude's version of that piece, and the rest of the scene is unchanged.
+- [ ] `?grid=1` shows the red stand lines, and every surface sits on them.
 - [ ] The Art by button appears only when `credits.json` has entries, and the screen groups artists by scene.
 
 ---
@@ -168,3 +169,19 @@ Section numbers refer to `docs/SPEC.md`.
 
 - [ ] Every SPEC section is implemented or listed as a known gap.
 - [ ] The app is deployed to GitHub Pages and the Kiosk link works.
+
+---
+
+## Phase 8: Seasonal scenes (after launch)
+
+**Goal:** the 13 seasonal Spotlight pages and the genre room touches.
+
+- Claude draws every piece for the 13 `season-*` scenes and the three decorations for each of the 13 `touches/*` folders, using the `draw-scene-art` skill (SPEC 9.3, 9.4).
+- Genre room touches at random columns per row (9.3).
+- Update the manual's seasonal themes note once the scenes are live.
+
+**Done when**
+
+- [ ] `?date=` shows each season's finished scene on the Spotlight page, and its touches in the genre rooms when Seasonal Touches is TRUE.
+- [ ] Touches never cover a book cover.
+- [ ] `?grid=1` alignment checks pass for every seasonal scene.

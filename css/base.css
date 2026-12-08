@@ -1,0 +1,110 @@
+/* Stage, reset, typography and kiosk hardening (SPEC 7.1, 14). */
+
+:root {
+  --letterbox: #16130f;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--letterbox);
+  font-family: var(--font-ui);
+  /* Kiosk hardening: no selection, callouts, tap flashes or double-tap zoom. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+img { -webkit-user-drag: none; user-drag: none; }
+
+/* Everything lives on a fixed 1920 x 1080 stage scaled by JS to fit the window. */
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  overflow: hidden;
+}
+
+.scene { position: absolute; inset: 0; }
+
+/* Phase 0 stand-in for the No Theme scene until Phase 6 adds Claude's art. */
+.scene-placeholder {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, rgba(255, 236, 200, 0.55), transparent 70%),
+    linear-gradient(180deg, #e9dcc6 0%, #d8c4a5 62%, #b99a72 100%);
+}
+
+.sign {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: #5b3b25;
+  box-shadow: 0 6px 0 #3f281a, 0 14px 28px rgba(40, 24, 12, 0.35);
+}
+
+.sign-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fbefd9;
+}
+
+.bottom-bar {
+  position: absolute;
+  left: 0;
+  top: 930px;
+  width: 1920px;
+  height: 150px;
+  background: linear-gradient(180deg, rgba(43, 28, 18, 0.92), rgba(28, 18, 11, 0.97));
+  box-shadow: 0 -8px 24px rgba(28, 18, 11, 0.35);
+}
+
+.demo-badge {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(28, 18, 11, 0.75);
+  color: #fbefd9;
+  font-size: 22px;
+}
+
+/* ?grid=1 overlay for lining up art (SPEC 7.1, 9.5). */
+.grid-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 1000; }
+
+.grid-overlay > div { position: absolute; }
+
+.grid-overlay span {
+  position: absolute;
+  left: 6px;
+  top: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font: 600 16px/1.2 var(--font-ui);
+  white-space: nowrap;
+}
+
+.grid-slot { outline: 3px dashed #1e7bff; background: rgba(30, 123, 255, 0.12); }
+.grid-sign { outline: 3px dashed #18a558; background: rgba(24, 165, 88, 0.12); }
+.grid-bar { outline: 3px dashed #c45cff; background: rgba(196, 92, 255, 0.10); }
+.grid-stand { background: #ff2a2a; }
+.grid-stand span { top: auto; bottom: 6px; left: auto; right: 0; background: #ff2a2a; }
