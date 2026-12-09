@@ -22,7 +22,7 @@ Opening `index.html` by double-clicking won't work; the kiosk needs the web serv
 
 1. Open the live kiosk link in Chrome and make it full screen (F11 on Windows).
 2. **Open the teacher panel:** press and hold the top right corner of the screen for 5 seconds. If Passcode Lock is TRUE in the sheet, enter the passcode.
-3. Go to **Setup**, paste your sheet's **Publish to web** link and tap **Connect**. The steps are shown on that page.
+3. Go to **Setup**. Tap **Create a Template** to make your own copy of the blank master sheet, add your books to the copy, publish it, then paste its **Publish to web** link and tap **Connect**. The steps are shown on that page. Keep the master sheet itself blank: every template is a copy of it.
 4. Tap **Check connections** to see that the school network lets the kiosk reach the sheet and the book lookup sites.
 
 The kiosk remembers the sheet. It checks the sheet for changes every 5 minutes. **Refresh Now** in the panel loads changes straight away.
@@ -97,7 +97,6 @@ See the end of `docs/BUILD_PLAN.md` (Phase 7) for the full list. In short:
 
 - **Seasonal scenes and genre-room decorations** are not drawn yet (Phase 8). On a seasonal date the kiosk shows the standard shelves, so nothing looks broken.
 - **Sounds** need the two files above.
-- **Create a Template** in Setup is greyed out until the template copy link is put into `js/config.js` (`TEMPLATE_COPY_URL`).
 
 ## For developers
 

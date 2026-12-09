@@ -176,7 +176,6 @@ Section numbers refer to `docs/SPEC.md`.
 - SPEC 9.4: the registry has no per-scene sign placement tweaks; every sign is fitted to the sign area. Not needed for Claude's art; add one if a student sign needs it.
 - SPEC 9.5: the Banner Title fits the middle 80% of the sign area, not of the drawn sign. They match for Claude's signs; a student sign drawn much narrower could need the tweak above.
 - SPEC 13: the two sound files aren't supplied yet (`assets/sounds/page-flip.mp3`, `whoosh.mp3`).
-- SPEC 11.4: Create a Template stays greyed out until `TEMPLATE_COPY_URL` is set in `js/config.js`.
 - Not yet checked on the real touchscreen: pinch and double-tap blocking, the 5-second corner hold, carousel swipes, 60 fps on the school PC, and a full school day of running.
 - Deployment: Brad pushes with GitHub Desktop and turns on GitHub Pages (README, "Publishing").
 

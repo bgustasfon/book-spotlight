@@ -1,4 +1,5 @@
 import { group, test, assert, assertEqual, assertRejects } from './harness.js';
+import { TAB_GIDS } from '../js/config.js';
 import { parseCsv, columnLetter, cellRef } from '../js/csv.js';
 import {
   parseBooks, mapHeaders, matchGenre, normaliseGenre, parseRating, matchStatus, GENRES,
@@ -351,7 +352,7 @@ group('Sheet link and fetching (SPEC 5)', () => {
     const urls = [];
     const fetchImpl = (url) => {
       urls.push(url);
-      return respond(url.includes('gid=100') ? BOOKS_CSV : SETTINGS_CSV);
+      return respond(url.includes(`gid=${TAB_GIDS.books}`) ? BOOKS_CSV : SETTINGS_CSV);
     };
     const tabs = await fetchTabs('KEY', { fetchImpl, now: 1 });
     assertEqual([tabs.discovered, urls.length, tabs.booksRows[1][0]], [false, 2, 'Holes']);

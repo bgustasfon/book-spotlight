@@ -31,15 +31,16 @@ export const SLOTS = ROW_BOTTOMS_Y.flatMap((bottom, row) =>
   })),
 );
 
-// Tab gids in the master sheet. "Make a copy" should keep them (verified in Phase 0).
+// Tab gids in the master Google Sheet (uploaded 2026-12-09). "Make a copy" keeps them, so copies
+// are found on the first try; any other sheet is still found by discovery (sheet.js).
 export const TAB_GIDS = {
-  books: '100',
-  settings: '2005200873',
-  howTo: '802573009',
+  books: '1333921074',
+  settings: '937124872',
+  howTo: '481967446',
 };
 
-// Filled in when Brad creates the template copy link (build guide Part 5).
-export const TEMPLATE_COPY_URL = '';
+// The blank master sheet. Keep it empty: Create a Template copies it exactly, books and all.
+export const TEMPLATE_COPY_URL = 'https://docs.google.com/spreadsheets/d/1ZN9wiRG6a14tEbOBR1q4h9-ujZ5inaOXdgTb8mIl7JU/copy';
 
 export const STORAGE_PREFIX = 'bookspotlight:';
 
