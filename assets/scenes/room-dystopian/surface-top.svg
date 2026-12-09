@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 130" aria-hidden="true">
+  <!-- Dystopian top surface: a riveted steel girder with rust patches. Palette: concrete #4a4d47 to #7b7d6c, steel #6b6a60/#3e3d36, sign #262622, pale #e8e2c4, accent hazard #c2b04a, rust #a5592f, vine #6f9a4a, outline #1f201b. Standing edge is y = 0. About 60 units deep; vines hang at the ends. -->
+  <defs><style>.o{stroke:#1f201b;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.l{fill:none;stroke:#1f201b;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <rect x="30" y="38" width="1940" height="10" fill="#3e3d36"/>
+  <rect x="4" y="44" width="1992" height="16" rx="3" fill="#6b6a60" class="o"/>
+  <path d="M20 60V112M1980 60V112" class="l" style="stroke:#4b7034;stroke-width:6"/>
+  <path d="M0 0q10 -14 24 0q-14 10 -24 0z" fill="#6f9a4a" stroke="#1f201b" stroke-width="3" transform="translate(20 96) rotate(120)"/><path d="M0 0q10 -14 24 0q-14 10 -24 0z" fill="#6f9a4a" stroke="#1f201b" stroke-width="3" transform="translate(1980 100) rotate(60)"/><path d="M0 0q10 -14 24 0q-14 10 -24 0z" fill="#6f9a4a" stroke="#1f201b" stroke-width="3" transform="translate(20 76) rotate(250)"/>
+  <rect x="4" y="4" width="1992" height="40" rx="3" fill="#6b6a60"/>
+  <g fill="#a5592f" opacity="0.7"><ellipse cx="150" cy="30" rx="26" ry="16"/><ellipse cx="620" cy="22" rx="18" ry="11"/><ellipse cx="1110" cy="32" rx="22" ry="13"/><ellipse cx="1560" cy="24" rx="16" ry="10"/><ellipse cx="1880" cy="30" rx="24" ry="14"/></g>
+  <g fill="#3e3d36"><circle cx="40" cy="24" r="5"/><circle cx="120" cy="24" r="5"/><circle cx="200" cy="24" r="5"/><circle cx="280" cy="24" r="5"/><circle cx="360" cy="24" r="5"/><circle cx="440" cy="24" r="5"/><circle cx="520" cy="24" r="5"/><circle cx="600" cy="24" r="5"/><circle cx="680" cy="24" r="5"/><circle cx="760" cy="24" r="5"/><circle cx="840" cy="24" r="5"/><circle cx="920" cy="24" r="5"/><circle cx="1000" cy="24" r="5"/><circle cx="1080" cy="24" r="5"/><circle cx="1160" cy="24" r="5"/><circle cx="1240" cy="24" r="5"/><circle cx="1320" cy="24" r="5"/><circle cx="1400" cy="24" r="5"/><circle cx="1480" cy="24" r="5"/><circle cx="1560" cy="24" r="5"/><circle cx="1640" cy="24" r="5"/><circle cx="1720" cy="24" r="5"/><circle cx="1800" cy="24" r="5"/><circle cx="1880" cy="24" r="5"/><circle cx="1960" cy="24" r="5"/></g>
+  <rect x="4" y="4" width="1992" height="40" rx="3" fill="none" class="o"/>
+</svg>

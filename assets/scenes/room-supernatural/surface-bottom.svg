@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 300" aria-hidden="true">
+  <!-- Supernatural bottom surface: an old chest marked with glowing shapes (no letters). Palette: night #1f2340 to #3d3f6e, wood #5b4a6e/#382c47, sign #16182e, mint #dff8f4, accent teal #7be0d0, moon #f4f0d8, gold #d8b45a, violet #8a6fd6, outline #0f1022. Standing edge is y = 0. Only the lid shows above the bar. -->
+  <defs><style>.o{stroke:#0f1022;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.l{fill:none;stroke:#0f1022;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <rect x="4" y="4" width="1992" height="292" rx="10" fill="#382c47" class="o"/>
+  <path d="M8 70H1992" stroke="#0f1022" stroke-width="8"/>
+  <g fill="none" stroke="#7be0d0" stroke-width="6" stroke-linecap="round" opacity="0.85"><circle cx="140" cy="120" r="22"/><path d="M360 96l24 42h-48z"/><path d="M558 98h44M580 98v44M564 142h32"/><path d="M780 120a20 20 0 1 0 40 0"/><circle cx="1020" cy="120" r="22"/><path d="M1240 96l24 42h-48z"/><path d="M1438 98h44M1460 98v44M1444 142h32"/><path d="M1660 120a20 20 0 1 0 40 0"/></g>
+  <rect x="4" y="4" width="1992" height="36" rx="6" fill="#5b4a6e"/>
+  <path d="M980 40h40v40h-40z" fill="#d8b45a" class="o" style="stroke-width:5"/>
+  <rect x="4" y="4" width="1992" height="36" rx="6" fill="none" class="o"/>
+</svg>

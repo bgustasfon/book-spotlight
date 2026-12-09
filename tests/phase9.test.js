@@ -28,7 +28,7 @@ group('Phase 9: paged bottom bar (7.3)', () => {
 
 // Steps 9.3 to 9.5 draw the six new rooms two at a time.
 const NEW_ROOMS = ['room-romance', 'room-historical-fiction', 'room-humor', 'room-manga', 'room-dystopian', 'room-supernatural'];
-const DRAWN_NEW = ['room-romance', 'room-historical-fiction', 'room-humor', 'room-manga'];
+const DRAWN_NEW = ['room-romance', 'room-historical-fiction', 'room-humor', 'room-manga', 'room-dystopian', 'room-supernatural'];
 
 group('Phase 9: new genre rooms', () => {
   test('drawn rooms use Claude art; the rest keep the placeholder for now', () => {
@@ -37,6 +37,8 @@ group('Phase 9: new genre rooms', () => {
     assertEqual(resolvePieces(sceneById('room-historical-fiction')).extras.map((x) => x.name), ['pendulum', 'lamps']);
     assertEqual(resolvePieces(sceneById('room-humor')).extras.map((x) => x.name), ['balloons', 'jack']);
     assertEqual(resolvePieces(sceneById('room-manga')).extras.map((x) => x.name), ['petals', 'lantern']);
+    assertEqual(resolvePieces(sceneById('room-dystopian')).extras.map((x) => x.name), ['light', 'vines']);
+    assertEqual(resolvePieces(sceneById('room-supernatural')).extras.map((x) => x.name), ['candles', 'spirits']);
   });
   test('every piece of a drawn room exists', async () => {
     for (const id of DRAWN_NEW) {

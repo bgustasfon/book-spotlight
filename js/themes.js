@@ -110,8 +110,8 @@ export const SCENES = [
     palette: { wallTop: '#d9e8ec', wallBottom: '#8fb0bb', plank: '#a9b3b8', plankEdge: '#6c777d', sign: '#1f5d66', signText: '#eefaf8', spot: '#9fd6cd', accent: '#2fb3a1' },
     drawn: true, surfaces: 'rows', stand: S0,
     extras: [] },
-  // Phase 9 rooms. drawn: false shows the code placeholder until their art lands (steps 9.3 to 9.5).
-  // Romance and Historical Fiction were drawn in 9.3, Humor and Manga in 9.4.
+  // Phase 9 rooms, drawn in steps 9.3 to 9.5.
+  // Romance and Historical Fiction were drawn in 9.3, Humor and Manga in 9.4, Dystopian and Supernatural in 9.5.
   { id: 'room-romance', kind: 'room', tab: 'Romance', name: 'Romance', motif: 'heart',
     palette: { wallTop: '#fde8e4', wallBottom: '#f2b8b5', plank: '#c99a7a', plankEdge: '#8f6447', sign: '#9e2f45', signText: '#fff1f3', spot: '#f7b5b0', accent: '#c9304f' },
     drawn: true, surfaces: 'rows', stand: S0,
@@ -142,10 +142,18 @@ export const SCENES = [
     ] },
   { id: 'room-dystopian', kind: 'room', tab: 'Dystopian', name: 'Dystopian', motif: 'ruins',
     palette: { wallTop: '#4a4d47', wallBottom: '#7b7d6c', plank: '#6b6a60', plankEdge: '#3e3d36', sign: '#262622', signText: '#e8e2c4', spot: '#c9c08a', accent: '#c2b04a' },
-    drawn: false, surfaces: 'rows', stand: S0, extras: [] },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [
+      { name: 'light', x: 410, y: 34, width: 160, height: 160, motion: 'flicker' },
+      { name: 'vines', x: 1462, y: 56, width: 120, height: 380, motion: 'sway' },
+    ] },
   { id: 'room-supernatural', kind: 'room', tab: 'Supernatural', name: 'Supernatural', motif: 'moon',
     palette: { wallTop: '#1f2340', wallBottom: '#3d3f6e', plank: '#5b4a6e', plankEdge: '#382c47', sign: '#16182e', signText: '#dff8f4', spot: '#a9e6dc', accent: '#7be0d0' },
-    drawn: false, surfaces: 'rows', stand: S0, extras: [] },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [
+      { name: 'candles', x: 1530, y: 170, width: 340, height: 200, motion: 'bob' },
+      { name: 'spirits', x: 70, y: 260, width: 360, height: 500, motion: 'drift-across' },
+    ] },
   ...[
     ['Back to School', ['Red apple', 'Ruler', 'Welcome Back! sticky note'], ['#f3ead2', '#c9b98e', '#8a5a35', '#5e3b21', '#2f4a3a', '#f6f1df', '#f2d98a']],
     ['Fall', ['Maple leaf', 'Acorn', 'Scarecrow on a post'], ['#f7d9a8', '#d98a4a', '#8a5a35', '#5e3b21', '#7a3416', '#fff1dc', '#f0b26a']],

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 220" aria-hidden="true">
+  <!-- Supernatural sign: a night-sky plaque with a crescent moon and stars at the ends. Palette: night #1f2340 to #3d3f6e, wood #5b4a6e/#382c47, sign #16182e, mint #dff8f4, accent teal #7be0d0, moon #f4f0d8, gold #d8b45a, violet #8a6fd6, outline #0f1022. Blank: the kiosk writes the title in #dff8f4. The middle 80% is flat #16182e. -->
+  <path d="M70 30H1530Q1580 30 1580 80V150Q1580 200 1530 200H70Q20 200 20 150V80Q20 30 70 30Z" fill="#0f1022" opacity="0.35" transform="translate(6 8)"/>
+  <path d="M70 22H1530Q1580 22 1580 72V148Q1580 198 1530 198H70Q20 198 20 148V72Q20 22 70 22Z" fill="#16182e" stroke="#a9e6dc" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M76 40H1524Q1562 40 1562 78V142Q1562 180 1524 180H76Q38 180 38 142V78Q38 40 76 40Z" fill="none" stroke="#d8b45a" stroke-width="3" stroke-dasharray="4 10" stroke-linecap="round"/>
+  <path d="M120 74a40 40 0 1 0 30 70a32 32 0 1 1-30-70z" fill="#f4f0d8" stroke="#0f1022" stroke-width="4"/>
+  <g fill="#7be0d0"><path d="M1480 72L1484.8 83.4L1497.1 84.4L1487.7 92.5L1490.6 104.6L1480 98.1L1469.4 104.6L1472.3 92.5L1462.9 84.4L1475.2 83.4Z"/><path d="M1516 130L1518.6 136.4L1525.5 136.9L1520.3 141.4L1521.9 148.1L1516 144.5L1510.1 148.1L1511.7 141.4L1506.5 136.9L1513.4 136.4Z"/><path d="M1446 138L1448.1 143.1L1453.6 143.5L1449.4 147.1L1450.7 152.5L1446 149.6L1441.3 152.5L1442.6 147.1L1438.4 143.5L1443.9 143.1Z"/></g>
+</svg>

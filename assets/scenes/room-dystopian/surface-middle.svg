@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 280" aria-hidden="true">
+  <!-- Dystopian middle surface: a rough concrete ledge with moss and bent rebar at the ends. Palette: concrete #4a4d47 to #7b7d6c, steel #6b6a60/#3e3d36, sign #262622, pale #e8e2c4, accent hazard #c2b04a, rust #a5592f, vine #6f9a4a, outline #1f201b. Standing edge is y = 0. About 66 units deep. -->
+  <defs><style>.o{stroke:#1f201b;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.l{fill:none;stroke:#1f201b;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <path d="M40 60l-30 40M70 60l-10 60M1940 60l30 50" class="l" style="stroke:#a5592f;stroke-width:8"/>
+  <path d="M4 4H1996V58Q1960 70 1900 60T1700 66T1400 58T1000 66T600 58T300 66T4 58Z" fill="#8f9183" class="o"/>
+  <path d="M8 18H1992" stroke="#e8e2c4" stroke-width="6" opacity="0.25"/>
+  <path d="M420 10l14 30-10 20M1500 12l-10 26 14 20" class="l" style="stroke:#3e3d36;stroke-width:4"/>
+  <path d="M260 62q8 22 0 40q-8-18 0-40z" fill="#6f9a4a" class="o" style="stroke-width:3"/><path d="M700 62q8 22 0 40q-8-18 0-40z" fill="#6f9a4a" class="o" style="stroke-width:3"/><path d="M1180 62q8 22 0 40q-8-18 0-40z" fill="#6f9a4a" class="o" style="stroke-width:3"/><path d="M1660 62q8 22 0 40q-8-18 0-40z" fill="#6f9a4a" class="o" style="stroke-width:3"/>
+</svg>

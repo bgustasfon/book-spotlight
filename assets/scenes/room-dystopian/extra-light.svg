@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" aria-hidden="true">
+  <!-- Dystopian extra: the glow of the caged bunker lamp. CSS makes it flicker. Palette: concrete #4a4d47 to #7b7d6c, steel #6b6a60/#3e3d36, sign #262622, pale #e8e2c4, accent hazard #c2b04a, rust #a5592f, vine #6f9a4a, outline #1f201b. -->
+  <defs><radialGradient id="g"><stop offset="0" stop-color="#ffe08a" stop-opacity="0.8"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="80" cy="80" r="80" fill="url(#g)"/>
+</svg>
