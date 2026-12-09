@@ -80,3 +80,24 @@ export function hashString(text) {
   }
   return h;
 }
+
+// Paged bottom bar (Phase 9, SPEC 7.3). Up to 8 genres share one row, as before. With more,
+// the genres are split into pages of at most 7, balanced so no page is nearly empty
+// (9 genres: 5 + 4, not 7 + 2), and a Next page bookmark turns between them.
+export const BAR_SINGLE_ROW_MAX = 8;
+export const BAR_PAGE_SIZE = 7;
+
+/** genres: the genre tabs in bar order (Spotlight left out). Returns an array of pages. */
+export function barPages(genres, size = BAR_PAGE_SIZE, singleMax = BAR_SINGLE_ROW_MAX) {
+  if (genres.length <= singleMax) return [genres.slice()];
+  const count = Math.ceil(genres.length / size);
+  const per = Math.ceil(genres.length / count);
+  const pages = [];
+  for (let i = 0; i < genres.length; i += per) pages.push(genres.slice(i, i + per));
+  return pages;
+}
+
+/** The page holding tab, or -1 (Spotlight is on every page, so it is never "on" one). */
+export function pageOf(pages, tab) {
+  return pages.findIndex((p) => p.includes(tab));
+}

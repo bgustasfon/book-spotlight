@@ -254,6 +254,26 @@ export function createPanel({ stage, getModel, actions }) {
     const pauseNote = h('p', 'pp-hint');
     pauseTile.append(pauseBtn, pauseNote);
 
+    // Full Screen. It must be asked for straight from the tap, so it lives here, not in a timer.
+    // Full screen from F11 is invisible to the page, so this can read Off then; a tap still works.
+    const fullTile = tile(P.fullScreen);
+    const fullNote = h('p', 'pp-hint', P.fullScreenHint);
+    const fullBtn = button('pm-toggle', '', async () => {
+      // Some browsers (and embedded previews) never answer the request, so give up after 1.5 s.
+      const noAnswer = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1500));
+      try {
+        if (document.fullscreenElement) await Promise.race([document.exitFullscreen(), noAnswer]);
+        else await Promise.race([document.documentElement.requestFullscreen(), noAnswer]);
+        fullNote.textContent = P.fullScreenHint;
+      } catch {
+        fullNote.textContent = P.fullScreenFailed;
+      }
+      refresh();
+    });
+    fullTile.append(fullBtn, fullNote);
+    const onFullChange = () => refresh();
+    document.addEventListener('fullscreenchange', onFullChange);
+
     // Clear New Ribbons, with "Are you sure?"
     const ribbonTile = tile(P.clearRibbons);
     const ribbonNote = h('p', 'pp-hint', P.clearRibbonsHint);
@@ -292,8 +312,16 @@ export function createPanel({ stage, getModel, actions }) {
       pauseBtn.classList.toggle('is-on', !!left);
       pauseBtn.setAttribute('aria-pressed', String(!!left));
       pauseNote.textContent = left ? P.pauseOn(formatLeft(left, P.units)) : P.pauseOff(m.settings.pauseLengthMin);
+
+      const full = Boolean(document.fullscreenElement);
+      fullBtn.textContent = full ? P.on : P.off;
+      fullBtn.classList.toggle('is-on', full);
+      fullBtn.setAttribute('aria-pressed', String(full));
     }
-    return { name: 'main', el, refresh, leave: () => clearInterval(tick) };
+    return {
+      name: 'main', el, refresh,
+      leave: () => { clearInterval(tick); document.removeEventListener('fullscreenchange', onFullChange); },
+    };
   }
 
   function setupPage() {

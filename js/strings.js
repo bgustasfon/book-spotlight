@@ -139,6 +139,8 @@ export const STRINGS = {
   shelf: {
     spotlightTab: 'Spotlight',
     surpriseMe: 'Surprise Me',
+    nextPage: 'Next Page',
+    nextPageLabel: (page, count) => `Next page of shelves. Showing page ${page} of ${count}.`,
     bookmarksLabel: 'Shelves',
     openBookLabel: (title, author) => `${title} by ${author}`,
     emptySpotLabel: (saying) => `Empty spot: ${saying}`,
@@ -191,6 +193,9 @@ export const STRINGS = {
     pause: 'Pause Rotation',
     pauseOff: (min) => `Stops Shelf Refresh and surprise pick changes for ${min} minutes.`,
     pauseOn: (left) => `Paused, ${left} left. Tap to resume now.`,
+    fullScreen: 'Full Screen',
+    fullScreenHint: 'Hides the browser bars. Tap again after the kiosk restarts, as reloading leaves full screen.',
+    fullScreenFailed: 'The browser said no. Press F11 instead.',
     clearRibbons: 'Clear New Ribbons',
     clearRibbonsHint: 'Takes the New ribbon off every book in the sheet now.',
     clearRibbonsSure: 'Are you sure? Every book in the sheet now will lose its New ribbon.',

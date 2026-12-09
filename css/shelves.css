@@ -222,7 +222,7 @@
   align-items: center;
   justify-content: flex-start;
   gap: 6px;
-  padding: 22px 8px 26px;
+  padding: 22px 4px 26px;
   background:
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 5px),
     color-mix(in srgb, var(--accent) 32%, #2b1d13);
@@ -248,6 +248,9 @@
   font: 600 21px/1.12 var(--font-ui);
   text-align: center;
   text-wrap: balance;
+  /* Kept inside the ribbon so stage.js can tell when a long name needs a smaller size. */
+  max-width: 100%;
+  overflow-wrap: normal;
 }
 
 @media (hover: hover) {
@@ -270,6 +273,26 @@
 .bookmark:focus-visible .bm-ribbon { box-shadow: inset 0 0 0 4px #fff3c4; }
 
 .surprise-me { --accent: #f2c14e; flex: 1.35 1 0; }
+
+/* Paged bar (Phase 9): blank spaces keep bookmarks the same width on a short last page. */
+.bm-gap { flex: 1 1 0; min-width: 0; }
+
+.next-page { --accent: #d9c7a3; }
+.next-page .bm-ribbon {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 5px),
+    color-mix(in srgb, var(--accent) 45%, #2b1d13);
+  color: #fbf1dd;
+}
+.bm-dots { display: flex; gap: 8px; margin-top: 2px; }
+.bm-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  opacity: 0.7;
+}
+.bm-dot.is-current { background: currentColor; opacity: 1; }
 
 /* Art by (7.3): quiet, at the far right after Surprise Me. */
 .art-by {

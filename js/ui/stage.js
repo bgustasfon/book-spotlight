@@ -63,16 +63,25 @@ function pressable(el) {
 
 const PALETTE_ICON = 'M12 3.5c-4.9 0-8.5 3.6-8.5 8.1 0 4.6 3.7 8.9 8 8.9 1.4 0 2-.8 2-1.8 0-1.3-1.3-1.8-1.3-3 0-1 .8-1.7 1.9-1.7h2.3c2.4 0 4.1-1.7 4.1-4.1 0-3.6-3.8-6.4-8.5-6.4zM7.6 12.3a.4.4 0 1 0 0-.1zM9.6 8.2a.4.4 0 1 0 0-.1zM14.2 7.6a.4.4 0 1 0 0-.1zM17 10.9a.4.4 0 1 0 0-.1z';
 
+const NEXT_ICON = 'M4 12h14M13 6.5l5.5 5.5-5.5 5.5';
+
 /**
- * Bottom bar (SPEC 7.3). tabs: ['Spotlight', ...genres]. sceneForTab gives each tab's colour
- * and motif. Rebuilds only when the list of tabs changes; otherwise just moves the highlight.
+ * Bottom bar (SPEC 7.3). tabs: ['Spotlight', ...this page's genres]. sceneForTab gives each tab's
+ * colour and motif. Rebuilds only when the tabs or the page change; otherwise just moves the
+ * highlight. paging: null on one page, else { page, count, size, onNext } (Phase 9): the genres
+ * are followed by blank spaces up to size, so bookmarks keep the same width on every page, then
+ * a Next page bookmark with one dot per page.
  */
 export function renderBottomBar(bar, {
-  tabs, current, sceneForTab, motifPath, onSelect, onSurprise, onArtBy = null,
+  tabs, current, sceneForTab, motifPath, onSelect, onSurprise, onArtBy = null, paging = null,
 }) {
-  const signature = `${tabs.join('|')}|${onArtBy ? 'art' : ''}`;
+  const signature = `${tabs.join('|')}|${onArtBy ? 'art' : ''}|${paging ? `${paging.page}/${paging.count}` : ''}`;
   if (bar.dataset.tabs !== signature) {
+    // A page turn fades the new genres in; any other rebuild just appears.
+    const turned = paging && bar.dataset.page !== undefined && bar.dataset.page !== String(paging.page);
     bar.dataset.tabs = signature;
+    if (paging) bar.dataset.page = String(paging.page);
+    else delete bar.dataset.page;
     bar.replaceChildren();
     for (const tab of tabs) {
       const scene = sceneForTab(tab);
@@ -91,6 +100,36 @@ export function renderBottomBar(bar, {
       b.addEventListener('click', () => onSelect(tab));
       pressable(b);
       bar.append(b);
+    }
+    if (paging) {
+      for (let i = tabs.length - 1; i < paging.size; i += 1) {
+        const gap = document.createElement('span');
+        gap.className = 'bm-gap';
+        gap.setAttribute('aria-hidden', 'true');
+        bar.append(gap);
+      }
+      const next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'bookmark next-page';
+      next.setAttribute('aria-label', STRINGS.shelf.nextPageLabel(paging.page + 1, paging.count));
+      const label = document.createElement('span');
+      label.className = 'bm-label';
+      label.textContent = STRINGS.shelf.nextPage;
+      const dots = document.createElement('span');
+      dots.className = 'bm-dots';
+      dots.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < paging.count; i += 1) {
+        const dot = document.createElement('span');
+        dot.className = i === paging.page ? 'bm-dot is-current' : 'bm-dot';
+        dots.append(dot);
+      }
+      const ribbon = document.createElement('span');
+      ribbon.className = 'bm-ribbon';
+      ribbon.append(motifIcon(NEXT_ICON), label, dots);
+      next.append(ribbon);
+      next.addEventListener('click', () => paging.onNext());
+      pressable(next);
+      bar.append(next);
     }
     const surprise = document.createElement('button');
     surprise.type = 'button';
@@ -118,12 +157,46 @@ export function renderBottomBar(bar, {
       art.addEventListener('click', () => onArtBy());
       bar.append(art);
     }
+    fitBookmarkLabels(bar);
+    if (turned) {
+      // Opacity only, so it is the same gentle fade with Reduced Motion on.
+      for (const b of bar.querySelectorAll('.bookmark[data-tab]:not([data-tab="Spotlight"])')) {
+        b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+      }
+    }
   }
   for (const b of bar.querySelectorAll('.bookmark[data-tab]')) {
     const selected = b.dataset.tab === current;
     b.classList.toggle('is-selected', selected);
     if (selected) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
+  }
+}
+
+// Bookmark labels: the CSS size, made smaller one pixel at a time only where a label would
+// run past its ribbon or onto a third line (long names on narrow bookmarks). Sizes are in
+// stage pixels (offsetWidth ignores the stage's scale), so they never change with the screen.
+const LABEL_MAX_LINES = 2;
+const LABEL_MIN_PX = 14;
+
+export function fitBookmarkLabels(bar) {
+  const labels = [...bar.querySelectorAll('.bm-label')];
+  if (!labels.length) return;
+  // Not laid out yet (bar hidden): try again on the next frame.
+  if (!labels[0].offsetWidth) {
+    requestAnimationFrame(() => { if (labels[0].isConnected) fitBookmarkLabels(bar); });
+    return;
+  }
+  for (const label of labels) {
+    label.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(label).fontSize);
+    const lineHeight = parseFloat(getComputedStyle(label).lineHeight) / size;
+    const tooBig = () => label.scrollWidth > label.clientWidth + 0.5
+      || label.offsetHeight > size * lineHeight * LABEL_MAX_LINES + 1;
+    while (tooBig() && size > LABEL_MIN_PX) {
+      size -= 1;
+      label.style.fontSize = `${size}px`;
+    }
   }
 }
 

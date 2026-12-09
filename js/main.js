@@ -8,7 +8,7 @@ import { load, save, remove } from './storage.js';
 import { createSheetSync, liveLoader, loadDemoTabs, extractKey } from './sheet.js';
 import { defaultSettings } from './settings.js';
 import {
-  SPOTLIGHT, buildPools, visibleTabs, sayingsFor,
+  SPOTLIGHT, buildPools, visibleTabs, sayingsFor, barPages, pageOf, BAR_PAGE_SIZE,
 } from './shelf.js';
 import {
   composeSpotlight, composeGenre, surpriseFor, canRefresh, refreshDue, refreshCount, planRefresh,
@@ -403,13 +403,38 @@ async function resetToSpotlight() {
   panel.close(); // closing also re-locks the panel (SPEC 8.8)
   creditsScreen?.close();
   if (bookView.state === 'closed' && state.current !== SPOTLIGHT) selectTab(SPOTLIGHT);
+  // Idle Reset also brings the bar back to its first page.
+  if (bookView.state === 'closed' && barState.page !== 0) {
+    barState.page = 0;
+    renderBar();
+  }
 }
 
+// Paged bar (Phase 9). Turning the page never changes the shelf. When the pages themselves
+// change (a sheet sync adds or removes a genre), the bar jumps to the page holding the shelf.
+const barState = { page: 0, signature: '' };
+
 function renderBar(current = state.current) {
+  const pages = barPages(state.tabs.filter((t) => t !== SPOTLIGHT));
+  const signature = pages.map((p) => p.join('|')).join('/');
+  if (signature !== barState.signature) {
+    barState.signature = signature;
+    const holding = pageOf(pages, current);
+    barState.page = holding >= 0 ? holding : Math.min(barState.page, pages.length - 1);
+  }
   renderBottomBar(el.bar, {
-    tabs: state.tabs, current, sceneForTab, motifPath, onSelect: selectTab, onSurprise: surpriseMe,
+    tabs: [SPOTLIGHT, ...pages[barState.page]], current, sceneForTab, motifPath, onSelect: selectTab, onSurprise: surpriseMe,
     onArtBy: credits.length ? () => creditsScreen.open() : null,
+    paging: pages.length > 1
+      ? { page: barState.page, count: pages.length, size: BAR_PAGE_SIZE, onNext: () => turnBarPage(pages.length) }
+      : null,
   });
+}
+
+function turnBarPage(count) {
+  if (rot.sweeping) return;
+  barState.page = (barState.page + 1) % count;
+  renderBar();
 }
 
 // Works out today's theme; if it changed, the Spotlight page crossfades to its scene.
