@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" aria-hidden="true">
   <!-- Adventure &amp; Fantasy extra: a friendly dragon's tail dangling down past the castle window
-       (placed at x 1560 y 330, just under the window's stone transom). CSS sways it from its top edge.
+       (placed at x 1560 y 338 and clipped there, so it hangs from behind the stone transom). CSS sways it from its top edge.
        Palette: accent #5fae6e, sign #3f5f3a, wallTop #dfe9d8, red #b4513c, plankEdge #524536 (outline). -->
   <g id="tail" stroke="#524536" stroke-linejoin="round" stroke-linecap="round">
     <path d="M154.1 4.8L168.1 1.2L160 14.5ZM175.9 28.8L192.2 23.4L192.9 41.7ZM214.6 61.9L233.8 64.9L227.7 84.5ZM230.1 119.9L240.3 136.3L222.3 144ZM204.5 167.6L203.7 185.7L185.9 180.5ZM159.4 189.1L149.1 203.6L136.9 189.9ZM109.2 183.3L92.7 190.1L92.4 174.2ZM79.5 163.7L65.8 168.2L71.6 154.5ZM65.1 142.3L51.2 141.1L62.8 132.3Z" fill="#3f5f3a" stroke-width="4"/>

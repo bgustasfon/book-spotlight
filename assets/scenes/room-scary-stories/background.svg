@@ -32,17 +32,17 @@
   <rect width="1920" height="22" fill="#5a4632"/>
   <path d="M0 22H1920" stroke="#2b2620" stroke-width="4"/>
 
-  <!-- peeling wallpaper: bare plaster patches with curled flaps -->
+  <!-- peeling wallpaper: bare plaster patches (outlined, so they read as torn paper) with the curled-back flaps showing the paper's pale underside -->
   <g stroke="#2b2620" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M446 482c22-8 40 4 62-4l4 46c-8 20 6 42-4 64l-50 2c6-30-14-64-12-108z" fill="#f3d9a8" opacity="0.2" stroke="none"/>
-    <path d="M508 478c22 8 34 34 26 60-8-10-20-12-30-6z" fill="#6d5f4b"/>
+    <path d="M446 482c22-8 40 4 62-4l4 46c-8 20 6 42-4 64l-50 2c6-30-14-64-12-108z" fill="#8f8068" stroke-width="3"/>
+    <path d="M508 478c22 8 34 34 26 60-8-10-20-12-30-6z" fill="#d8c49c"/>
     <path d="M516 500c8 6 12 16 10 26" fill="none" stroke-width="3"/>
-    <path d="M1430 166c16-4 30 4 44 0l2 70c-14 10-30 4-46 8z" fill="#f3d9a8" opacity="0.2" stroke="none"/>
-    <path d="M1430 244c-4 16 4 34 22 40 0-14 6-26 22-32z" fill="#6d5f4b"/>
-    <path d="M30 600c24-6 50 6 76-2l-2 58c-26 6-50-6-74 2z" fill="#f3d9a8" opacity="0.18" stroke="none"/>
-    <path d="M106 598c20 10 26 32 16 52-6-12-14-16-24-14z" fill="#6d5f4b"/>
-    <path d="M1474 470c10 0 20 6 26 2l-2 44c-8 4-18-2-26 0z" fill="#f3d9a8" opacity="0.18" stroke="none"/>
-    <path d="M1474 468c-14 6-20 22-12 38 6-10 12-14 22-12z" fill="#6d5f4b"/>
+    <path d="M1430 166c16-4 30 4 44 0l2 70c-14 10-30 4-46 8z" fill="#8f8068" stroke-width="3"/>
+    <path d="M1430 244c-4 16 4 34 22 40 0-14 6-26 22-32z" fill="#d8c49c"/>
+    <path d="M30 600c24-6 50 6 76-2l-2 58c-26 6-50-6-74 2z" fill="#8f8068" stroke-width="3"/>
+    <path d="M106 598c20 10 26 32 16 52-6-12-14-16-24-14z" fill="#d8c49c"/>
+    <path d="M1474 470c10 0 20 6 26 2l-2 44c-8 4-18-2-26 0z" fill="#8f8068" stroke-width="3"/>
+    <path d="M1474 468c-14 6-20 22-12 38 6-10 12-14 22-12z" fill="#d8c49c"/>
   </g>
 
   <!-- wainscoting, chair rail and floor -->

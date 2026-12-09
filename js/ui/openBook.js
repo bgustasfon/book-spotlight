@@ -1,12 +1,19 @@
-// Open book view (SPEC 7.4): the book slides out of its slot into a large panel; the X or a
-// tap outside slides it back. "If you like this, try..." swaps in another book. Phase 7 adds sounds.
+// Open book view (SPEC 7.4): the book flies out of its slot as a closed book, then its front
+// cover swings open on the spine. The inside of the cover is the left page, with the cover art;
+// the right page holds the summary. The X or a tap outside closes it the same way, backwards.
+// "If you like this, try..." swaps in another book.
 
 import { STRINGS } from '../strings.js';
 import { bookCover } from './covers.js';
 import { rectTransform, done, fade, isReducedMotion } from './animations.js';
 
-export const PANEL = { x: 310, y: 150, width: 1300, height: 780 };
-export const COVER = { x: PANEL.x + 70, y: PANEL.y + 90, width: 400, height: 600 };
+// The spread is centred on the stage: the cover board (left when open) and the page (right).
+export const SPINE_X = 840;
+export const BOARD = { x: SPINE_X, y: 150, width: 520, height: 780 }; // closed: the front cover over the page
+export const PANEL = { x: SPINE_X, y: 150, width: 760, height: 780 }; // the right page
+export const COVER = { x: SPINE_X - BOARD.width + 60, y: BOARD.y + 90, width: 400, height: 600 }; // art on the left page
+const CLOSED_PAGE = `scaleX(${BOARD.width / PANEL.width})`; // the page tucked under the closed cover
+const OPEN_HINGE = 'rotateY(-180deg)';
 export const TEXT_SCALE = { Normal: 1, Large: 1.2, 'Extra Large': 1.4 };
 
 /**
@@ -122,28 +129,46 @@ export function createBookView({
     if (!view.tryOpen()) return false;
     const backdrop = document.createElement('div');
     backdrop.className = 'book-backdrop';
-    const { panel, cover } = buildBook(book);
+    const { panel, board, hinge, text } = buildBook(book);
     backdrop.addEventListener('click', () => closeBook());
-    stage.append(backdrop, panel, cover);
+    stage.append(backdrop, panel, board);
     markLong(panel);
-    current = { book, backdrop, panel, cover };
+    current = { book, backdrop, panel, board, hinge, text };
     getSlotEl(book.key)?.classList.add('is-lifted');
     onChange(true);
 
+    // Static styles are the open book; the animations below start from the closed one.
     if (isReducedMotion() || !from) {
-      await Promise.all([fade(backdrop, 0, 1), fade(panel, 0, 1), fade(cover, 0, 1)]);
+      await Promise.all([fade(backdrop, 0, 1), fade(panel, 0, 1), fade(board, 0, 1)]);
     } else {
+      const FLY = 440;
+      const SWING = 720;
+      const shadeFront = hinge.querySelector('.ob-face-front .ob-shade');
+      const shadeBack = hinge.querySelector('.ob-face-back .ob-shade');
       await Promise.all([
-        fade(backdrop, 0, 1, 260),
-        done(panel.animate([
-          { opacity: 0, transform: 'translateX(-40px) scale(0.97)' },
-          { opacity: 1, transform: 'none' },
-        ], { duration: 380, delay: 120, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both' })),
-        done(cover.animate([
-          { transform: rectTransform(from, COVER), offset: 0 },
-          { transform: `${rectTransform(from, COVER)} translateY(-6%)`, offset: 0.15 },
+        fade(backdrop, 0, 1, 300),
+        // Out of the slot, a little lift, into the middle of the screen as a closed book.
+        done(board.animate([
+          { transform: rectTransform(from, BOARD) },
+          { transform: `${rectTransform(from, BOARD)} translateY(-5%)`, offset: 0.18 },
           { transform: 'none' },
-        ], { duration: 520, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'both' })),
+        ], { duration: FLY, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'backwards' })),
+        // The cover swings open on the spine.
+        done(hinge.animate([{ transform: 'rotateY(0deg)' }, { transform: OPEN_HINGE }],
+          { duration: SWING, delay: FLY, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'backwards' })),
+        done(shadeFront.animate([{ opacity: 0 }, { opacity: 0.45 }],
+          { duration: SWING / 2, delay: FLY, easing: 'ease-in', fill: 'backwards' })),
+        done(shadeBack.animate([{ opacity: 0.45 }, { opacity: 0 }],
+          { duration: SWING / 2, delay: FLY + SWING / 2, easing: 'ease-out', fill: 'backwards' })),
+        // The page waits under the closed cover, then opens out to full width.
+        done(panel.animate([
+          { opacity: 0, transform: CLOSED_PAGE },
+          { opacity: 1, transform: CLOSED_PAGE, offset: 0.4 },
+          { opacity: 1, transform: CLOSED_PAGE, offset: 0.55 },
+          { opacity: 1, transform: 'none' },
+        ], { duration: FLY + SWING * 0.7, easing: 'ease-in-out', fill: 'backwards' })),
+        ...[text, panel.querySelector('.ob-close')].map((el) => done(el.animate([{ opacity: 0 }, { opacity: 1 }],
+          { duration: 300, delay: FLY + SWING * 0.6, easing: 'ease-out', fill: 'backwards' }))),
       ]);
     }
     view.opened();
@@ -155,12 +180,38 @@ export function createBookView({
     panel.style.setProperty('--text-scale', getTextScale());
     close.addEventListener('click', () => closeBook());
     panel.addEventListener('click', (e) => e.stopPropagation());
-    const cover = bookCover(book);
-    cover.classList.add('ob-cover');
-    Object.assign(cover.style, {
-      left: `${COVER.x}px`, top: `${COVER.y}px`, width: `${COVER.width}px`, height: `${COVER.height}px`,
+
+    // The cover board: a hinge that turns on the spine, with the cover on the front and the
+    // inside of the cover (the left page, showing the cover art) on the back.
+    const board = document.createElement('div');
+    board.className = 'ob-board';
+    Object.assign(board.style, {
+      left: `${BOARD.x}px`, top: `${BOARD.y}px`, width: `${BOARD.width}px`, height: `${BOARD.height}px`,
     });
-    return { panel, cover };
+    board.addEventListener('click', (e) => e.stopPropagation()); // a tap on the left page keeps the book open
+    const hinge = document.createElement('div');
+    hinge.className = 'ob-hinge';
+    hinge.style.transform = OPEN_HINGE;
+    const front = document.createElement('div');
+    front.className = 'ob-face ob-face-front';
+    front.append(bookCover(book));
+    const back = document.createElement('div');
+    back.className = 'ob-face ob-face-back';
+    const art = bookCover(book);
+    art.classList.add('ob-cover');
+    Object.assign(art.style, {
+      left: `${COVER.x - (SPINE_X - BOARD.width)}px`, top: `${COVER.y - BOARD.y}px`,
+      width: `${COVER.width}px`, height: `${COVER.height}px`,
+    });
+    back.append(art);
+    for (const face of [front, back]) {
+      const shade = document.createElement('div');
+      shade.className = 'ob-shade';
+      face.append(shade);
+    }
+    hinge.append(front, back);
+    board.append(hinge);
+    return { panel, board, hinge, text: panel.querySelector('.ob-text') };
   }
 
   // The summary comes first: if the "try..." strip would leave it fewer than 4 lines
@@ -181,41 +232,53 @@ export function createBookView({
   async function swap(book) {
     if (view.state !== 'open' || !current) return false;
     const old = current;
-    const { panel, cover } = buildBook(book);
+    const { panel, board, hinge, text } = buildBook(book);
     old.panel.after(panel);
-    panel.after(cover);
+    old.board.after(board);
     markLong(panel);
     getSlotEl(old.book.key)?.classList.remove('is-lifted');
     getSlotEl(book.key)?.classList.add('is-lifted');
-    current = { ...old, book, panel, cover };
+    current = { ...old, book, panel, board, hinge, text };
     onChange(true);
-    await Promise.all([fade(panel, 0, 1, 240), fade(cover, 0, 1, 240), fade(old.panel, 1, 0, 200), fade(old.cover, 1, 0, 200)]);
+    await Promise.all([fade(panel, 0, 1, 240), fade(board, 0, 1, 240), fade(old.panel, 1, 0, 200), fade(old.board, 1, 0, 200)]);
     old.panel.remove();
-    old.cover.remove();
+    old.board.remove();
     return true;
   }
 
   async function closeBook({ instant = false } = {}) {
     if (!view.tryClose()) return false;
-    const { book, backdrop, panel, cover } = current;
+    const { book, backdrop, panel, board, hinge, text } = current;
     const slotEl = getSlotEl(book.key);
     const to = slotEl && slotEl.dataset.rect ? JSON.parse(slotEl.dataset.rect) : null;
 
     if (!instant) {
       if (isReducedMotion() || !to) {
-        await Promise.all([fade(backdrop, 1, 0), fade(panel, 1, 0), fade(cover, 1, 0)]);
+        await Promise.all([fade(backdrop, 1, 0), fade(panel, 1, 0), fade(board, 1, 0)]);
       } else {
+        const SWING = 520;
+        const FLY = 380;
+        const opts = (duration, delay = 0, easing = 'ease-in-out') => ({ duration, delay, easing, fill: 'forwards' });
         await Promise.all([
-          fade(backdrop, 1, 0, 320),
-          fade(panel, 1, 0, 200),
-          done(cover.animate([{ transform: 'none' }, { transform: rectTransform(to, COVER) }],
-            { duration: 420, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' })),
+          fade(text, 1, 0, 140),
+          fade(panel.querySelector('.ob-close'), 1, 0, 140),
+          // The page tucks back under the cover as it comes over, then hides behind it.
+          done(panel.animate([
+            { opacity: 1, transform: 'none' },
+            { opacity: 1, transform: CLOSED_PAGE, offset: 0.55 },
+            { opacity: 0, transform: CLOSED_PAGE, offset: 0.85 },
+            { opacity: 0, transform: CLOSED_PAGE },
+          ], opts(SWING))),
+          done(hinge.animate([{ transform: OPEN_HINGE }, { transform: 'rotateY(0deg)' }], opts(SWING, 0, 'cubic-bezier(.5,0,.4,1)'))),
+          done(board.animate([{ transform: 'none' }, { transform: rectTransform(to, BOARD) }],
+            opts(FLY, SWING, 'cubic-bezier(.5,0,.3,1)'))),
+          done(backdrop.animate([{ opacity: 1 }, { opacity: 0 }], opts(320, SWING))),
         ]);
       }
     }
     backdrop.remove();
     panel.remove();
-    cover.remove();
+    board.remove();
     // The slot may have been redrawn while the book was open, so look it up again.
     getSlotEl(book.key)?.classList.remove('is-lifted');
     current = null;

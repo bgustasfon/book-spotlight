@@ -138,10 +138,10 @@
     <path d="M306 460l-20 200M410 466l14 200" fill="none" stroke-width="3" opacity="0.6"/>
     <circle cx="372" cy="520" r="4" fill="#45301f"/><circle cx="372" cy="560" r="4" fill="#45301f"/>
     <circle cx="374" cy="650" r="4" fill="#45301f"/>
-    <!-- fedora on the left hook -->
-    <path d="M246 456q50-14 100 0" fill="none" stroke="#2a2433" stroke-width="10"/>
-    <path d="M262 452l6-32q28-10 56 0l6 32z" fill="#3a3346"/>
-    <path d="M266 438q30 8 62 0" fill="none" stroke="#9b7fd6" stroke-width="7"/>
+    <!-- fedora resting on top of the stand -->
+    <path d="M296 404l6-32q28-10 56 0l6 32z" fill="#3a3346"/>
+    <path d="M300 390q30 8 62 0" fill="none" stroke="#9b7fd6" stroke-width="7"/>
+    <path d="M280 408q50-14 100 0" fill="none" stroke="#2a2433" stroke-width="10"/>
   </g>
 
   <!-- left: umbrella stand and a crumpled note -->

@@ -116,7 +116,10 @@
 
   <!-- headphones hanging on a hook beside the desk -->
   <g class="o">
-    <circle cx="512" cy="472" r="6" fill="#c79a6f"/>
+    <!-- a wooden peg on a little plate, drawn so the band visibly hangs from it -->
+    <rect x="500" y="446" width="24" height="16" rx="4" fill="#c79a6f"/>
+    <path d="M512 462v14" fill="none" stroke="#5c3a40" stroke-width="10" stroke-linecap="round"/>
+    <path d="M512 462v14" fill="none" stroke="#c79a6f" stroke-width="5" stroke-linecap="round"/>
     <path d="M486 560c-8-56 4-82 26-86s34 30 26 86" fill="none" stroke-width="10" stroke="#5c3a40"/>
     <path d="M486 560c-8-56 4-82 26-86s34 30 26 86" fill="none" stroke-width="4" stroke="#a8506a"/>
     <rect x="474" y="548" width="24" height="44" rx="11" fill="#e66b93"/>

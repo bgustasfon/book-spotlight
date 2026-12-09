@@ -94,8 +94,15 @@ function buildLayer(scene, pieces, signEl) {
   const extra = (x) => {
     const el = img(`piece-extra motion-${x.motion}`, x.url);
     el.dataset.extra = x.name;
-    Object.assign(el.style, { left: `${x.x}px`, top: `${x.y}px`, width: `${x.width}px`, height: `${x.height}px` });
-    return el;
+    const box = { left: `${x.x}px`, top: `${x.y}px`, width: `${x.width}px`, height: `${x.height}px` };
+    if (!x.clip) return Object.assign(el.style, box), el;
+    // clip: the moving art stays inside its box (rain inside the window frame).
+    const wrap = document.createElement('div');
+    wrap.className = 'piece-clip';
+    Object.assign(wrap.style, box);
+    Object.assign(el.style, { left: '0px', top: '0px', width: '100%', height: '100%' });
+    wrap.append(el);
+    return wrap;
   };
   for (const x of pieces.extras.filter((e) => !e.front)) layer.append(extra(x));
 

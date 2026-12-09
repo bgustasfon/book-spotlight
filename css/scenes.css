@@ -5,13 +5,14 @@
 .piece-sign { object-fit: contain; }
 .piece-surface { height: auto; }
 .scene .plank { position: absolute; }
+.piece-clip { position: absolute; overflow: hidden; pointer-events: none; }
 
 /* Ambient motion on extras (9.4): slow and subtle, all off under Reduced Motion (SPEC 13). */
 .motion-twinkle { animation: amb-twinkle 6s ease-in-out infinite alternate; }
 .motion-sway { transform-origin: 50% 0; animation: amb-sway 7s ease-in-out infinite alternate; }
 .motion-drift-across { animation: amb-drift-across 40s linear infinite alternate; }
 .motion-drift-down { animation: amb-drift-down 1.6s linear infinite; }
-.motion-roll { animation: amb-roll 46s linear infinite; }
+.motion-roll { animation: amb-roll 24s ease-in-out infinite; }
 .motion-peek { animation: amb-peek 18s ease-in-out infinite; }
 .motion-flicker { transform-origin: 50% 100%; animation: amb-flicker 2.4s ease-in-out infinite alternate; }
 .motion-sweep { transform-origin: 50% 0; animation: amb-sweep 16s ease-in-out infinite alternate; }
@@ -23,11 +24,12 @@
 @keyframes amb-sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
 @keyframes amb-drift-across { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
 @keyframes amb-drift-down { from { transform: translateY(-40px); } to { transform: translateY(0); } }
+/* The robot patrols the floor in the left margin only, so it never passes behind the books. */
 @keyframes amb-roll {
-  0% { transform: translateX(0); }
-  45% { transform: translateX(1720px); }
-  50% { transform: translateX(1720px) scaleX(-1); }
-  95% { transform: translateX(0) scaleX(-1); }
+  0%, 6% { transform: translateX(0); }
+  44% { transform: translateX(330px); }
+  50% { transform: translateX(330px) scaleX(-1); }
+  94% { transform: translateX(0) scaleX(-1); }
   100% { transform: translateX(0); }
 }
 @keyframes amb-peek {

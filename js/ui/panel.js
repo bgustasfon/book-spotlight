@@ -141,18 +141,32 @@ export function createPanel({ stage, getModel, actions }) {
   corner.append(owl);
   stage.append(corner);
 
-  const hold = createHold({ onHeld: () => open(), ms: PANEL_CORNER.holdMs });
+  // A ring that fills while an adult holds, so they know the hold is working. It only shows
+  // after the first second, so a student's quick tap in the corner reveals nothing.
+  const ring = h('div', 'hold-ring');
+  ring.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/></svg>';
+  corner.append(ring);
+  const showRing = (on) => {
+    ring.classList.toggle('is-holding', on);
+    ring.style.setProperty('--hold-ms', `${PANEL_CORNER.holdMs}ms`);
+  };
+  const hold = createHold({ onHeld: () => { showRing(false); open(); }, ms: PANEL_CORNER.holdMs });
   const pointers = new Set();
   corner.addEventListener('pointerdown', (e) => {
     pointers.add(e.pointerId);
-    if (pointers.size === 1) hold.start();
-    else hold.cancel(); // a second finger is a student playing, not an adult holding
+    // Capture keeps the hold going if the finger or mouse wobbles a little past the corner's edge.
+    try { corner.setPointerCapture(e.pointerId); } catch { /* not supported */ }
+    if (pointers.size === 1) { hold.start(); showRing(true); }
+    else { hold.cancel(); showRing(false); } // a second finger is a student playing, not an adult holding
   });
   const lift = (e) => {
     pointers.delete(e.pointerId);
     hold.cancel();
+    showRing(false);
   };
-  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) corner.addEventListener(type, lift);
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) corner.addEventListener(type, lift);
+  // A long press would otherwise open the browser's menu, or the iPad callout, and end the hold.
+  for (const type of ['contextmenu', 'selectstart', 'dragstart']) corner.addEventListener(type, (e) => e.preventDefault());
 
   // ---------- Panel shell ----------
   const root = h('div', 'panel');

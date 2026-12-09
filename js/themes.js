@@ -29,8 +29,9 @@ const MOTIF = {
  *   surfaces: 'single' (one surface file on every row) or 'rows' (surface-top, -middle, -bottom)
  *   stand: where each row's standing edge is, as a fraction down the surface image (9.5).
  *     Claude's SVGs put it at the top (0). Set it here if a student's drawing needs it.
- *   extras: [{ name, x, y, width, height, motion, front }] in stage pixels. motion is a CSS class
- *     in css/scenes.css; front: true draws it in front of the surfaces (behind the books).
+ *   extras: [{ name, x, y, width, height, motion, front, clip }] in stage pixels. motion is a CSS class
+ *     in css/scenes.css; front: true draws it in front of the surfaces (behind the books); clip: true
+ *     keeps the moving art inside its box.
  *   drawn: true once Claude's SVGs exist for every piece. Seasons are drawn in Phase 8.
  *   theme / touches (seasons): the theme name and its three genre room touches (Phase 8).
  */
@@ -45,7 +46,7 @@ export const SCENES = [
     palette: { wallTop: '#dfe9d8', wallBottom: '#9fb48e', plank: '#7b6a55', plankEdge: '#524536', sign: '#3f5f3a', signText: '#f6f1df', spot: '#b9d39a', accent: '#5fae6e' },
     drawn: true, surfaces: 'rows', stand: S0,
     extras: [
-      { name: 'dragon-tail', x: 1560, y: 330, width: 260, height: 200, motion: 'sway' },
+      { name: 'dragon-tail', x: 1560, y: 338, width: 260, height: 200, motion: 'sway', clip: true },
       { name: 'sparkles', x: 80, y: 140, width: 380, height: 600, motion: 'twinkle' },
     ] },
   { id: 'room-sci-fi', kind: 'room', tab: 'Sci-Fi', name: 'Sci-Fi', motif: 'rocket',
@@ -59,20 +60,20 @@ export const SCENES = [
     palette: { wallTop: '#3a3346', wallBottom: '#6b5d74', plank: '#6e4e36', plankEdge: '#45301f', sign: '#2a2433', signText: '#f1e6c8', spot: '#c3b2d9', accent: '#9b7fd6' },
     drawn: true, surfaces: 'rows', stand: S0,
     extras: [
-      { name: 'rain', x: 1520, y: 170, width: 300, height: 400, motion: 'drift-down' },
+      { name: 'rain', x: 1520, y: 170, width: 300, height: 400, motion: 'drift-down', clip: true },
       { name: 'spotlight', x: 0, y: 0, width: 1920, height: 930, motion: 'sweep' },
     ] },
   { id: 'room-scary-stories', kind: 'room', tab: 'Scary Stories', name: 'Scary Stories', motif: 'ghost',
     palette: { wallTop: '#3b3a32', wallBottom: '#6d5f4b', plank: '#5a4632', plankEdge: '#382a1d', sign: '#2b2620', signText: '#f3d9a8', spot: '#e3b07c', accent: '#e07b3c' },
     drawn: true, surfaces: 'rows', stand: S0,
     extras: [
-      { name: 'ghost', x: 1640, y: 420, width: 200, height: 240, motion: 'peek' },
+      { name: 'ghost', x: 1640, y: 420, width: 200, height: 240, motion: 'peek', clip: true },
       { name: 'flames', x: 100, y: 230, width: 300, height: 120, motion: 'flicker' },
     ] },
   { id: 'room-real-life', kind: 'room', tab: 'Real Life', name: 'Real Life', motif: 'house',
     palette: { wallTop: '#fbeee6', wallBottom: '#f0c9b4', plank: '#c79a6f', plankEdge: '#8f6845', sign: '#a8506a', signText: '#fff4f0', spot: '#f4b6c6', accent: '#e66b93' },
     drawn: true, surfaces: 'rows', stand: S0,
-    extras: [{ name: 'curtain', x: 1500, y: 120, width: 140, height: 560, motion: 'sway' }] },
+    extras: [{ name: 'curtain', x: 1466, y: 96, width: 140, height: 560, motion: 'sway' }] },
   { id: 'room-graphic-novels', kind: 'room', tab: 'Graphic Novels', name: 'Graphic Novels', motif: 'bubble',
     palette: { wallTop: '#fff3c9', wallBottom: '#ffd36e', plank: '#3e8fd0', plankEdge: '#245d8c', sign: '#c8352a', signText: '#fff8e1', spot: '#ffd36e', accent: '#ec5240' },
     drawn: true, surfaces: 'rows', stand: S0,

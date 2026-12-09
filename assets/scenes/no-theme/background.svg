@@ -91,11 +91,13 @@
     <rect x="1476" y="660" width="368" height="26" rx="4" fill="#8a5a35" stroke="#5e3b21" stroke-width="4"/>
     <!-- curtain rod and curtains -->
     <rect x="1440" y="112" width="440" height="12" rx="6" fill="#e8c27a" stroke="#5e3b21" stroke-width="4"/>
-    <path d="M1452 124h96c-6 120 10 260 -6 400 -4 40 18 80 30 120h-128z" fill="#4c6e5d" stroke="#3b2414" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M1478 130c-6 150 6 330 0 500M1510 130c4 140-6 320 6 470" fill="none" stroke="#3d5a4b" stroke-width="5" stroke-linecap="round"/>
-    <path d="M1868 124h-96c6 120 -10 260 6 400 4 40 -18 80 -30 120h128z" fill="#4c6e5d" stroke="#3b2414" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M1842 130c6 150 -6 330 0 500M1810 130c-4 140 6 320 -6 470" fill="none" stroke="#3d5a4b" stroke-width="5" stroke-linecap="round"/>
-    <path d="M1532 520c22 6 34 6 50 0M1738 520c22 6 34 6 50 0" stroke="#e8c27a" stroke-width="8" stroke-linecap="round"/>
+    <!-- each curtain is gathered at its waist by a gold tieback that wraps around it -->
+    <g id="curtain-left">
+      <path d="M1452 124H1562C1558 260 1532 420 1522 520C1534 580 1566 622 1586 660H1452Z" fill="#4c6e5d" stroke="#3b2414" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M1480 130c-2 130 0 260-2 380M1508 130c2 130-4 260-6 380M1478 530c0 40 2 80 4 120M1502 530c6 40 16 80 30 120" fill="none" stroke="#3d5a4b" stroke-width="5" stroke-linecap="round"/>
+      <path d="M1448 510c26 14 54 16 80 2l2 18c-28 14-56 12-82-2z" fill="#e8c27a" stroke="#5e3b21" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <use href="#curtain-left" transform="matrix(-1 0 0 1 3320 0)"/>
   </g>
 
   <!-- right: a potted plant on the floor -->
