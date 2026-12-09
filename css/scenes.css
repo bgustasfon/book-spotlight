@@ -7,6 +7,8 @@
 .piece-touch { object-fit: contain; object-position: 50% 100%; }
 .scene .plank { position: absolute; }
 .piece-clip { position: absolute; overflow: hidden; pointer-events: none; }
+/* Falling petals fade in and out at the edges of their box instead of being cut off. */
+.piece-fade { mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 78%, transparent 100%); }
 
 /* Ambient motion on extras (9.4): slow and subtle, all off under Reduced Motion (SPEC 13). */
 .motion-twinkle { animation: amb-twinkle 6s ease-in-out infinite alternate; }
@@ -20,6 +22,7 @@
 .motion-pop { animation: amb-pop 9s ease-in-out infinite; }
 .motion-pop + .motion-pop { animation-delay: -4.5s; }
 .motion-glow { animation: amb-glow 10s ease-in-out infinite alternate; }
+.motion-bob { animation: amb-bob 5s ease-in-out infinite alternate; }
 /* Snow: the art is 120 px taller than its window and repeats every 120 px, so the loop is seamless. */
 .piece-clip > .motion-snowfall { top: -120px !important; height: calc(100% + 120px) !important; animation: amb-snowfall 9s linear infinite; }
 
@@ -51,6 +54,7 @@
   80%, 92% { transform: scale(1); opacity: 1; }
 }
 @keyframes amb-glow { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes amb-bob { from { transform: translateY(-10px); } to { transform: translateY(10px); } }
 @keyframes amb-snowfall { from { transform: translateY(0); } to { transform: translateY(120px); } }
 
 .reduced-motion .scene [class*="motion-"] { animation: none; }

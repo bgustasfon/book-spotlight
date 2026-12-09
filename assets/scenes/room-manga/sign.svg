@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 220" aria-hidden="true">
+  <!-- Manga sign: a speech bubble. Palette: wall #fbf4ee to #e7d3cf, wood #a8835e/#6e5238, sign #22223a, white #ffffff, accent #5c6bc0, blossom #f4a7bb/#e46f8f, lantern #d9534f, outline #2b2433. Blank: the kiosk writes the title in #ffffff. The middle 80% is flat #22223a. -->
+  <path d="M90 26H1510Q1574 26 1574 92V140Q1574 186 1510 186H330L270 216L282 186H90Q26 186 26 140V92Q26 26 90 26Z" fill="#2b2433" opacity="0.25" transform="translate(6 6)"/>
+  <path d="M90 20H1510Q1574 20 1574 86V134Q1574 180 1510 180H330L270 210L282 180H90Q26 180 26 134V86Q26 20 90 20Z" fill="#22223a" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M90 20H1510Q1574 20 1574 86V134Q1574 180 1510 180H330L270 210L282 180H90Q26 180 26 134V86Q26 20 90 20Z" fill="none" stroke="#2b2433" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#f4a7bb" stroke="#ffffff" stroke-width="3"><circle cx="92" cy="100" r="16"/><circle cx="1508" cy="100" r="16"/></g>
+  <g fill="#e46f8f"><circle cx="92" cy="100" r="6"/><circle cx="1508" cy="100" r="6"/></g>
+  <path d="M60 62l10 10M60 138l10-10M1540 62l-10 10M1540 138l-10-10" stroke="#5c6bc0" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -112,7 +112,7 @@ function buildLayer(scene, pieces, signEl, touches) {
     if (!x.clip) return Object.assign(el.style, box), el;
     // clip: the moving art stays inside its box (rain inside the window frame).
     const wrap = document.createElement('div');
-    wrap.className = 'piece-clip';
+    wrap.className = x.fade ? 'piece-clip piece-fade' : 'piece-clip';
     Object.assign(wrap.style, box);
     Object.assign(el.style, { left: '0px', top: '0px', width: '100%', height: '100%' });
     wrap.append(el);

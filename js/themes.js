@@ -49,7 +49,7 @@ function blossomPath() {
  *     Claude's SVGs put it at the top (0). Set it here if a student's drawing needs it.
  *   extras: [{ name, x, y, width, height, motion, front, clip }] in stage pixels. motion is a CSS class
  *     in css/scenes.css; front: true draws it in front of the surfaces (behind the books); clip: true
- *     keeps the moving art inside its box.
+ *     keeps the moving art inside its box; fade: true (with clip) softens the box's top and bottom edges.
  *   drawn: true once Claude's SVGs exist for every piece. For seasons this also covers the three
  *     genre room touches in assets/touches/<touchFolder>/ (Phase 8).
  *   theme / touches (seasons): the theme name and its three genre room touches (Phase 8).
@@ -111,7 +111,7 @@ export const SCENES = [
     drawn: true, surfaces: 'rows', stand: S0,
     extras: [] },
   // Phase 9 rooms. drawn: false shows the code placeholder until their art lands (steps 9.3 to 9.5).
-  // Romance and Historical Fiction were drawn in 9.3.
+  // Romance and Historical Fiction were drawn in 9.3, Humor and Manga in 9.4.
   { id: 'room-romance', kind: 'room', tab: 'Romance', name: 'Romance', motif: 'heart',
     palette: { wallTop: '#fde8e4', wallBottom: '#f2b8b5', plank: '#c99a7a', plankEdge: '#8f6447', sign: '#9e2f45', signText: '#fff1f3', spot: '#f7b5b0', accent: '#c9304f' },
     drawn: true, surfaces: 'rows', stand: S0,
@@ -128,10 +128,18 @@ export const SCENES = [
     ] },
   { id: 'room-humor', kind: 'room', tab: 'Humor', name: 'Humor', motif: 'smile',
     palette: { wallTop: '#e9f7d4', wallBottom: '#a9dc6a', plank: '#f08a3c', plankEdge: '#b05a1c', sign: '#6a2f8f', signText: '#fff6e0', spot: '#c8ec8f', accent: '#9ccc3c' },
-    drawn: false, surfaces: 'rows', stand: S0, extras: [] },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [
+      { name: 'balloons', x: 1500, y: 130, width: 360, height: 430, motion: 'bob' },
+      { name: 'jack', x: 160, y: 545, width: 140, height: 200, motion: 'pop' },
+    ] },
   { id: 'room-manga', kind: 'room', tab: 'Manga', name: 'Manga', motif: 'blossom',
     palette: { wallTop: '#fbf4ee', wallBottom: '#e7d3cf', plank: '#a8835e', plankEdge: '#6e5238', sign: '#22223a', signText: '#ffffff', spot: '#f6c6d3', accent: '#5c6bc0' },
-    drawn: false, surfaces: 'rows', stand: S0, extras: [] },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [
+      { name: 'petals', x: 1480, y: 140, width: 420, height: 400, motion: 'snowfall', clip: true, fade: true },
+      { name: 'lantern', x: 470, y: 30, width: 80, height: 200, motion: 'sway' },
+    ] },
   { id: 'room-dystopian', kind: 'room', tab: 'Dystopian', name: 'Dystopian', motif: 'ruins',
     palette: { wallTop: '#4a4d47', wallBottom: '#7b7d6c', plank: '#6b6a60', plankEdge: '#3e3d36', sign: '#262622', signText: '#e8e2c4', spot: '#c9c08a', accent: '#c2b04a' },
     drawn: false, surfaces: 'rows', stand: S0, extras: [] },

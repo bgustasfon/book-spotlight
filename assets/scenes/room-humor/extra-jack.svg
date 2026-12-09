@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 200" aria-hidden="true">
+  <!-- Humor extra: the jack that pops out of the box on the floor. CSS pops it in and out. Palette: wall #e9f7d4 to #a9dc6a, wood #f08a3c/#b05a1c, sign #6a2f8f, cream #fff6e0, accent #9ccc3c, yellow #ffd23f, red #ef5a4c, blue #5ec4e8, outline #3b2a44. -->
+  <path d="M70 200Q90 195 70 190Q50 185 70 180Q90 175 70 170Q50 165 70 160Q90 155 70 150Q50 145 70 140Q90 135 70 130Q50 125 70 120Q90 115 70 110" fill="none" stroke="#3b2a44" stroke-width="5"/>
+  <circle cx="70" cy="74" r="40" fill="#fff6e0" stroke="#3b2a44" stroke-width="5"/>
+  <path d="M30 60L10 20L48 40L70 4L92 40L130 20L110 60Z" fill="#6a2f8f" stroke="#3b2a44" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#ffd23f" stroke="#3b2a44" stroke-width="4"><circle cx="10" cy="20" r="8"/><circle cx="70" cy="4" r="8"/><circle cx="130" cy="20" r="8"/></g>
+  <g fill="#3b2a44"><circle cx="56" cy="70" r="5"/><circle cx="84" cy="70" r="5"/></g>
+  <circle cx="70" cy="84" r="8" fill="#ef5a4c"/>
+  <path d="M50 94Q70 112 90 94" fill="none" stroke="#3b2a44" stroke-width="5" stroke-linecap="round"/>
+</svg>

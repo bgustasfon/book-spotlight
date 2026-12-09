@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 200" aria-hidden="true">
+  <!-- Manga extra: a round paper lantern hanging from its top. CSS sways it. Palette: wall #fbf4ee to #e7d3cf, wood #a8835e/#6e5238, sign #22223a, white #ffffff, accent #5c6bc0, blossom #f4a7bb/#e46f8f, lantern #d9534f, outline #2b2433. -->
+  <path d="M40 0V30" stroke="#2b2433" stroke-width="4"/>
+  <rect x="22" y="28" width="36" height="12" rx="3" fill="#2b2433"/>
+  <ellipse cx="40" cy="96" rx="38" ry="58" fill="#d9534f" stroke="#2b2433" stroke-width="4"/>
+  <path d="M8 76Q40 70 72 76M4 100Q40 94 76 100M8 122Q40 116 72 122" fill="none" stroke="#2b2433" stroke-width="3" opacity="0.6"/>
+  <ellipse cx="28" cy="80" rx="8" ry="20" fill="#ffffff" opacity="0.3"/>
+  <rect x="22" y="152" width="36" height="12" rx="3" fill="#2b2433"/>
+  <path d="M34 164v26M40 164v30M46 164v26" stroke="#d9534f" stroke-width="4" stroke-linecap="round"/>
+</svg>

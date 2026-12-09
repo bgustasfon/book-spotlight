@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 220" aria-hidden="true">
+  <!-- Humor sign: a wobbly board with googly eyes on the ends. Palette: wall #e9f7d4 to #a9dc6a, wood #f08a3c/#b05a1c, sign #6a2f8f, cream #fff6e0, accent #9ccc3c, yellow #ffd23f, red #ef5a4c, blue #5ec4e8, outline #3b2a44. Blank: the kiosk writes the title in #fff6e0. The middle 80% is flat #6a2f8f. -->
+  <path d="M50 44Q800 20 1550 44Q1584 120 1550 196Q800 220 50 196Q16 120 50 44Z" fill="#3b2a44" opacity="0.25" transform="translate(6 8)"/>
+  <path d="M50 36Q800 12 1550 36Q1584 112 1550 188Q800 212 50 188Q16 112 50 36Z" fill="#9ccc3c" stroke="#3b2a44" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M74 54Q800 34 1526 54Q1552 112 1526 170Q800 190 74 170Q48 112 74 54Z" fill="#6a2f8f" stroke="#3b2a44" stroke-width="6" stroke-linejoin="round"/>
+  <g stroke="#3b2a44" stroke-width="5"><circle cx="40" cy="112" r="28" fill="#ffffff"/><circle cx="48" cy="118" r="12" fill="#3b2a44"/>
+  <circle cx="1560" cy="112" r="28" fill="#ffffff"/><circle cx="1552" cy="106" r="12" fill="#3b2a44"/></g>
+  <g fill="#ffd23f"><circle cx="120" cy="80" r="7"/><circle cx="104" cy="146" r="6"/><circle cx="1480" cy="80" r="6"/><circle cx="1496" cy="146" r="7"/></g>
+</svg>

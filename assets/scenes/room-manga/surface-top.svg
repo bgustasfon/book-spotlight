@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 130" aria-hidden="true">
+  <!-- Manga top surface: a plain wooden shelf with paper cranes hanging at the ends. Palette: wall #fbf4ee to #e7d3cf, wood #a8835e/#6e5238, sign #22223a, white #ffffff, accent #5c6bc0, blossom #f4a7bb/#e46f8f, lantern #d9534f, outline #2b2433. Standing edge is y = 0. Under 44 units deep inside x 200-1800. -->
+  <defs><style>.o{stroke:#2b2433;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.l{fill:none;stroke:#2b2433;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <path d="M70 40V72" class="l" style="stroke-width:3"/><path d="M36 92L70 74L104 92L80 92L70 112L60 92Z" fill="#f6c6d3" class="o" style="stroke-width:5"/><path d="M70 74L70 92" class="l" style="stroke-width:3"/><path d="M1930 40V72" class="l" style="stroke-width:3"/><path d="M1896 92L1930 74L1964 92L1940 92L1930 112L1920 92Z" fill="#f6c6d3" class="o" style="stroke-width:5"/><path d="M1930 74L1930 92" class="l" style="stroke-width:3"/>
+  <rect x="4" y="4" width="1992" height="38" rx="4" fill="#a8835e"/>
+  <rect x="8" y="6" width="1984" height="10" fill="#ffffff" opacity="0.35"/>
+  <path d="M8 30H1992" stroke="#6e5238" stroke-width="4" opacity="0.6"/>
+  <rect x="4" y="4" width="1992" height="38" rx="4" fill="none" class="o"/>
+</svg>
