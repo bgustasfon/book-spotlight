@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 300" aria-hidden="true">
+  <!-- Romance bottom surface: a cafe bench with a buttoned cushion. Palette: wall #fde8e4 to #f2b8b5, wood #c99a7a/#8f6447, sign #9e2f45, cream #fff1f3, accent #c9304f, pink #f7b5b0, leaf #7fae7a, outline #5a2a33. Standing edge is y = 0. Only the top shows above the bar. -->
+  <defs><style>.o{stroke:#5a2a33;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.l{fill:none;stroke:#5a2a33;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <rect x="30" y="80" width="1940" height="40" fill="#8f6447" class="o"/>
+  <path d="M80 120V290M1920 120V290M600 120V290M1400 120V290" class="l" style="stroke-width:24;stroke:#8f6447"/>
+  <rect x="8" y="34" width="1984" height="52" rx="20" fill="#f7b5b0" class="o"/>
+  <circle cx="120" cy="58" r="6" fill="#9e2f45"/><circle cx="280" cy="58" r="6" fill="#9e2f45"/><circle cx="440" cy="58" r="6" fill="#9e2f45"/><circle cx="600" cy="58" r="6" fill="#9e2f45"/><circle cx="760" cy="58" r="6" fill="#9e2f45"/><circle cx="920" cy="58" r="6" fill="#9e2f45"/><circle cx="1080" cy="58" r="6" fill="#9e2f45"/><circle cx="1240" cy="58" r="6" fill="#9e2f45"/><circle cx="1400" cy="58" r="6" fill="#9e2f45"/><circle cx="1560" cy="58" r="6" fill="#9e2f45"/><circle cx="1720" cy="58" r="6" fill="#9e2f45"/><circle cx="1880" cy="58" r="6" fill="#9e2f45"/>
+  <path d="M40 44H1960" stroke="#fff1f3" stroke-width="6" opacity="0.6" stroke-linecap="round"/>
+  <rect x="4" y="4" width="1992" height="34" rx="6" fill="#c99a7a"/>
+  <rect x="8" y="6" width="1984" height="10" fill="#fff1f3" opacity="0.35"/>
+  <rect x="4" y="4" width="1992" height="34" rx="6" fill="none" class="o"/>
+</svg>

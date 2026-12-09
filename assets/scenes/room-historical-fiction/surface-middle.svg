@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 280" aria-hidden="true">
+  <!-- Historical Fiction middle surface: a leather-topped writing desk. Palette: wall #e9dcc0 to #c9b48a, wood #6d4a2c/#43291a, sign #3d2a1a, parchment #f1dfb4, accent #a65a3a, brass #c9a24a, leather green #4f6b4a, outline #3a2616. Standing edge is y = 0. About 74 units deep inside x 200-1800; drawer pedestals stand at the ends. -->
+  <defs><style>.o{stroke:#3a2616;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.l{fill:none;stroke:#3a2616;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <rect x="20" y="40" width="180" height="232" fill="#6d4a2c" class="o"/><rect x="36" y="56" width="148" height="92" rx="4" fill="#6d4a2c" class="o" style="stroke-width:5"/><path d="M90 102h40" stroke="#c9a24a" stroke-width="10" stroke-linecap="round"/><rect x="36" y="164" width="148" height="92" rx="4" fill="#6d4a2c" class="o" style="stroke-width:5"/><path d="M90 210h40" stroke="#c9a24a" stroke-width="10" stroke-linecap="round"/><rect x="1800" y="40" width="180" height="232" fill="#6d4a2c" class="o"/><rect x="1816" y="56" width="148" height="92" rx="4" fill="#6d4a2c" class="o" style="stroke-width:5"/><path d="M1870 102h40" stroke="#c9a24a" stroke-width="10" stroke-linecap="round"/><rect x="1816" y="164" width="148" height="92" rx="4" fill="#6d4a2c" class="o" style="stroke-width:5"/><path d="M1870 210h40" stroke="#c9a24a" stroke-width="10" stroke-linecap="round"/>
+  <rect x="200" y="40" width="1600" height="34" fill="#6d4a2c" class="o"/>
+  <path d="M990 50h20v14h-20z" fill="#c9a24a"/>
+  <rect x="4" y="4" width="1992" height="40" rx="4" fill="#43291a"/>
+  <rect x="40" y="8" width="1920" height="12" rx="3" fill="#4f6b4a"/>
+  <path d="M40 22H1960" stroke="#c9a24a" stroke-width="3" stroke-dasharray="6 8"/>
+  <rect x="4" y="4" width="1992" height="40" rx="4" fill="none" class="o"/>
+</svg>

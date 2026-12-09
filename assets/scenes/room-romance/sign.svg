@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 220" aria-hidden="true">
+  <!-- Romance sign: a cafe sign hanging from two hooks. Palette: wall #fde8e4 to #f2b8b5, wood #c99a7a/#8f6447, sign #9e2f45, cream #fff1f3, accent #c9304f, pink #f7b5b0, leaf #7fae7a, outline #5a2a33. Blank: the kiosk writes the title in #fff1f3. The middle 80% is flat #9e2f45. -->
+  <path d="M200 0V26M1400 0V26" stroke="#5a2a33" stroke-width="8" stroke-linecap="round"/>
+  <g fill="#8f6447" stroke="#5a2a33" stroke-width="6"><circle cx="200" cy="28" r="10"/><circle cx="1400" cy="28" r="10"/></g>
+  <path d="M66 46H1534Q1572 46 1572 84V170Q1572 206 1534 206H66Q28 206 28 170V84Q28 46 66 46Z" fill="#5a2a33" opacity="0.22" transform="translate(6 8)"/>
+  <path d="M66 38H1534Q1572 38 1572 76V166Q1572 204 1534 204H66Q28 204 28 166V76Q28 38 66 38Z" fill="#9e2f45" stroke="#5a2a33" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M74 58H1526Q1552 58 1552 84V158Q1552 184 1526 184H74Q48 184 48 158V84Q48 58 74 58Z" fill="none" stroke="#fff1f3" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
+  <g stroke="#5a2a33" stroke-width="5" stroke-linejoin="round">
+    <path d="M104 144C71 124.2 79.8 98.9 104 112.1C128.2 98.9 137 124.2 104 144Z" fill="#f7b5b0"/>
+    <path d="M1496 144C1463 124.2 1471.8 98.9 1496 112.1C1520.2 98.9 1529 124.2 1496 144Z" fill="#f7b5b0"/>
+  </g>
+  <g fill="#7fae7a" stroke="#5a2a33" stroke-width="4"><path d="M140 96q20-16 34 2q-18 12-34-2z"/><path d="M1460 96q-20-16-34 2q18 12 34-2z"/></g>
+</svg>

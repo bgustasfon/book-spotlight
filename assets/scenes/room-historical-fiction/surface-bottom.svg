@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 300" aria-hidden="true">
+  <!-- Historical Fiction bottom surface: an old travelling trunk with brass bands. Palette: wall #e9dcc0 to #c9b48a, wood #6d4a2c/#43291a, sign #3d2a1a, parchment #f1dfb4, accent #a65a3a, brass #c9a24a, leather green #4f6b4a, outline #3a2616. Standing edge is y = 0. Only the lid shows above the bar. -->
+  <defs><style>.o{stroke:#3a2616;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.l{fill:none;stroke:#3a2616;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <rect x="4" y="4" width="1992" height="292" rx="10" fill="#a65a3a" class="o"/>
+  <path d="M8 84H1992" stroke="#3a2616" stroke-width="8"/>
+  <rect x="8" y="8" width="1984" height="12" fill="#f1dfb4" opacity="0.25"/>
+  <rect x="120" y="4" width="36" height="292" fill="#c9a24a" class="o" style="stroke-width:5"/><g fill="#3a2616"><circle cx="138" cy="56" r="5"/><circle cx="138" cy="120" r="5"/></g><rect x="560" y="4" width="36" height="292" fill="#c9a24a" class="o" style="stroke-width:5"/><g fill="#3a2616"><circle cx="578" cy="56" r="5"/><circle cx="578" cy="120" r="5"/></g><rect x="982" y="4" width="36" height="292" fill="#c9a24a" class="o" style="stroke-width:5"/><g fill="#3a2616"><circle cx="1000" cy="56" r="5"/><circle cx="1000" cy="120" r="5"/></g><rect x="1404" y="4" width="36" height="292" fill="#c9a24a" class="o" style="stroke-width:5"/><g fill="#3a2616"><circle cx="1422" cy="56" r="5"/><circle cx="1422" cy="120" r="5"/></g><rect x="1844" y="4" width="36" height="292" fill="#c9a24a" class="o" style="stroke-width:5"/><g fill="#3a2616"><circle cx="1862" cy="56" r="5"/><circle cx="1862" cy="120" r="5"/></g>
+  <path d="M984 84h32v36h-32z" fill="#c9a24a" class="o" style="stroke-width:5"/>
+  <rect x="4" y="4" width="1992" height="292" rx="10" fill="none" class="o"/>
+</svg>

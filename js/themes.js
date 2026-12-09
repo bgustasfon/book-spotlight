@@ -111,12 +111,21 @@ export const SCENES = [
     drawn: true, surfaces: 'rows', stand: S0,
     extras: [] },
   // Phase 9 rooms. drawn: false shows the code placeholder until their art lands (steps 9.3 to 9.5).
+  // Romance and Historical Fiction were drawn in 9.3.
   { id: 'room-romance', kind: 'room', tab: 'Romance', name: 'Romance', motif: 'heart',
     palette: { wallTop: '#fde8e4', wallBottom: '#f2b8b5', plank: '#c99a7a', plankEdge: '#8f6447', sign: '#9e2f45', signText: '#fff1f3', spot: '#f7b5b0', accent: '#c9304f' },
-    drawn: false, surfaces: 'rows', stand: S0, extras: [] },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [
+      { name: 'lights', x: 0, y: 0, width: 1920, height: 160, motion: 'twinkle' },
+      { name: 'hearts', x: 1458, y: 120, width: 70, height: 480, motion: 'sway' },
+    ] },
   { id: 'room-historical-fiction', kind: 'room', tab: 'Historical Fiction', name: 'Historical Fiction', motif: 'hourglass',
-    palette: { wallTop: '#e9dcc0', wallBottom: '#b49a6c', plank: '#6d4a2c', plankEdge: '#43291a', sign: '#3d2a1a', signText: '#f1dfb4', spot: '#d8bf8a', accent: '#a65a3a' },
-    drawn: false, surfaces: 'rows', stand: S0, extras: [] },
+    palette: { wallTop: '#e9dcc0', wallBottom: '#c9b48a', plank: '#6d4a2c', plankEdge: '#43291a', sign: '#3d2a1a', signText: '#f1dfb4', spot: '#d8bf8a', accent: '#a65a3a' },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [
+      { name: 'pendulum', x: 170, y: 380, width: 100, height: 320, motion: 'sway', clip: true },
+      { name: 'lamps', x: 400, y: 170, width: 1120, height: 200, motion: 'glow' },
+    ] },
   { id: 'room-humor', kind: 'room', tab: 'Humor', name: 'Humor', motif: 'smile',
     palette: { wallTop: '#e9f7d4', wallBottom: '#a9dc6a', plank: '#f08a3c', plankEdge: '#b05a1c', sign: '#6a2f8f', signText: '#fff6e0', spot: '#c8ec8f', accent: '#9ccc3c' },
     drawn: false, surfaces: 'rows', stand: S0, extras: [] },

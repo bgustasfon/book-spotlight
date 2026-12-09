@@ -64,6 +64,7 @@ function pressable(el) {
 const PALETTE_ICON = 'M12 3.5c-4.9 0-8.5 3.6-8.5 8.1 0 4.6 3.7 8.9 8 8.9 1.4 0 2-.8 2-1.8 0-1.3-1.3-1.8-1.3-3 0-1 .8-1.7 1.9-1.7h2.3c2.4 0 4.1-1.7 4.1-4.1 0-3.6-3.8-6.4-8.5-6.4zM7.6 12.3a.4.4 0 1 0 0-.1zM9.6 8.2a.4.4 0 1 0 0-.1zM14.2 7.6a.4.4 0 1 0 0-.1zM17 10.9a.4.4 0 1 0 0-.1z';
 
 const NEXT_ICON = 'M4 12h14M13 6.5l5.5 5.5-5.5 5.5';
+const BACK_ICON = 'M20 12H6M11 6.5L5.5 12l5.5 5.5';
 
 /**
  * Bottom bar (SPEC 7.3). tabs: ['Spotlight', ...this page's genres]. sceneForTab gives each tab's
@@ -111,10 +112,15 @@ export function renderBottomBar(bar, {
       const next = document.createElement('button');
       next.type = 'button';
       next.className = 'bookmark next-page';
-      next.setAttribute('aria-label', STRINGS.shelf.nextPageLabel(paging.page + 1, paging.count));
+      // On the last page the button goes back to page 1, and says so, so students know which
+      // way they are going. With two pages (14 genres at most) that is the previous page.
+      const last = paging.page === paging.count - 1;
+      const backText = paging.count === 2 ? STRINGS.shelf.previousPage : STRINGS.shelf.firstPage;
+      next.classList.toggle('is-back', last);
+      next.setAttribute('aria-label', (last ? STRINGS.shelf.backPageLabel : STRINGS.shelf.nextPageLabel)(paging.page + 1, paging.count));
       const label = document.createElement('span');
       label.className = 'bm-label';
-      label.textContent = STRINGS.shelf.nextPage;
+      label.textContent = last ? backText : STRINGS.shelf.nextPage;
       const dots = document.createElement('span');
       dots.className = 'bm-dots';
       dots.setAttribute('aria-hidden', 'true');
@@ -125,7 +131,7 @@ export function renderBottomBar(bar, {
       }
       const ribbon = document.createElement('span');
       ribbon.className = 'bm-ribbon';
-      ribbon.append(motifIcon(NEXT_ICON), label, dots);
+      ribbon.append(motifIcon(last ? BACK_ICON : NEXT_ICON), label, dots);
       next.append(ribbon);
       next.addEventListener('click', () => paging.onNext());
       pressable(next);

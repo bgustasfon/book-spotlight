@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 200" aria-hidden="true">
+  <!-- Historical Fiction extra: the warm glow around the two oil lamps. CSS makes it breathe. Palette: wall #e9dcc0 to #c9b48a, wood #6d4a2c/#43291a, sign #3d2a1a, parchment #f1dfb4, accent #a65a3a, brass #c9a24a, leather green #4f6b4a, outline #3a2616. -->
+  <defs><radialGradient id="g"><stop offset="0" stop-color="#ffc65c" stop-opacity="0.75"/><stop offset="1" stop-color="#ffc65c" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="80" cy="100" r="80" fill="url(#g)"/><circle cx="1040" cy="100" r="80" fill="url(#g)"/>
+</svg>
