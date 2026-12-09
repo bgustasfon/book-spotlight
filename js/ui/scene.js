@@ -9,6 +9,7 @@ import { done } from './animations.js';
 
 export const STUDENT_FORMATS = ['webp', 'png', 'jpg'];
 const ROOT = 'assets/scenes';
+const TOUCH_ROOT = 'assets/touches';
 const ROW_NAMES = ['top', 'middle', 'bottom'];
 const PLANK_HEIGHT = 30;
 
@@ -42,6 +43,19 @@ export function resolvePieces(scene) {
   return { background: piece('background'), sign: piece('sign'), surfaces, extras };
 }
 
+/**
+ * A season's three genre room touches, top to bottom (9.3): a student's file (credits scene
+ * "touches-<folder>"), then Claude's .svg once the season is drawn, then null (no decoration).
+ */
+export function resolveTouches(season) {
+  const key = `touches-${season.touchFolder}`;
+  return ROW_NAMES.map((r) => {
+    const ext = STUDENT_FORMATS.find((e) => studentFiles.has(`${key}/${r}.${e}`));
+    if (ext) return `${TOUCH_ROOT}/${season.touchFolder}/${r}.${ext}`;
+    return season.drawn ? `${TOUCH_ROOT}/${season.touchFolder}/${r}.svg` : null;
+  });
+}
+
 /** True if any piece of the scene has art (seasons have none until Phase 8). */
 export function sceneHasArt(scene) {
   const p = resolvePieces(scene);
@@ -71,7 +85,7 @@ const plank = (p) => {
   return el;
 };
 
-function buildLayer(scene, pieces, signEl) {
+function buildLayer(scene, pieces, signEl, touches) {
   const p = scene.palette;
   const layer = document.createElement('div');
   layer.className = 'scene';
@@ -138,6 +152,14 @@ function buildLayer(scene, pieces, signEl) {
   });
 
   for (const x of pieces.extras.filter((e) => e.front)) layer.append(extra(x));
+
+  // Decorations: in front of the surfaces, behind the books (9.5 layer 5).
+  for (const t of touches) {
+    const el = img('piece-touch', t.url);
+    el.dataset.row = ROW_NAMES[t.row];
+    Object.assign(el.style, { left: `${t.x}px`, top: `${t.y}px`, width: `${t.size}px`, height: `${t.size}px` });
+    layer.append(el);
+  }
   return layer;
 }
 
@@ -155,10 +177,11 @@ export function fitSignText(textEl) {
 
 /**
  * Shows a scene behind the books. host: the scene container. sign: the sign element.
+ * touches: [{ row, x, y, size, url }] genre room decorations (9.3), or none.
  * The crossfade cleans up older layers when it ends.
  */
-export async function showScene(host, sign, scene) {
-  const id = `${scene.id}#${studentVersion}`;
+export async function showScene(host, sign, scene, touches = []) {
+  const id = `${scene.id}#${studentVersion}#${touches.map((t) => `${t.url}@${t.x}`).join(',')}`;
   if (host.lastElementChild?.dataset.layer === id) return;
   const pieces = resolvePieces(scene);
 
@@ -166,7 +189,7 @@ export async function showScene(host, sign, scene) {
   sign.style.setProperty('--sign-text', scene.palette.signText);
   sign.classList.toggle('has-art', Boolean(pieces.sign));
 
-  const layer = buildLayer(scene, pieces, sign);
+  const layer = buildLayer(scene, pieces, sign, touches);
   layer.dataset.layer = id;
   host.append(layer);
   const clearOlder = () => {

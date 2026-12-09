@@ -16,9 +16,10 @@ import {
 } from './rotation.js';
 import {
   sceneForTab as sceneFor, sceneForTheme, motifPath, resolveTheme, parsePreviewDate, NO_THEME, SCENES,
+  touchSeason, pickTouchGaps, touchBoxes,
 } from './themes.js';
 import {
-  showScene, sceneHasArt, preloadScene, fitSignText, setStudentFiles,
+  showScene, sceneHasArt, preloadScene, fitSignText, setStudentFiles, resolveTouches,
 } from './ui/scene.js';
 import { loadCredits, createCreditsScreen } from './ui/credits.js';
 import { createSound } from './sound.js';
@@ -57,6 +58,16 @@ const themeDate = () => flags.date ?? new Date();
 const sceneForTab = (tab) => sceneFor(tab, {
   theme: themeState.theme, preview: flags.scene, seasonHasArt: (id) => themeState.seasonArt.get(id) === true,
 });
+// Genre room touches (9.3): each room's random gaps are picked once per theme and kept for the session.
+const touchGaps = new Map();
+function touchesFor(tab, scene) {
+  const season = touchSeason({ scene, theme: themeState.theme, seasonalTouches: settings().seasonalTouches });
+  if (!season) return [];
+  const urls = resolveTouches(season);
+  const key = `${season.id}|${tab}`;
+  if (!touchGaps.has(key)) touchGaps.set(key, pickTouchGaps());
+  return touchBoxes(touchGaps.get(key)).map((box, row) => ({ ...box, url: urls[row] })).filter((t) => t.url);
+}
 let credits = [];
 let creditsScreen;
 
@@ -207,7 +218,7 @@ async function renderShelf({ arrive: arrivals = [] } = {}) {
   const shelf = state.current;
   const scene = sceneForTab(shelf);
   const s = settings();
-  showScene(el.scene, el.sign, scene);
+  showScene(el.scene, el.sign, scene, touchesFor(shelf, scene));
   renderBar(shelf);
 
   const slots = slotsFor(shelf);
@@ -415,7 +426,7 @@ function updateTheme() {
 
 function redrawScene() {
   const scene = sceneForTab(state.current);
-  showScene(el.scene, el.sign, scene);
+  showScene(el.scene, el.sign, scene, touchesFor(state.current, scene));
   if (scene.id !== NO_THEME.id) preloadScene(scene);
 }
 

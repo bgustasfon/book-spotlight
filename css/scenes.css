@@ -4,6 +4,7 @@
 .piece-background { left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
 .piece-sign { object-fit: contain; }
 .piece-surface { height: auto; }
+.piece-touch { object-fit: contain; object-position: 50% 100%; }
 .scene .plank { position: absolute; }
 .piece-clip { position: absolute; overflow: hidden; pointer-events: none; }
 
@@ -19,6 +20,8 @@
 .motion-pop { animation: amb-pop 9s ease-in-out infinite; }
 .motion-pop + .motion-pop { animation-delay: -4.5s; }
 .motion-glow { animation: amb-glow 10s ease-in-out infinite alternate; }
+/* Snow: the art is 120 px taller than its window and repeats every 120 px, so the loop is seamless. */
+.piece-clip > .motion-snowfall { top: -120px !important; height: calc(100% + 120px) !important; animation: amb-snowfall 9s linear infinite; }
 
 @keyframes amb-twinkle { from { opacity: 0.35; } to { opacity: 1; } }
 @keyframes amb-sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
@@ -48,6 +51,7 @@
   80%, 92% { transform: scale(1); opacity: 1; }
 }
 @keyframes amb-glow { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes amb-snowfall { from { transform: translateY(0); } to { transform: translateY(120px); } }
 
 .reduced-motion .scene [class*="motion-"] { animation: none; }
 .reduced-motion .motion-peek, .reduced-motion .motion-pop { opacity: 0; }

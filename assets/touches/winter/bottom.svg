@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true">
+  <!-- Winter genre room touch (bottom): a crystal snowflake ornament on a little wooden stand. Stands on the bottom edge. Palette: navy #2c4a6b, ice #bcd6ee, frost #f2f8ff, wood #9a8574, stone #a9b4bf, fire #f29b4b, outline #2b3242. -->
+  <defs><style>.o{stroke:#2b3242;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <path d="M120 22v18" stroke="#2b3242" stroke-width="5"/><circle cx="120" cy="20" r="8" fill="none" stroke="#2b3242" stroke-width="5"/>
+  <path d="M120 118L202 118M169.2 118L184.5 98.7M169.2 118L184.5 137.3M120 118L161 189M144.6 160.6L168.9 164.2M144.6 160.6L135.6 183.5M120 118L79 189M95.4 160.6L104.4 183.5M95.4 160.6L71.1 164.2M120 118L38 118M70.8 118L55.5 137.3M70.8 118L55.5 98.7M120 118L79 47M95.4 75.4L71.1 71.8M95.4 75.4L104.4 52.5M120 118L161 47M144.6 75.4L135.6 52.5M144.6 75.4L168.9 71.8" fill="none" stroke="#2b3242" stroke-width="22" stroke-linecap="round"/>
+  <path d="M120 118L202 118M169.2 118L184.5 98.7M169.2 118L184.5 137.3M120 118L161 189M144.6 160.6L168.9 164.2M144.6 160.6L135.6 183.5M120 118L79 189M95.4 160.6L104.4 183.5M95.4 160.6L71.1 164.2M120 118L38 118M70.8 118L55.5 137.3M70.8 118L55.5 98.7M120 118L79 47M95.4 75.4L71.1 71.8M95.4 75.4L104.4 52.5M120 118L161 47M144.6 75.4L135.6 52.5M144.6 75.4L168.9 71.8" fill="none" stroke="#bcd6ee" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="120" cy="118" r="20" fill="#f2f8ff" class="o" style="stroke-width:6"/>
+  <circle cx="120" cy="118" r="8" fill="#bcd6ee"/>
+  <path d="M70 236L84 204H156L170 236Z" fill="#9a8574" class="o"/>
+</svg>

@@ -3,6 +3,7 @@
 
 import { SPOTLIGHT } from './shelf.js';
 import { dayOfYear, rangeDays } from './settings.js';
+import { COLUMNS_X, BOOK, SURFACE, ROW_BOTTOMS_Y } from './config.js';
 
 // Motifs are 24 x 24 stroke icons (round caps), drawn in code for the bookmarks.
 const MOTIF = {
@@ -32,7 +33,8 @@ const MOTIF = {
  *   extras: [{ name, x, y, width, height, motion, front, clip }] in stage pixels. motion is a CSS class
  *     in css/scenes.css; front: true draws it in front of the surfaces (behind the books); clip: true
  *     keeps the moving art inside its box.
- *   drawn: true once Claude's SVGs exist for every piece. Seasons are drawn in Phase 8.
+ *   drawn: true once Claude's SVGs exist for every piece. For seasons this also covers the three
+ *     genre room touches in assets/touches/<touchFolder>/ (Phase 8).
  *   theme / touches (seasons): the theme name and its three genre room touches (Phase 8).
  */
 const S0 = [0, 0, 0];
@@ -94,8 +96,16 @@ export const SCENES = [
     ['Fall', ['Maple leaf', 'Acorn', 'Scarecrow on a post'], ['#f7d9a8', '#d98a4a', '#8a5a35', '#5e3b21', '#7a3416', '#fff1dc', '#f0b26a']],
     ['Thanksgiving', ['Ear of corn', 'Gourd', 'Tiny turkey'], ['#f3dfc0', '#b88452', '#7a4f2c', '#4f321b', '#6b3a1f', '#fbefd9', '#e8b36a']],
     ['Halloween', ['Bat', 'Pumpkin', 'Candy corn'], ['#3b3350', '#5d4a6b', '#4e3a2a', '#2e2118', '#2a2033', '#ffb347', '#f29b4b']],
-    ['Christmas', ['Snow globe', 'Candy cane', 'Ornament'], ['#e9efe6', '#a8c0a6', '#8a5a35', '#5e3b21', '#a3262a', '#fff4e6', '#e7a3a3']],
-    ['Winter', ['Knitted hat', 'Mittens', 'Snowflake ornament'], ['#eef4fa', '#b8cde0', '#9a8574', '#6a5748', '#2c4a6b', '#f2f8ff', '#bcd6ee']],
+    ['Christmas', ['Snow globe', 'Candy cane', 'Ornament'], ['#356752', '#2f5d4a', '#8a5a35', '#5e3b21', '#a3262a', '#fff4e6', '#f4cfc6'], {
+      extras: [
+        { name: 'snow', x: 104, y: 164, width: 312, height: 292, motion: 'snowfall', clip: true },
+        { name: 'lights', x: 1420, y: 140, width: 540, height: 760, motion: 'twinkle' },
+      ] }],
+    ['Winter', ['Knitted hat', 'Mittens', 'Snowflake ornament'], ['#e6eef6', '#c9d8e6', '#9a8574', '#6a5748', '#2c4a6b', '#f2f8ff', '#bcd6ee'], {
+      extras: [
+        { name: 'snow', x: 500, y: 162, width: 920, height: 210, motion: 'snowfall', clip: true },
+        { name: 'fire', x: 640, y: 688, width: 640, height: 180, motion: 'flicker' },
+      ] }],
     ['Lunar New Year', ['Red lantern', 'Orange', 'Paper fan'], ['#f6d7c3', '#c0392b', '#6b2a1a', '#401810', '#8f1d1d', '#ffd978', '#f5b971']],
     ["Valentine's Day", ['Teddy bear holding a heart', 'Candy heart', 'Envelope with a heart seal'], ['#fde6ec', '#f3a9bd', '#f4f0ee', '#c9a9b1', '#b8325a', '#fff3f6', '#f7b8c8']],
     ["Presidents' Day", ['Flag', 'Bald eagle', 'Liberty Bell'], ['#e8ecf3', '#9fb0cc', '#8a5a35', '#5e3b21', '#1f3566', '#f4f7ff', '#c9d4ea']],
@@ -103,10 +113,12 @@ export const SCENES = [
     ['Spring', ['Tulip', 'Watering can', 'Butterfly'], ['#eef7e8', '#b9dca7', '#a77d55', '#6f5236', '#4f7a3a', '#fbfff4', '#f7c6d9']],
     ['Earth Day', ['Solar panel', 'Recycling symbol', 'Globe'], ['#e4f3fb', '#9fd0b0', '#8a6a48', '#5a432c', '#2f6b4a', '#f2fff6', '#a9dcbc']],
     ['Summer', ['Sunscreen', 'Beach ball', 'Sun wearing sunglasses'], ['#dff4fb', '#7fd0e8', '#d7b48a', '#a07f58', '#1f7a99', '#f4fcff', '#ffe08a']],
-  ].map(([theme, touches, [wallTop, wallBottom, plank, plankEdge, sign, signText, spot]]) => ({
+  ].map(([theme, touches, [wallTop, wallBottom, plank, plankEdge, sign, signText, spot], art]) => ({
     id: `season-${slug(theme)}`, kind: 'season', theme, name: theme, touches, touchFolder: slug(theme),
     palette: { wallTop, wallBottom, plank, plankEdge, sign, signText, spot, accent: '#f1e2bd' },
-    drawn: false, surfaces: 'rows', stand: S0, extras: [],
+    // A season is drawn once its fourth entry (art) is filled in: its extras, with the scene and
+    // the three touches all drawn together in Phase 8.
+    drawn: Boolean(art), surfaces: 'rows', stand: S0, extras: art?.extras ?? [],
   })),
 ];
 
@@ -135,6 +147,42 @@ export function sceneForTab(tab, { theme = null, seasonHasArt = () => false, pre
 }
 
 export const motifPath = (name) => MOTIF[name] ?? MOTIF.star;
+
+// ---------- Genre room touches (9.3) ----------
+
+// The gaps beside the books on every row: outside the first and last columns (still on the
+// surface) and between columns. A decoration stands in one of these, so it never covers a cover.
+const SURFACE_LEFT = SURFACE.centreX - SURFACE.width / 2;
+const BOOK_EDGES = [SURFACE_LEFT, ...COLUMNS_X.flatMap((cx) => [cx - BOOK.width / 2, cx + BOOK.width / 2]),
+  SURFACE_LEFT + SURFACE.width];
+export const TOUCH_GAPS = [0, 2, 4, 6].map((i) => ({
+  x: (BOOK_EDGES[i] + BOOK_EDGES[i + 1]) / 2, width: BOOK_EDGES[i + 1] - BOOK_EDGES[i],
+}));
+export const TOUCH_MAX = 110;
+const TOUCH_MARGIN = 4; // clear space on each side, so a decoration never touches a cover
+
+/** One random gap per row (top, middle, bottom). */
+export function pickTouchGaps(random = Math.random) {
+  return ROW_BOTTOMS_Y.map(() => Math.min(TOUCH_GAPS.length - 1, Math.floor(random() * TOUCH_GAPS.length)));
+}
+
+/** Square boxes, standing on each row's surface, that fit their gap (at most 110 x 110). */
+export function touchBoxes(gaps) {
+  return gaps.map((g, row) => {
+    const gap = TOUCH_GAPS[g];
+    const size = Math.min(TOUCH_MAX, gap.width - 2 * TOUCH_MARGIN);
+    return { row, x: gap.x - size / 2, y: ROW_BOTTOMS_Y[row] - size, size };
+  });
+}
+
+/**
+ * The season whose touches a page shows, or null (9.1, 9.2): only genre rooms, only while a
+ * theme is active (No Theme never has one) and only when Seasonal Touches is TRUE.
+ */
+export function touchSeason({ scene, theme, seasonalTouches }) {
+  if (scene?.kind !== 'room' || !theme || !seasonalTouches) return null;
+  return BY_THEME.get(theme) ?? null;
+}
 
 // ---------- Theme resolution (9.2) ----------
 

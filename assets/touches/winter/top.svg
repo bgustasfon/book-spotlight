@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true">
+  <!-- Winter genre room touch (top): a striped knitted hat with a pompom. Stands on the bottom edge. Palette: navy #2c4a6b, ice #bcd6ee, frost #f2f8ff, wood #9a8574, stone #a9b4bf, fire #f29b4b, outline #2b3242. -->
+  <defs><style>.o{stroke:#2b3242;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <circle cx="120" cy="58" r="34" fill="#f2f8ff" class="o"/>
+  <path d="M120 74c-14-8-14 8 0 4M104 52c8-6 14 4 6 8M134 46c6 4 4 12-4 10" fill="none" stroke="#bcd6ee" stroke-width="5" stroke-linecap="round"/>
+  <path d="M40 196Q36 90 120 86Q204 90 200 196Z" fill="#2c4a6b" class="o"/>
+  <path d="M46 150Q120 134 194 150L196 170Q120 154 44 170Z" fill="#bcd6ee"/>
+  <path d="M60 116Q120 102 180 116" fill="none" stroke="#b8443a" stroke-width="12"/>
+  <path d="M40 196Q36 90 120 86Q204 90 200 196Z" fill="none" class="o"/>
+  <rect x="28" y="190" width="184" height="44" rx="14" fill="#b8443a" class="o"/>
+  <path d="M52 196v32M76 196v32M100 196v32M124 196v32M148 196v32M172 196v32M196 196v32" stroke="#8f2f28" stroke-width="5"/>
+</svg>

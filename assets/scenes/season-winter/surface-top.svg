@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 140" aria-hidden="true">
+  <!-- Winter top surface: the frosty window's painted sill. Standing edge is y = 0. Palette: navy #2c4a6b, ice #bcd6ee, frost #f2f8ff, wood #9a8574, stone #a9b4bf, fire #f29b4b, outline #2b3242.
+       The front stays under 44 units inside the book columns; the brackets hang lower only at the ends. -->
+  <defs><style>.o{stroke:#2b3242;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <g class="o"><path d="M70 40H170V60Q170 116 120 128H100L70 128Z" fill="#f2f8ff"/><path d="M1930 40H1830V60Q1830 116 1880 128H1900L1930 128Z" fill="#f2f8ff"/></g>
+  <rect x="4" y="0" width="1992" height="16" fill="#ffffff"/>
+  <rect x="4" y="16" width="1992" height="28" fill="#e2ebf4"/>
+  <path d="M4 16H1996" stroke="#2b3242" stroke-width="4"/>
+  <path d="M20 30Q60 40 100 30T180 30" fill="none" stroke="#bcd6ee" stroke-width="4" opacity="0.8"/>
+  <rect x="4" y="0" width="1992" height="44" rx="6" fill="none" class="o"/>
+  <g fill="#bcd6ee"><path d="M220 44l6 12 6-12z"/><path d="M360 44l6 12 6-12z"/><path d="M500 44l6 12 6-12z"/><path d="M640 44l6 12 6-12z"/><path d="M780 44l6 12 6-12z"/><path d="M920 44l6 12 6-12z"/><path d="M1060 44l6 12 6-12z"/><path d="M1200 44l6 12 6-12z"/><path d="M1340 44l6 12 6-12z"/><path d="M1480 44l6 12 6-12z"/><path d="M1620 44l6 12 6-12z"/><path d="M1760 44l6 12 6-12z"/></g>
+</svg>

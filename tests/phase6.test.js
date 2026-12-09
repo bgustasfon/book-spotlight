@@ -80,10 +80,11 @@ group('Phase 6: scenes registry (9.4)', () => {
     }
     assert(SCENES.every((s) => s.palette.spot && s.palette.signText && s.palette.sign));
   });
-  test('seasons hold three touches and no art yet; No Theme and the rooms are drawn', () => {
+  test('seasons hold three touches; No Theme and the rooms are drawn', () => {
     const seasons = SCENES.filter((s) => s.kind === 'season');
     assertEqual(seasons.length, 13);
-    assert(seasons.every((s) => s.touches.length === 3 && !s.drawn));
+    assert(seasons.every((s) => s.touches.length === 3));
+    // Phase 8 draws seasons a batch at a time; the drawn ones are checked in phase8.test.js.
     assert(SCENES.filter((s) => s.kind !== 'season').every((s) => s.drawn));
   });
   test('Spotlight shows a season only once it has art (9.1)', () => {

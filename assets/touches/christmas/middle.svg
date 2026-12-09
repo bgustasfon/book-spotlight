@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true">
+  <!-- Christmas genre room touch (middle): a striped candy cane leaning on a little stand. Stands on the bottom edge. Palette: pine #2f5d4a, cranberry #a3262a, gold #e9b949, cream #fff4e6, wood #8a5a35, outline cocoa #3b2418. -->
+  <defs><style>.o{stroke:#3b2418;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style>
+    <clipPath id="c"><path id="cp" d="M132 232V84a32 32 0 0 0-64 0"/></clipPath></defs>
+  <path d="M132 232V84a32 32 0 0 0-64 0v14" fill="none" stroke="#3b2418" stroke-width="46" stroke-linecap="round"/>
+  <path d="M132 232V84a32 32 0 0 0-64 0v14" fill="none" stroke="#ffffff" stroke-width="32" stroke-linecap="round"/>
+  <path d="M132 232V84a32 32 0 0 0-64 0v14" fill="none" stroke="#a3262a" stroke-width="32" stroke-dasharray="16 16" stroke-linecap="butt"/>
+  <path d="M120 86a18 18 0 0 0-30-10" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M150 214c-20-18-48-14-46 6" fill="none" stroke="#3f7d4c" stroke-width="0"/>
+  <path d="M118 210c-26-16-48 0-28 12c-20 10 0 22 28 6c28 16 48 4 28-6c20-12-2-28-28-12z" fill="#3f7d4c" class="o" style="stroke-width:5"/>
+  <circle cx="118" cy="214" r="9" fill="#7d1b1f" class="o" style="stroke-width:4"/>
+</svg>

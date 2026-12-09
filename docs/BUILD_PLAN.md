@@ -168,7 +168,7 @@ Section numbers refer to `docs/SPEC.md`.
 **Done when**
 
 - [x] Every SPEC section is implemented or listed as a known gap.
-- [ ] The app is deployed to GitHub Pages and the Kiosk link works.
+- [x] The app is deployed to GitHub Pages and the Kiosk link works (confirmed by Brad 2026-12-09).
 
 **Known gaps at handover (2026-12-09)**
 
@@ -188,6 +188,12 @@ Section numbers refer to `docs/SPEC.md`.
 - Claude draws every piece for the 13 `season-*` scenes and the three decorations for each of the 13 `touches/*` folders, using the `draw-scene-art` skill (SPEC 9.3, 9.4).
 - Genre room touches at random columns per row (9.3).
 - Update the manual's seasonal themes note once the scenes are live.
+
+**Progress**
+
+- [x] Christmas: scene, touches, and the touch placement code (2026-12-09).
+- [x] Winter: scene and touches (2026-12-09).
+- [ ] The other 11 themes, in calendar order.
 
 **Done when**
 

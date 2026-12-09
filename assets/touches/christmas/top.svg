@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true">
+  <!-- Christmas genre room touch (top): a snow globe with a tiny tree. Stands on the bottom edge. Palette: pine #2f5d4a, cranberry #a3262a, gold #e9b949, cream #fff4e6, wood #8a5a35, outline cocoa #3b2418. -->
+  <defs><style>.o{stroke:#3b2418;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style>
+    <clipPath id="g"><circle cx="120" cy="104" r="78"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f7"/><stop offset="1" stop-color="#eef6fd"/></linearGradient></defs>
+  <circle cx="120" cy="104" r="78" fill="url(#sky)"/>
+  <g clip-path="url(#g)">
+    <path d="M30 150Q120 126 210 150V200H30Z" fill="#f4f8ff"/>
+    <path d="M120 58L92 106H104L84 140H156L136 106H148Z" fill="#3f7d4c" class="o" style="stroke-width:6"/>
+    <rect x="112" y="140" width="16" height="12" fill="#5e3b21"/>
+    <g fill="#ffffff"><circle cx="66" cy="70" r="4"/><circle cx="160" cy="64" r="4"/><circle cx="84" cy="110" r="4"/><circle cx="176" cy="104" r="4"/><circle cx="150" cy="40" r="4"/><circle cx="104" cy="40" r="4"/><circle cx="60" cy="130" r="4"/><circle cx="186" cy="138" r="4"/></g>
+  </g>
+  <circle cx="120" cy="104" r="78" fill="none" class="o"/>
+  <path d="M74 66Q90 46 112 40" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+  <path d="M56 172H184L198 232H42Z" fill="#a3262a" class="o"/>
+  <path d="M60 196H180" stroke="#e9b949" stroke-width="8"/>
+</svg>

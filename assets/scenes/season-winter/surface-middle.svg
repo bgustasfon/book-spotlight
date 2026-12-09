@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 200" aria-hidden="true">
+  <!-- Winter middle surface: a rustic wooden fireplace mantel beam over the stone chimney breast. Standing edge is y = 0.
+       Palette: navy #2c4a6b, ice #bcd6ee, frost #f2f8ff, wood #9a8574, stone #a9b4bf, fire #f29b4b, outline #2b3242. The beam front stays under 44 units inside the book columns; the corbels hang lower only at the ends. -->
+  <defs><style>.o{stroke:#2b3242;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <g class="o"><path d="M40 40H180V70Q180 130 120 150Q100 158 100 190H60Q56 140 70 110Q40 90 40 40Z" fill="#6a5748"/>
+  <path d="M1960 40H1820V70Q1820 130 1880 150Q1900 158 1900 190H1940Q1944 140 1930 110Q1960 90 1960 40Z" fill="#6a5748"/></g>
+  <rect x="4" y="0" width="1992" height="44" rx="6" fill="#9a8574"/>
+  <rect x="4" y="0" width="1992" height="12" fill="#bba48e"/>
+  <path d="M40 26C300 20 600 32 1000 24S1700 20 1960 30" fill="none" stroke="#6a5748" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <g fill="none" stroke="#6a5748" stroke-width="4"><ellipse cx="420" cy="26" rx="18" ry="7"/><ellipse cx="1260" cy="24" rx="14" ry="6"/><ellipse cx="1660" cy="28" rx="16" ry="6"/></g>
+  <rect x="4" y="0" width="1992" height="44" rx="6" fill="none" class="o"/>
+  <g fill="#7d8894"><circle cx="60" cy="34" r="5"/><circle cx="1940" cy="34" r="5"/></g>
+</svg>

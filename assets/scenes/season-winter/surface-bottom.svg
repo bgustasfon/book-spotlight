@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 120" aria-hidden="true">
+  <!-- Winter bottom surface: the stone hearth in front of the fire. Standing edge is y = 0. Only the top shows
+       above the bookmarks bar. The snow boot bookends stand on its ends in background.svg. Palette: navy #2c4a6b, ice #bcd6ee, frost #f2f8ff, wood #9a8574, stone #a9b4bf, fire #f29b4b, outline #2b3242. -->
+  <defs><style>.o{stroke:#2b3242;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <rect x="4" y="0" width="1992" height="116" rx="6" fill="#a9b4bf" class="o"/>
+  <rect x="4" y="0" width="1992" height="16" fill="#c6cfd8"/>
+  <path d="M4 16H1996" stroke="#2b3242" stroke-width="4"/>
+  <g stroke="#7d8894" stroke-width="4"><path d="M180 16V116"/><path d="M400 16V116"/><path d="M620 16V116"/><path d="M840 16V116"/><path d="M1060 16V116"/><path d="M1280 16V116"/><path d="M1500 16V116"/><path d="M1720 16V116"/><path d="M1940 16V116"/><path d="M4 64H1996"/><path d="M290 64V116"/><path d="M510 64V116"/><path d="M730 64V116"/><path d="M950 64V116"/><path d="M1170 64V116"/><path d="M1390 64V116"/><path d="M1610 64V116"/><path d="M1830 64V116"/></g>
+  <rect x="4" y="0" width="1992" height="116" rx="6" fill="none" class="o"/>
+</svg>

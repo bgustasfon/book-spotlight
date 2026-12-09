@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true">
+  <!-- Christmas genre room touch (bottom): a round ornament with a gold cap. Stands on the bottom edge. Palette: pine #2f5d4a, cranberry #a3262a, gold #e9b949, cream #fff4e6, wood #8a5a35, outline cocoa #3b2418. -->
+  <defs><style>.o{stroke:#3b2418;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style>
+    <clipPath id="b"><circle cx="120" cy="146" r="86"/></clipPath></defs>
+  <path d="M120 22c-14 0-14 18 0 18c14 0 14-18 0-18z" fill="none" stroke="#e9b949" stroke-width="7"/>
+  <circle cx="120" cy="146" r="86" fill="#a3262a"/>
+  <g clip-path="url(#b)">
+    <rect x="20" y="128" width="200" height="38" fill="#e9b949"/>
+    <path d="M20 128h200M20 166h200" stroke="#3b2418" stroke-width="5"/>
+    <g fill="#a3262a"><path d="M40 136l8 11-8 11-8-11z"/><path d="M70 136l8 11-8 11-8-11z"/><path d="M100 136l8 11-8 11-8-11z"/><path d="M130 136l8 11-8 11-8-11z"/><path d="M160 136l8 11-8 11-8-11z"/><path d="M190 136l8 11-8 11-8-11z"/></g>
+    <path d="M40 98q20-12 40 0t40 0 40 0 40 0M40 196q20 12 40 0t40 0 40 0 40 0" fill="none" stroke="#fff4e6" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <circle cx="120" cy="146" r="86" fill="none" class="o"/>
+  <path d="M74 96Q92 74 120 70" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
+  <rect x="96" y="40" width="48" height="26" rx="4" fill="#e9b949" class="o" style="stroke-width:6"/>
+  <path d="M108 46v14M120 46v14M132 46v14" stroke="#3b2418" stroke-width="3" opacity="0.5"/>
+</svg>

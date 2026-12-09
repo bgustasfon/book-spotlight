@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 240" aria-hidden="true">
+  <!-- Christmas middle surface: a festive table with a cream cloth and a cranberry runner. Standing edge is y = 0.
+       Palette: pine #2f5d4a, cranberry #a3262a, gold #e9b949, cream #fff4e6, wood #8a5a35, outline cocoa #3b2418. Inside the book columns the front stays under 44 units; the cloth drapes and legs hang lower only at the ends.
+       The gingerbread house sits on the side table in background.svg, beside this row. -->
+  <defs><style>.o{stroke:#3b2418;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <g class="o"><path d="M40 40h40v196h-40z" fill="#5e3b21"/><path d="M1920 40h40v196h-40z" fill="#5e3b21"/></g>
+  <path d="M4 4H196V130Q170 150 150 130Q126 150 100 130Q76 150 52 130Q28 150 4 130Z" fill="#fff4e6" class="o"/>
+  <path d="M1996 4H1804V130Q1830 150 1850 130Q1874 150 1900 130Q1924 150 1948 130Q1972 150 1996 130Z" fill="#fff4e6" class="o"/>
+  <rect x="4" y="2" width="1992" height="42" rx="6" fill="#fff4e6"/>
+  <rect x="4" y="2" width="1992" height="12" fill="#ffffff" opacity="0.5"/>
+  <rect x="4" y="22" width="1992" height="14" fill="#a3262a"/>
+  <path d="M4 22H1996M4 36H1996" stroke="#7d1b1f" stroke-width="3"/>
+  <g fill="#e9b949"><circle cx="30" cy="29" r="3.5"/><circle cx="70" cy="29" r="3.5"/><circle cx="110" cy="29" r="3.5"/><circle cx="150" cy="29" r="3.5"/><circle cx="190" cy="29" r="3.5"/><circle cx="230" cy="29" r="3.5"/><circle cx="270" cy="29" r="3.5"/><circle cx="310" cy="29" r="3.5"/><circle cx="350" cy="29" r="3.5"/><circle cx="390" cy="29" r="3.5"/><circle cx="430" cy="29" r="3.5"/><circle cx="470" cy="29" r="3.5"/><circle cx="510" cy="29" r="3.5"/><circle cx="550" cy="29" r="3.5"/><circle cx="590" cy="29" r="3.5"/><circle cx="630" cy="29" r="3.5"/><circle cx="670" cy="29" r="3.5"/><circle cx="710" cy="29" r="3.5"/><circle cx="750" cy="29" r="3.5"/><circle cx="790" cy="29" r="3.5"/><circle cx="830" cy="29" r="3.5"/><circle cx="870" cy="29" r="3.5"/><circle cx="910" cy="29" r="3.5"/><circle cx="950" cy="29" r="3.5"/><circle cx="990" cy="29" r="3.5"/><circle cx="1030" cy="29" r="3.5"/><circle cx="1070" cy="29" r="3.5"/><circle cx="1110" cy="29" r="3.5"/><circle cx="1150" cy="29" r="3.5"/><circle cx="1190" cy="29" r="3.5"/><circle cx="1230" cy="29" r="3.5"/><circle cx="1270" cy="29" r="3.5"/><circle cx="1310" cy="29" r="3.5"/><circle cx="1350" cy="29" r="3.5"/><circle cx="1390" cy="29" r="3.5"/><circle cx="1430" cy="29" r="3.5"/><circle cx="1470" cy="29" r="3.5"/><circle cx="1510" cy="29" r="3.5"/><circle cx="1550" cy="29" r="3.5"/><circle cx="1590" cy="29" r="3.5"/><circle cx="1630" cy="29" r="3.5"/><circle cx="1670" cy="29" r="3.5"/><circle cx="1710" cy="29" r="3.5"/><circle cx="1750" cy="29" r="3.5"/><circle cx="1790" cy="29" r="3.5"/><circle cx="1830" cy="29" r="3.5"/><circle cx="1870" cy="29" r="3.5"/><circle cx="1910" cy="29" r="3.5"/><circle cx="1950" cy="29" r="3.5"/></g>
+  <rect x="4" y="2" width="1992" height="42" rx="6" fill="none" class="o"/>
+  <path d="M30 100h140M1830 100h140" stroke="#a3262a" stroke-width="10"/>
+</svg>
