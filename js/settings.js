@@ -124,7 +124,7 @@ export function dayOfYear({ month, day }) {
 }
 
 // Each range is a set of day numbers; a range whose end is before its start wraps past New Year.
-function rangeDays(start, end) {
+export function rangeDays(start, end) {
   const a = dayOfYear(start);
   const b = dayOfYear(end);
   const days = new Set();
@@ -305,6 +305,9 @@ export function parseSettings(rows) {
     const chosen = themes.find((t) => t.name === settings.chosenTheme);
     if (chosen && !chosen.on) {
       issues.push({ type: 'themeOff', tab: 'Settings', cells: [chosen.cells.on], theme: chosen.name });
+    } else if (!chosen && themes.length) {
+      // Not in the Theme Calendar at all, so No Theme shows; point at the Chosen Theme cell.
+      issues.push({ type: 'themeOff', tab: 'Settings', cells: [cells.chosenTheme].filter(Boolean), theme: settings.chosenTheme, missing: true });
     }
   }
 

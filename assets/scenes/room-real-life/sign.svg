@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 220" aria-hidden="true">
+  <!-- Real Life sign: a felt pennant board taped to the bedroom wall. Palette: sign #a8506a,
+       accent #e66b93, sky #bfe3f0, cloud #fff4f0, outline plum #5c3a40. Blank: the kiosk writes the
+       title in #fff4f0 (4.8:1 on #a8506a). The middle 80% is flat #a8506a. -->
+  <path d="M56 32H1544Q1580 32 1580 68V156Q1580 194 1544 194H56Q20 194 20 156V68Q20 32 56 32Z" fill="#5c3a40" opacity="0.25" transform="translate(6 10)"/>
+  <path d="M56 22H1544Q1580 22 1580 58V162Q1580 198 1544 198H56Q20 198 20 162V58Q20 22 56 22Z" fill="#a8506a" stroke="#5c3a40" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M62 44H1538Q1558 44 1558 64V156Q1558 176 1538 176H62Q42 176 42 156V64Q42 44 62 44Z" fill="none" stroke="#e66b93" stroke-width="5" stroke-dasharray="16 12" stroke-linecap="round"/>
+  <!-- washi tape on the corners -->
+  <g opacity="0.9" stroke="#5c3a40" stroke-width="4" stroke-linejoin="round">
+    <rect x="4" y="25" width="120" height="34" fill="#bfe3f0" transform="rotate(-24 64 42)"/>
+    <rect x="1476" y="25" width="120" height="34" fill="#e66b93" transform="rotate(24 1536 42)"/>
+  </g>
+  <!-- little heart and star stickers in the ends -->
+  <g stroke="#5c3a40" stroke-width="5" stroke-linejoin="round">
+    <path d="M104 134c-26-18-30-36-16-44 8-4 16 0 16 8 0-8 8-12 16-8 14 8 10 26-16 44z" fill="#fff4f0"/>
+    <path d="M1496 82l8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z" fill="#bfe3f0"/>
+  </g>
+</svg>

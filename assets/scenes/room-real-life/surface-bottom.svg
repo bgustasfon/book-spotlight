@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 300" aria-hidden="true">
+  <!-- Real Life bottom surface: a cubby organiser with fabric bins. Palette: plank #c79a6f,
+       plankEdge #8f6845, sign #a8506a, accent #e66b93, sky #bfe3f0, wallBottom #f0c9b4,
+       outline plum #5c3a40. Standing edge is y = 0. Only the top board shows above the bar. -->
+  <defs>
+    <style>.o{stroke:#5c3a40;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style>
+    <g id="bin">
+      <path d="M0 0H344L336 104H8Z" class="o"/>
+      <path d="M0 0H344V18H0Z" fill="#fff4f0" opacity="0.3"/>
+      <rect x="142" y="34" width="60" height="18" rx="9" fill="#5c3a40"/>
+    </g>
+  </defs>
+  <rect x="4" y="30" width="1992" height="266" fill="#8f6845" class="o"/>
+  <g fill="#c79a6f" class="o">
+    <rect x="4" y="160" width="1992" height="20"/>
+    <rect x="4" y="30" width="22" height="266"/><rect x="398" y="30" width="20" height="266"/>
+    <rect x="790" y="30" width="20" height="266"/><rect x="1190" y="30" width="20" height="266"/>
+    <rect x="1582" y="30" width="20" height="266"/><rect x="1974" y="30" width="22" height="266"/>
+  </g>
+  <use href="#bin" x="40" y="52" fill="#e66b93"/>
+  <use href="#bin" x="432" y="52" fill="#bfe3f0"/>
+  <use href="#bin" x="1224" y="52" fill="#a8506a"/>
+  <use href="#bin" x="1616" y="52" fill="#f0c9b4"/>
+  <use href="#bin" x="40" y="190" fill="#bfe3f0"/>
+  <use href="#bin" x="824" y="190" fill="#e66b93"/>
+  <use href="#bin" x="1616" y="190" fill="#a8506a"/>
+  <!-- top board -->
+  <rect x="4" y="4" width="1992" height="32" rx="6" fill="#c79a6f"/>
+  <rect x="8" y="6" width="1984" height="10" fill="#fff4f0" opacity="0.35"/>
+  <rect x="4" y="4" width="1992" height="32" rx="6" fill="none" class="o"/>
+</svg>

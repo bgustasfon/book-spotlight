@@ -6,14 +6,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Book Spotlight</title>
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scenes.css">
+  <link rel="stylesheet" href="css/shelves.css">
+  <link rel="stylesheet" href="css/panel.css">
 </head>
 <body>
   <div id="stage" class="stage">
-    <div class="scene scene-placeholder" aria-hidden="true"></div>
+    <div id="scene" class="scene-host" aria-hidden="true"></div>
     <div id="sign" class="sign">
       <h1 id="sign-text" class="sign-text"></h1>
     </div>
-    <nav class="bottom-bar" aria-label="Shelves"></nav>
+    <main id="grid" class="book-grid"></main>
+    <nav id="bar" class="bottom-bar"></nav>
+    <div id="not-ready" class="not-ready" hidden>
+      <div class="not-ready-card">
+        <p id="not-ready-title" class="not-ready-title"></p>
+        <p id="not-ready-adults" class="not-ready-adults"></p>
+      </div>
+    </div>
     <p id="demo-badge" class="demo-badge" hidden></p>
   </div>
   <script type="module" src="js/main.js"></script>

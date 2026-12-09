@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" aria-hidden="true">
+  <!-- Sci-Fi extra: a cluster of stars and a tiny ringed planet seen through the round window
+       (placed at x 1500 y 140). Everything stays well inside the glass so the slow sideways drift
+       never pokes past the frame. Palette: signText #d9f2ff, yellow #ffd166, coral #ff6b9a, sign #14203d. -->
+  <g id="stars">
+    <g fill="#d9f2ff"><circle cx="60" cy="140" r="3"/><circle cx="120" cy="70" r="2.5"/><circle cx="200" cy="180" r="3"/><circle cx="300" cy="240" r="2.5"/><circle cx="170" cy="320" r="3"/><circle cx="80" cy="260" r="2.5"/><circle cx="250" cy="70" r="2.5"/><circle cx="40" cy="210" r="2"/><circle cx="310" cy="130" r="2"/><circle cx="150" cy="160" r="2"/></g>
+    <path d="M90 98Q92.2 107.8 102 110Q92.2 112.2 90 122Q87.8 112.2 78 110Q87.8 107.8 90 98Z" fill="#d9f2ff"/><path d="M260 221Q261.6 228.4 269 230Q261.6 231.6 260 239Q258.4 231.6 251 230Q258.4 228.4 260 221Z" fill="#d9f2ff"/><path d="M140 235Q142.7 247.3 155 250Q142.7 252.7 140 265Q137.3 252.7 125 250Q137.3 247.3 140 235Z" fill="#ffd166"/><path d="M230 293Q231.3 298.7 237 300Q231.3 301.3 230 307Q228.7 301.3 223 300Q228.7 298.7 230 293Z" fill="#d9f2ff"/><path d="M70 184Q71.1 188.9 76 190Q71.1 191.1 70 196Q68.9 191.1 64 190Q68.9 188.9 70 184Z" fill="#ffd166"/><path d="M180 53Q181.3 58.7 187 60Q181.3 61.3 180 67Q178.7 61.3 173 60Q178.7 58.7 180 53Z" fill="#d9f2ff"/><path d="M290 164Q291.1 168.9 296 170Q291.1 171.1 290 176Q288.9 171.1 284 170Q288.9 168.9 290 164Z" fill="#ff6b9a"/><path d="M110 294Q111.1 298.9 116 300Q111.1 301.1 110 306Q108.9 301.1 104 300Q108.9 298.9 110 294Z" fill="#d9f2ff"/>
+    <g id="planet" stroke="#14203d" stroke-width="4" stroke-linejoin="round">
+      <path d="M170 128A54 16 -18 0 1 270 96" fill="none" stroke="#ffd166" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="218" cy="114" r="28" fill="#ff6b9a"/>
+      <path d="M200 100A22 22 0 0 1 222 90" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-linecap="round"/>
+      <path d="M196 126Q214 132 238 122" fill="none" stroke="#14203d" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+      <path d="M270 96A54 16 -18 0 1 168 132" fill="none" stroke="#ffd166" stroke-width="8" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

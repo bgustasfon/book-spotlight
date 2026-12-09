@@ -55,25 +55,35 @@ css/
   scenes.css        scene placeholders and decorations
 js/
   main.js           boot, routing between views, timers
+  idle.js           Idle Reset and Open Book Auto-Close timers (injectable, for tests)
   config.js         constants: tab gids, template URL, storage keys, timings
   csv.js            CSV parser and A1 cell references
   sheet.js          published-sheet URL handling, CSV fetch, discovery, polling
   settings.js       read settings by label, defaults, limits, clamping
   books.js          book rows, validation, status, genres
   lookup.js         cover, summary, rating lookup with source fallbacks and cache
+  summaries.js      summary cleaning, approvals and rejections, the visibility rule
+  catalog.js        joins sheet books, lookups and approvals: what students see, cover and summary cards
   flags.js          turns problems found by books.js and settings.js into cards: text and cell reference
-  shelf.js          slot assignment, Spotlight composition, Shelf Refresh, surprise picks
-  themes.js         Theme Calendar resolution, scenes registry, seasonal touches
+  panelState.js     teacher panel logic: corner hold, keypad lockout, unseen badges and owl, switches, first seen
+  connections.js    Check connections: sheet and each lookup source
+  shelf.js          pools, tabs, slot assignment, empty-spot sayings
+  rotation.js       Spotlight composition, fairness, surprise picks, Shelf Refresh, ribbons, recommendations
+  themes.js         scenes registry, theme resolution (Auto, Seasonal, No Theme), seasonal touches
   ui/
     stage.js        scaling, bottom bar, grid rendering
+    scene.js        layered scene art: which file each piece uses, placeholders, crossfades
+    covers.js       real cover images over stand-in cloth covers
     openBook.js     open book view, recommendations
     emptySpots.js   empty spot rendering and tap animations
     panel.js        teacher panel: gesture, passcode, pages, carousels, switches
+    credits.js      Art by screen: reads assets/credits.json, groups artists by scene
     animations.js   arrival animations, wiggles, spotlight sweep
   storage.js        localStorage wrapper with namespaced keys
   sound.js          sound playback, mute and volume
 assets/
   scenes/           one folder per scene: Claude's SVG pieces, plus any student pieces (see docs/ASSETS.md)
+    shared/         empty-spot.svg, the tent card every scene uses
   touches/          seasonal decoration pieces (Phase 8)
   credits.json      student artist credits (Claude's art is not credited)
   sounds/           page-flip, whoosh (supplied by Brad)

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 220" aria-hidden="true">
+  <!-- Adventure &amp; Fantasy bottom surface: three stone steps. Standing edge is y = 0.
+       Only the top step shows above the bookmarks bar; the lower steps fill out the front. Palette: wallTop #dfe9d8, wallBottom #9fb48e, plank #7b6a55, plankEdge #524536 (outlines), sign #3f5f3a, signText #f6f1df, accent #5fae6e; added gold #f2c14e and banner red #b4513c. -->
+  <g stroke="#524536" stroke-width="8" stroke-linejoin="round">
+    <rect x="4" y="150" width="1992" height="66" fill="#7b6a55"/>
+    <rect x="4" y="150" width="1992" height="14" fill="#9fb48e"/>
+    <rect x="34" y="76" width="1932" height="74" fill="#7b6a55"/>
+    <rect x="34" y="76" width="1932" height="14" fill="#9fb48e"/>
+    <rect x="64" y="0" width="1872" height="76" fill="#7b6a55"/>
+    <rect x="64" y="0" width="1872" height="16" fill="#9fb48e"/>
+  </g>
+  <path d="M184 16V76M364 16V76M544 16V76M724 16V76M904 16V76M1084 16V76M1264 16V76M1444 16V76M1624 16V76M1804 16V76M64 90V150M244 90V150M424 90V150M604 90V150M784 90V150M964 90V150M1144 90V150M1324 90V150M1504 90V150M1684 90V150M1864 90V150M114 164V216M294 164V216M474 164V216M654 164V216M834 164V216M1014 164V216M1194 164V216M1374 164V216M1554 164V216M1734 164V216M1914 164V216" stroke="#524536" stroke-width="4" opacity="0.6"/>
+  <path d="M90 6H1910" stroke="#f2c14e" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <path d="M300 40Q330 34 360 44M1300 50Q1340 44 1370 56M800 120Q830 112 860 122" fill="none" stroke="#524536" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+</svg>

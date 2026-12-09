@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 220" aria-hidden="true">
+  <!-- Graphic Novels sign: a slanted comic caption box with an ink drop shadow.
+       Palette: wallTop #fff3c9, wallBottom #ffd36e, plank #3e8fd0, plankEdge #245d8c, sign #c8352a,
+       signText/paper #fff8e1, accent #ec5240, plus ink #2a2440 (outlines) and teal #36b6a8.
+       Blank: the kiosk writes the title in #fff8e1 (4.9:1 on #c8352a). The middle 80% is flat #c8352a. -->
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4.5" cy="4.5" r="3.5" fill="#2a2440" opacity="0.28"/><circle cx="13.5" cy="13.5" r="3.5" fill="#2a2440" opacity="0.28"/>
+    </pattern>
+  </defs>
+  <path d="M60 30H1590L1560 208H30Z" fill="#2a2440"/>
+  <path d="M46 16H1576L1548 194H18Z" fill="#c8352a"/>
+  <!-- halftone in the outer ends only -->
+  <path d="M46 16H150L122 194H18Z" fill="url(#dots)"/>
+  <path d="M1476 16H1576L1548 194H1448Z" fill="url(#dots)"/>
+  <path d="M46 16H1576L1548 194H18Z" fill="none" stroke="#2a2440" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M60 30H1556" stroke="#fff8e1" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+  <g stroke="#2a2440" stroke-width="6" stroke-linejoin="round">
+    <path d="M92 68L99.7 89.5L116.3 83.7L110.5 100.3L135.2 108L110.5 115.7L118 134L99.7 126.5L92 148L84.3 126.5L69.4 130.6L73.5 115.7L52 108L73.5 100.3L67.7 83.7L84.3 89.5Z" fill="#ffd36e"/>
+    <path d="M1519.9 68.8L1523.2 91.4L1540.7 89L1531.6 104.2L1554.3 116.6L1528.6 119.2L1532.3 138.7L1515.8 127.6L1504.1 147.2L1500.8 124.6L1485.3 125.7L1492.4 111.8L1472.8 100.1L1495.4 96.8L1493 79.3L1508.2 88.4Z" fill="#ffd36e"/>
+  </g>
+</svg>

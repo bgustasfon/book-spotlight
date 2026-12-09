@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 270" aria-hidden="true">
+  <!-- Sci-Fi middle surface: a control console with rows of lit buttons. Standing edge is y = 0.
+       The console front is 44 units tall across the book columns; the two pedestals hang lower only
+       outside SVG x 200-1800. (The buttons are drawn lit; they do not blink by themselves.) Palette: wallTop #1d2a4a, wallBottom #3c4f80, plank #8592ad, plankEdge #4d5872, sign #14203d (also the outline colour), signText #d9f2ff, accent #5aa7f0; added light yellow #ffd166 and coral #ff6b9a. -->
+  <g stroke="#14203d" stroke-width="8" stroke-linejoin="round">
+    <path d="M30 44H190V236H30Z" fill="#8592ad"/>
+    <path d="M18 236H202V262H18Z" fill="#4d5872"/>
+    <path d="M1810 44H1970V236H1810Z" fill="#8592ad"/>
+    <path d="M1798 236H1982V262H1798Z" fill="#4d5872"/>
+  </g>
+  <g stroke="#14203d" stroke-width="4" stroke-linejoin="round">
+    <rect x="52" y="70" width="116" height="66" rx="8" fill="#14203d"/>
+    <path d="M62 112L82 92L102 116L122 90L142 108L158 100" fill="none" stroke="#5aa7f0" stroke-linecap="round"/>
+    <rect x="1832" y="70" width="116" height="66" rx="8" fill="#14203d"/>
+    <circle cx="1890" cy="103" r="22" fill="none" stroke="#5aa7f0"/><circle cx="1890" cy="103" r="6" fill="#ffd166"/>
+    <path d="M60 170H160M60 190H160M60 210H160M1840 170H1940M1840 190H1940M1840 210H1940" fill="none" stroke="#4d5872" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <rect x="4" y="0" width="1992" height="12" fill="#8592ad"/>
+  <rect x="4" y="0" width="1992" height="12" fill="#fff" opacity="0.25"/>
+  <rect x="4" y="12" width="1992" height="32" fill="#4d5872"/>
+  <g stroke="#14203d" stroke-width="3"><rect x="250" y="20" width="26" height="14" rx="5" fill="#ffd166"/><rect x="290" y="20" width="26" height="14" rx="5" fill="#5aa7f0"/><rect x="330" y="20" width="26" height="14" rx="5" fill="#ff6b9a"/><rect x="370" y="20" width="26" height="14" rx="5" fill="#4d5872"/><path d="M420 27H490" stroke="#14203d" stroke-width="8" stroke-linecap="round"/><rect x="440" y="19" width="14" height="16" rx="3" fill="#8592ad"/><rect x="550" y="20" width="26" height="14" rx="5" fill="#5aa7f0"/><rect x="590" y="20" width="26" height="14" rx="5" fill="#ffd166"/><rect x="630" y="20" width="26" height="14" rx="5" fill="#4d5872"/><rect x="670" y="20" width="26" height="14" rx="5" fill="#ff6b9a"/><path d="M720 27H790" stroke="#14203d" stroke-width="8" stroke-linecap="round"/><rect x="740" y="19" width="14" height="16" rx="3" fill="#8592ad"/><rect x="850" y="20" width="26" height="14" rx="5" fill="#5aa7f0"/><rect x="890" y="20" width="26" height="14" rx="5" fill="#4d5872"/><rect x="930" y="20" width="26" height="14" rx="5" fill="#ffd166"/><rect x="970" y="20" width="26" height="14" rx="5" fill="#5aa7f0"/><path d="M1020 27H1090" stroke="#14203d" stroke-width="8" stroke-linecap="round"/><rect x="1040" y="19" width="14" height="16" rx="3" fill="#8592ad"/><rect x="1150" y="20" width="26" height="14" rx="5" fill="#ff6b9a"/><rect x="1190" y="20" width="26" height="14" rx="5" fill="#4d5872"/><rect x="1230" y="20" width="26" height="14" rx="5" fill="#5aa7f0"/><rect x="1270" y="20" width="26" height="14" rx="5" fill="#ffd166"/><path d="M1320 27H1390" stroke="#14203d" stroke-width="8" stroke-linecap="round"/><rect x="1340" y="19" width="14" height="16" rx="3" fill="#8592ad"/><rect x="1450" y="20" width="26" height="14" rx="5" fill="#4d5872"/><rect x="1490" y="20" width="26" height="14" rx="5" fill="#ff6b9a"/><rect x="1530" y="20" width="26" height="14" rx="5" fill="#5aa7f0"/><rect x="1570" y="20" width="26" height="14" rx="5" fill="#4d5872"/><path d="M1620 27H1690" stroke="#14203d" stroke-width="8" stroke-linecap="round"/><rect x="1640" y="19" width="14" height="16" rx="3" fill="#8592ad"/><rect x="1750" y="20" width="26" height="14" rx="5" fill="#ffd166"/><rect x="1790" y="20" width="26" height="14" rx="5" fill="#5aa7f0"/><rect x="1830" y="20" width="26" height="14" rx="5" fill="#ff6b9a"/><rect x="1870" y="20" width="26" height="14" rx="5" fill="#4d5872"/><path d="M1920 27H1990" stroke="#14203d" stroke-width="8" stroke-linecap="round"/><rect x="1940" y="19" width="14" height="16" rx="3" fill="#8592ad"/></g>
+  <rect x="4" y="0" width="1992" height="44" rx="6" fill="none" stroke="#14203d" stroke-width="8"/>
+  <path d="M8 12H1992" stroke="#14203d" stroke-width="4"/>
+</svg>

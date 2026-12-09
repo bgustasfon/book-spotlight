@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 220" aria-hidden="true">
+  <!-- Scary Stories bottom surface: an old wooden trunk with its lid open (the lid leans back in the background).
+       Standing edge is y = 0 (the trunk's open rim); only the top 40 units show above the bookmarks bar.
+       Palette: plank #5a4632, plankEdge #382a1d, soot #2b2620 (outline), iron #6d5f4b, candle cream #f3d9a8, accent #e07b3c. -->
+  <rect x="4" y="0" width="1992" height="216" fill="#5a4632"/>
+  <path d="M8 76H1992M8 140H1992" stroke="#382a1d" stroke-width="4"/>
+  <path d="M60 52C500 46 900 58 1400 50S1800 46 1940 54M60 112C600 106 1000 118 1500 110" fill="none" stroke="#382a1d" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <g stroke="#2b2620" stroke-width="6" stroke-linejoin="round">
+    <rect x="290" y="0" width="56" height="216" fill="#6d5f4b"/><rect x="1654" y="0" width="56" height="216" fill="#6d5f4b"/>
+    <path d="M4 0H110V40Q60 40 40 70V216H4Z" fill="#6d5f4b"/>
+    <path d="M1996 0H1890V40Q1940 40 1960 70V216H1996Z" fill="#6d5f4b"/>
+  </g>
+  <g fill="#f3d9a8" opacity="0.7">
+    <circle cx="318" cy="28" r="5"/><circle cx="318" cy="100" r="5"/><circle cx="318" cy="170" r="5"/>
+    <circle cx="1682" cy="28" r="5"/><circle cx="1682" cy="100" r="5"/><circle cx="1682" cy="170" r="5"/>
+    <circle cx="26" cy="24" r="5"/><circle cx="1974" cy="24" r="5"/>
+  </g>
+  <!-- iron rim band along the open top -->
+  <rect x="4" y="0" width="1992" height="16" fill="#6d5f4b"/>
+  <rect x="4" y="0" width="1992" height="5" fill="#f3d9a8" opacity="0.2"/>
+  <path d="M30 8H1970" stroke="#2b2620" stroke-width="3" stroke-dasharray="2 38" stroke-linecap="round"/>
+  <!-- lock plate, hanging open -->
+  <g stroke="#2b2620" stroke-width="6" stroke-linejoin="round">
+    <path d="M966 12H1034V60Q1034 78 1000 84Q966 78 966 60Z" fill="#e07b3c"/>
+    <path d="M1000 36a7 7 0 1 1 0 0.1M1000 42v14" fill="none" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <rect x="4" y="0" width="1992" height="216" rx="6" fill="none" stroke="#2b2620" stroke-width="8"/>
+  <path d="M8 16H1992" stroke="#2b2620" stroke-width="4"/>
+</svg>

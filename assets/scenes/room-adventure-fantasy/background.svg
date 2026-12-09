@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" aria-hidden="true">
+  <!-- Adventure &amp; Fantasy room: a castle hall. Palette: wallTop #dfe9d8, wallBottom #9fb48e, plank #7b6a55, plankEdge #524536 (outlines), sign #3f5f3a, signText #f6f1df, accent #5fae6e; added gold #f2c14e and banner red #b4513c.
+       The middle (x 560-1360, y 30-910) stays a quiet stone wall for the books and sign. -->
+  <defs>
+    <linearGradient id="wall" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="900">
+      <stop offset="0" stop-color="#dfe9d8"/><stop offset="1" stop-color="#9fb48e"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f1df"/><stop offset="1" stop-color="#dfe9d8"/>
+    </linearGradient>
+    <pattern id="stones" width="160" height="80" patternUnits="userSpaceOnUse">
+      <path d="M0 0H160M0 40H160M40 0V40M120 40V80" fill="none" stroke="#524536" stroke-width="3" opacity="0.13"/>
+    </pattern>
+    <path id="spark" d="M0 -14Q2.5 -2.5 14 0Q2.5 2.5 0 14Q-2.5 2.5 -14 0Q-2.5 -2.5 0 -14Z"/>
+    <clipPath id="arch"><path d="M1520 560V420A170 170 0 0 1 1860 420V560Z"/></clipPath>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#wall)"/>
+  <rect width="1920" height="900" fill="url(#stones)"/>
+  <!-- a few shaded stones at the sides only -->
+  <g fill="#524536" opacity="0.07">
+    <rect x="0" y="480" width="80" height="40"/><rect x="200" y="440" width="160" height="40"/><rect x="40" y="680" width="160" height="40"/>
+    <rect x="360" y="80" width="160" height="40"/><rect x="1440" y="600" width="160" height="40"/><rect x="1760" y="720" width="160" height="40"/>
+    <rect x="1600" y="40" width="160" height="40"/><rect x="1840" y="160" width="80" height="40"/>
+  </g>
+
+  <!-- stone cornice at the top -->
+  <rect y="0" width="1920" height="24" fill="#7b6a55"/>
+  <path d="M0 24H1920" stroke="#524536" stroke-width="4"/>
+  <path d="M0 8H1920" stroke="#f6f1df" stroke-width="4" opacity="0.25"/>
+
+  <!-- floor (mostly under the bookmarks) -->
+  <rect y="880" width="1920" height="200" fill="#7b6a55"/>
+  <rect y="880" width="1920" height="10" fill="#9fb48e" opacity="0.5"/>
+  <path d="M0 880H1920" stroke="#524536" stroke-width="4"/>
+  <path d="M120 890V930M420 890V930M760 890V930M1100 890V930M1460 890V930M1780 890V930" stroke="#524536" stroke-width="4" opacity="0.5"/>
+
+  <!-- LEFT: a long castle banner -->
+  <g stroke="#524536" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M136 60H308V400L222 352L136 400Z" fill="#b4513c"/>
+    <path d="M136 60H172V380L136 400Z" fill="#524536" opacity="0.18" stroke="none"/>
+    <path d="M152 76H292V368L222 330L152 368Z" fill="none" stroke="#f2c14e" stroke-width="5"/>
+    <path d="M186 216L190 168L206 190L222 160L238 190L254 168L258 216Z" fill="#f2c14e"/>
+    <path d="M186 216H258V232H186Z" fill="#f2c14e"/>
+    <circle cx="222" cy="262" r="16" fill="#5fae6e"/>
+    <rect x="112" y="48" width="220" height="14" rx="7" fill="#7b6a55"/>
+    <circle cx="108" cy="55" r="11" fill="#f2c14e"/><circle cx="336" cy="55" r="11" fill="#f2c14e"/>
+    <path d="M150 48L222 26L294 48" fill="none"/>
+    <circle cx="222" cy="26" r="6" fill="#7b6a55"/>
+  </g>
+
+  <!-- LEFT: a hanging lantern on an iron bracket -->
+  <g>
+    <path d="M30 448H96" stroke="#524536" stroke-width="8" stroke-linecap="round"/>
+    <path d="M40 448c0 22 24 22 30 0" fill="none" stroke="#524536" stroke-width="4"/>
+    <circle cx="96" cy="514" r="62" fill="#f2c14e" opacity="0.18"/>
+    <g stroke="#524536" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="96" cy="458" r="8" fill="none"/>
+      <path d="M70 482l10-16h32l10 16z" fill="#7b6a55"/>
+      <path d="M74 482h44v62h-44z" fill="#f2c14e"/>
+      <path d="M86 482v62M106 482v62" fill="none"/>
+      <path d="M96 500c6 8 8 14 6 20-2 4-4 6-6 6s-4-2-6-6c-2-6 0-12 6-20z" fill="#f6f1df" stroke="none"/>
+      <path d="M66 544h60l-6 14h-48z" fill="#7b6a55"/>
+    </g>
+  </g>
+
+  <!-- LEFT: treasure chest on a stone plinth, beside the table row -->
+  <g stroke="#524536" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M206 646H446V880H206Z" fill="#9fb48e"/>
+    <path d="M206 646H446V672H206Z" fill="#7b6a55"/>
+    <path d="M206 740H446M206 810H446M326 672V740M266 740V810M386 740V810M326 810V880" fill="none" opacity="0.6"/>
+    <circle cx="326" cy="596" r="74" fill="#f2c14e" opacity="0.14" stroke="none"/>
+    <path d="M236 600H416V646H236Z" fill="#7b6a55"/>
+    <path d="M236 600C236 548 416 548 416 600Z" fill="#7b6a55"/>
+    <path d="M244 596C250 562 402 562 408 596" fill="none" stroke="#f6f1df" stroke-opacity="0.3"/>
+    <path d="M256 566H268V646H256ZM384 566H396V646H384Z" fill="#f2c14e"/>
+    <path d="M236 596H416V606H236Z" fill="#f2c14e"/>
+    <path d="M310 592h32v26l-16 10-16-10z" fill="#f2c14e"/>
+    <circle cx="326" cy="606" r="4" fill="#524536"/>
+    <path d="M268 598c10-14 30-16 44-8M344 590c14-8 32-4 40 8" fill="none" stroke="#f2c14e" stroke-width="6"/>
+    <circle cx="300" cy="592" r="7" fill="#f2c14e"/><circle cx="362" cy="590" r="7" fill="#f2c14e"/>
+  </g>
+
+  <!-- torches lighting the top ledge -->
+  <g>
+    <circle cx="476" cy="242" r="78" fill="#f2c14e" opacity="0.16"/>
+    <circle cx="476" cy="242" r="46" fill="#f2c14e" opacity="0.2"/>
+    <g stroke="#524536" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M462 328h28v14h-28z" fill="#7b6a55"/>
+      <path d="M470 270h12l-4 72h-4z" fill="#7b6a55"/>
+      <path d="M460 266h32l-4 14h-24z" fill="#524536"/>
+      <path d="M476 196c14 18 24 32 20 50-2 12-10 18-20 18s-18-6-20-18c-4-18 8-26 12-40 2 8 4 12 8 14 2-8 0-16 0-24z" fill="#f2c14e"/>
+      <path d="M476 226c8 10 10 18 8 24-2 6-6 8-8 8s-6-2-8-8c-2-8 4-14 8-24z" fill="#f6f1df" stroke="none"/>
+    </g>
+  </g>
+  <g>
+    <circle cx="1446" cy="242" r="78" fill="#f2c14e" opacity="0.16"/>
+    <circle cx="1446" cy="242" r="46" fill="#f2c14e" opacity="0.2"/>
+    <g stroke="#524536" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M1432 328h28v14h-28z" fill="#7b6a55"/>
+      <path d="M1440 270h12l-4 72h-4z" fill="#7b6a55"/>
+      <path d="M1430 266h32l-4 14h-24z" fill="#524536"/>
+      <path d="M1446 196c14 18 24 32 20 50-2 12-10 18-20 18s-18-6-20-18c-4-18 8-26 12-40 2 8 4 12 8 14 2-8 0-16 0-24z" fill="#f2c14e"/>
+      <path d="M1446 226c8 10 10 18 8 24-2 6-6 8-8 8s-6-2-8-8c-2-8 4-14 8-24z" fill="#f6f1df" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- RIGHT: a lantern hanging above the window -->
+  <g>
+    <path d="M1690 24V112" stroke="#524536" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+    <circle cx="1690" cy="174" r="62" fill="#f2c14e" opacity="0.18"/>
+    <g stroke="#524536" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="1690" cy="118" r="8" fill="none"/>
+      <path d="M1664 142l10-16h32l10 16z" fill="#7b6a55"/>
+      <path d="M1668 142h44v62h-44z" fill="#f2c14e"/>
+      <path d="M1680 142v62M1700 142v62" fill="none"/>
+      <path d="M1690 160c6 8 8 14 6 20-2 4-4 6-6 6s-4-2-6-6c-2-6 0-12 6-20z" fill="#f6f1df" stroke="none"/>
+      <path d="M1660 204h60l-6 14h-48z" fill="#7b6a55"/>
+    </g>
+  </g>
+
+  <!-- RIGHT: arched castle window (the dragon tail extra hangs inside it) -->
+  <g>
+    <path d="M1520 560V420A170 170 0 0 1 1860 420V560Z" fill="url(#sky)"/>
+    <ellipse cx="1600" cy="380" rx="50" ry="14" fill="#fff" opacity="0.7"/>
+    <ellipse cx="1790" cy="410" rx="38" ry="11" fill="#fff" opacity="0.6"/>
+    <path d="M1520 500L1580 440L1630 480L1700 410L1770 470L1810 440L1860 480V560H1520Z" fill="#9fb48e"/>
+    <path d="M1700 410L1724 431L1700 438L1684 425Z" fill="#fff" opacity="0.8"/>
+    <path d="M1520 530C1600 500 1700 510 1780 520 1820 525 1840 522 1860 516V560H1520Z" fill="#5fae6e"/>
+    <!-- a far-off tower -->
+    <path d="M1600 520V474H1596V462H1604V468H1612V462H1620V468H1628V462H1636V474H1632V520Z" fill="#7b6a55" opacity="0.55"/>
+    <path d="M1592 462L1616 430L1640 462Z" fill="#b4513c" opacity="0.55"/>
+    <!-- leaded upper pane -->
+    <g stroke="#524536" stroke-width="3" opacity="0.35" fill="none" clip-path="url(#arch)">
+      <path d="M1560 322L1620 262M1600 322L1680 252M1640 322L1720 252M1680 322L1760 262M1720 322L1800 282M1760 322L1820 302"/>
+      <path d="M1580 262L1640 322M1640 254L1708 322M1700 252L1770 322M1760 264L1818 322M1540 300L1562 322"/>
+    </g>
+    <path d="M1508 322H1872V338H1508Z" fill="#7b6a55" stroke="#524536" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M1520 560V420A170 170 0 0 1 1860 420V560" fill="none" stroke="#7b6a55" stroke-width="26"/>
+    <path d="M1507 560V420A183 183 0 0 1 1873 420V560" fill="none" stroke="#524536" stroke-width="4"/>
+    <path d="M1533 560V420A157 157 0 0 1 1847 420V560" fill="none" stroke="#524536" stroke-width="4"/>
+    <path d="M1690 237V263M1580 287L1597 306M1800 287L1783 306" stroke="#524536" stroke-width="4"/>
+    <rect x="1490" y="560" width="400" height="26" rx="4" fill="#7b6a55" stroke="#524536" stroke-width="4"/>
+  </g>
+
+  <!-- RIGHT: a candle on a little wall shelf beside the table row -->
+  <g stroke="#524536" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="1504" cy="560" r="44" fill="#f2c14e" opacity="0.2" stroke="none"/>
+    <path d="M1474 640H1536V652H1474Z" fill="#7b6a55"/>
+    <path d="M1490 652L1504 680L1518 652" fill="#7b6a55"/>
+    <path d="M1494 586H1514V632H1494Z" fill="#f6f1df"/>
+    <path d="M1486 632H1522L1518 640H1490Z" fill="#f2c14e"/>
+    <path d="M1504 586V578" fill="none"/>
+    <path d="M1504 548c6 8 10 16 8 22-2 6-5 8-8 8s-6-2-8-8c-2-6 2-14 8-22z" fill="#f2c14e"/>
+  </g>
+
+  <!-- RIGHT: a round shield on the wall -->
+  <g stroke="#524536" stroke-width="4" stroke-linejoin="round">
+    <circle cx="1690" cy="700" r="70" fill="#3f5f3a"/>
+    <path d="M1690 630A70 70 0 0 1 1760 700H1690ZM1690 700H1620A70 70 0 0 0 1690 770Z" fill="#5fae6e"/>
+    <circle cx="1690" cy="700" r="70" fill="none" stroke="#f2c14e" stroke-width="10"/>
+    <circle cx="1690" cy="700" r="76" fill="none"/>
+    <circle cx="1690" cy="700" r="20" fill="#f2c14e"/>
+  </g>
+
+  <!-- RIGHT: a barrel on the floor -->
+  <g stroke="#524536" stroke-width="4" stroke-linejoin="round">
+    <path d="M1782 790H1878Q1892 836 1878 882H1782Q1768 836 1782 790Z" fill="#7b6a55"/>
+    <path d="M1810 790Q1804 836 1810 882M1850 790Q1856 836 1850 882" fill="none" opacity="0.6"/>
+    <path d="M1774 812H1886M1774 860H1886" fill="none" stroke="#f2c14e" stroke-width="8"/>
+    <path d="M1782 790H1878Q1892 836 1878 882H1782Q1768 836 1782 790Z" fill="none"/>
+  </g>
+
+  <!-- a few still sparkles near the window -->
+  <g fill="#f2c14e">
+    <use href="#spark" x="1480" y="200"/><use href="#spark" x="1880" y="250"/>
+    <use href="#spark" x="1900" y="620"/>
+  </g>
+  <g fill="#fff"><use href="#spark" x="1540" y="140"/></g>
+</svg>

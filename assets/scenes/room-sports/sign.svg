@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 220" aria-hidden="true">
+  <!-- Sports sign: a team banner with notched pennant ends. Palette: sign #1f5d66, accent #2fb3a1,
+       gold #e3b341, outline #23414a. Title colour #eefaf8 (about 7:1 on #1f5d66).
+       Blank: the kiosk writes the title in the calm middle (x 160 to 1440). -->
+  <path d="M20 20H1580L1520 110L1580 200H20L80 110Z" fill="#23414a" opacity="0.3" transform="translate(0 10)"/>
+  <path d="M20 20H1580L1520 110L1580 200H20L80 110Z" fill="#1f5d66" stroke="#23414a" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M44 42H1536M44 178H1536" stroke="#2fb3a1" stroke-width="10"/>
+  <path d="M44 56H1536M44 164H1536" stroke="#e3b341" stroke-width="4" opacity="0.8"/>
+  <path d="M28 24H1572L1556 50H44Z" fill="#ffffff" opacity="0.07"/>
+  <g fill="#e3b341" stroke="#23414a" stroke-width="5" stroke-linejoin="round">
+    <path transform="translate(132 112) scale(1.1)" d="M0-22L5.2-7.1L20.9-6.8L8.4 2.7L12.9 17.8L0 9L-12.9 17.8L-8.4 2.7L-20.9-6.8L-5.2-7.1Z"/>
+    <path transform="translate(1468 112) scale(1.1)" d="M0-22L5.2-7.1L20.9-6.8L8.4 2.7L12.9 17.8L0 9L-12.9 17.8L-8.4 2.7L-20.9-6.8L-5.2-7.1Z"/>
+  </g>
+</svg>

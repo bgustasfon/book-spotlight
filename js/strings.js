@@ -9,6 +9,19 @@ export function listJoin(items) {
 }
 
 export const STRINGS = {
+  credits: {
+    button: 'Art by',
+    title: 'Art by',
+    intro: 'Student artists drew the art on this kiosk.',
+    close: 'Close',
+    line: (names, piece) => `${names}, ${piece}`,
+    and: 'and',
+    spotlight: 'Spotlight page',
+    room: (genre) => `${genre} room`,
+    touches: (theme) => `${theme} decorations`,
+    season: (theme) => `${theme} Spotlight page`,
+    shared: 'Empty spots',
+  },
   defaultBannerTitle: 'Book Spotlight',
 
   // Shown in demo mode so nobody mistakes sample books for the real collection.
@@ -38,6 +51,9 @@ export const STRINGS = {
       tooLong: 'Too Long',
       outOfRange: 'Out of Range',
       missingPasscode: 'Missing Passcode',
+      noCoverFound: 'No Cover Found',
+      summaryNeedsApproval: 'Summary Needs Approval',
+      summaryRejected: 'Summary Rejected',
     },
     middle: {
       missingTitleAuthor: 'Fill in both Title and Author.',
@@ -53,6 +69,16 @@ export const STRINGS = {
       tooLong: 'Shorten it.',
       outOfRange: 'Click the cell to see its limit, then fix it.',
       missingPasscode: 'Enter a 4-digit passcode.',
+      noCoverFound: ({ why }) => (why === 'linkFailed'
+        ? "The cover link didn't load. Check it's shared as Anyone with the link."
+        : 'Paste an image link in Cover Link, shared as Anyone with the link.'),
+      summaryNeedsApproval: ({ why, count }) => {
+        if (why === 'none') return 'No summary was found. Type one in the Summary column.';
+        return count === 1
+          ? 'Approve it in Summaries to Review, or type your own summary in the sheet.'
+          : 'Approve them in Summaries to Review, or type your own summaries in the sheet.';
+      },
+      summaryRejected: 'Type a new summary in the Summary column.',
     },
     top: {
       missingTitleAuthor: ({ title, author, row }) => {
@@ -74,7 +100,9 @@ export const STRINGS = {
       },
       duplicateTab: ({ genre, tabNumber }) => `${genre} is in Tab Order twice. Tab ${tabNumber} got a different genre.`,
       themeOverlap: ({ themes }) => `${themes[0]} and ${themes[1]} overlap. The shorter one shows.`,
-      themeOff: ({ theme }) => `The Chosen Theme, ${theme}, is turned off, so the Spotlight page shows No Theme.`,
+      themeOff: ({ theme, missing }) => (missing
+        ? `The Chosen Theme, ${theme}, isn't in the Theme Calendar, so the Spotlight page shows No Theme.`
+        : `The Chosen Theme, ${theme}, is turned off, so the Spotlight page shows No Theme.`),
       badDate: ({ theme, value }) => (value
         ? `The ${theme} date "${value}" can't be read, so ${theme} is skipped.`
         : `A ${theme} date is blank, so ${theme} is skipped.`),
@@ -88,14 +116,164 @@ export const STRINGS = {
         return `${label} is ${value}, but it must be ${min} to ${max}. Using ${used}.`;
       },
       missingPasscode: () => "Passcode Lock is on, but the passcode isn't 4 digits. The panel opens without one.",
+      noCoverFound: ({ title, why }) => (why === 'linkFailed'
+        ? `The cover link for "${title}" didn't load, so it shows a plain cover.`
+        : `No cover was found for "${title}", so it shows a plain cover.`),
+      summaryNeedsApproval: ({ title, why, count }) => {
+        if (why === 'none') return `"${title}" has no summary, so it is off the shelves.`;
+        return count === 1 ? '1 summary needs approval.' : `${count} summaries need approval.`;
+      },
+      summaryRejected: ({ title }) => `The summary for "${title}" was turned down, so it is off the shelves.`,
     },
     where: {
       cell: (cells, tab) => (cells.length === 1
         ? `Fix this in cell ${cells[0]} (${tab} tab)`
         : `Fix this in cells ${listJoin(cells)} (${tab} tab)`),
       rows: (rows, tab) => `Fix this in rows ${listJoin(rows)} (${tab} tab)`,
+      // The one "summaries need approval" card points at the panel, not a cell.
+      review: 'Open Summaries to Review in the teacher panel.',
     },
   },
+
+  // Students: shelves, bookmarks and the open book (SPEC 7.3, 7.4).
+  shelf: {
+    spotlightTab: 'Spotlight',
+    surpriseMe: 'Surprise Me',
+    bookmarksLabel: 'Shelves',
+    openBookLabel: (title, author) => `${title} by ${author}`,
+    emptySpotLabel: (saying) => `Empty spot: ${saying}`,
+    newRibbon: 'New',
+    surpriseRibbon: 'Surprise Pick',
+  },
+
+  // Empty spot sayings when the sheet's Saying 1 to 5 are all blank (SPEC 8.10).
+  sayings: {
+    general: ['Coming Soon', 'More to Come'],
+    sports: ['Next Season'],
+  },
+
+  openBook: {
+    close: 'Close',
+    by: (author) => `by ${author}`,
+    rating: (n) => `${n} out of 5 stars`,
+    pages: (n) => `${n} pages`,
+    published: (year) => `Published ${year}`,
+    recommendations: 'If you like this, try...',
+  },
+
+  // Teacher panel (SPEC 11). Adult-facing: plain and specific, and says where to fix things.
+  panel: {
+    label: 'Teacher panel',
+    units: { min: 'min', h: 'h' },
+    title: 'Teacher panel',
+    close: 'Close panel',
+    back: 'Back',
+    noSheet: 'No sheet connected',
+    noSheetHint: 'Students see the getting ready screen until a sheet is connected.',
+    openSetup: 'Open Setup',
+    setup: 'Setup',
+    check: (n) => `Things to Check (${n})`,
+    review: (n) => `Summaries to Review (${n})`,
+    newBadge: 'New',
+    setupHint: 'Connect the sheet and check connections.',
+    checkHint: 'Problems found in the sheet, and how to fix them.',
+    reviewHint: 'Approve found summaries before their books show.',
+    switches: 'Switches',
+    switchesHint: 'Saved on this kiosk only. Sheet changes never reset them.',
+    sound: 'Sound',
+    on: 'On',
+    off: 'Off',
+    volume: 'Volume',
+    soundLater: 'Page-flip and whoosh sounds play when books open and close.',
+    refreshNow: 'Refresh Now',
+    refreshing: 'Refreshing...',
+    refreshHint: 'Loads the sheet again right away.',
+    pause: 'Pause Rotation',
+    pauseOff: (min) => `Stops Shelf Refresh and surprise pick changes for ${min} minutes.`,
+    pauseOn: (left) => `Paused, ${left} left. Tap to resume now.`,
+    clearRibbons: 'Clear New Ribbons',
+    clearRibbonsHint: 'Takes the New ribbon off every book in the sheet now.',
+    clearRibbonsSure: 'Are you sure? Every book in the sheet now will lose its New ribbon.',
+    clearRibbonsYes: 'Yes, clear them',
+    clearRibbonsDone: 'New ribbons cleared.',
+    cancel: 'Cancel',
+    keypad: {
+      title: 'Enter the passcode',
+      locked: (sec) => `Too many tries. Try again in ${sec} seconds.`,
+      wrong: "That's not the passcode.",
+      delete: 'Delete',
+    },
+    setupPage: {
+      template: 'Create a Template',
+      templateHint: 'Opens a copy of the Book Spotlight sheet in Google Sheets, ready to fill in.',
+      templateMissing: "The template link isn't set up yet. Until it is, make a copy of the master sheet in Google Sheets.",
+      stepsTitle: 'Publish your sheet',
+      steps: [
+        'In your sheet, open File, then Share, then Publish to web.',
+        'Choose Entire Document.',
+        'Tick Automatically republish when changes are made.',
+        'Click Publish, then copy the link.',
+        'Paste the link below and tap Connect.',
+      ],
+      paste: 'Paste the Publish to web link here',
+      connect: 'Connect',
+      connecting: 'Connecting...',
+      connected: (n) => `Connected. Found ${n} ${n === 1 ? 'book' : 'books'}.`,
+      checkTitle: 'Check connections',
+      check: 'Check connections',
+      checking: 'Checking...',
+      sources: {
+        sheet: 'Your Google Sheet',
+        openLibrary: 'Open Library search',
+        openLibraryCovers: 'Open Library covers',
+        wikipedia: 'Wikipedia covers',
+        itunes: 'Apple Books covers',
+        googleBooks: 'Google Books (optional)',
+      },
+      status: {
+        checking: 'Checking',
+        working: 'Working',
+        blocked: 'Blocked or offline',
+        busy: 'Busy, try later',
+        placeholder: 'Sends blank covers',
+        skipped: 'No sheet connected',
+      },
+      statusTitle: 'Connection',
+      lastSynced: (time) => `Last synced at ${time}.`,
+      neverSynced: 'Not synced yet.',
+      syncFailed: (time) => `The last try at ${time} didn't work, so the kiosk is showing the books it loaded before.`,
+      sheetKey: (key) => `Connected sheet: ${key}`,
+      demo: 'Showing demo books, because the address ends in ?demo=1. Connecting a sheet switches to your books.',
+      disconnect: 'Disconnect',
+      disconnectSure: 'Disconnect this sheet? Students will see the getting ready screen until a sheet is connected again.',
+      disconnectYes: 'Yes, disconnect',
+    },
+    checkPage: {
+      title: 'Things to Check',
+      none: 'Nothing to check. Everything in the sheet looks good.',
+      position: (i, n) => `${i} of ${n}`,
+      prev: 'Previous',
+      next: 'Next',
+      openReview: 'Open Summaries to Review',
+    },
+    reviewPage: {
+      title: 'Summaries to Review',
+      none: 'No summaries are waiting. New books with a found summary will show up here.',
+      careful: 'Read this one carefully.',
+      from: (source) => `Found on ${source}`,
+      approve: 'Approve',
+      reject: 'Turn down',
+    },
+  },
+
+  // No sheet connected yet (SPEC 5.3).
+  notReady: {
+    title: 'Book Spotlight is getting ready. Check back soon!',
+    adults: 'Adults: hold the top right corner for 5 seconds to connect the sheet.',
+  },
+
+  // Corner label on a placeholder background, until Claude's art arrives in Phase 6.
+  placeholder: (name) => `Placeholder: ${name}`,
 
   // ?grid=1 overlay labels (for Brad, lining up art).
   grid: {

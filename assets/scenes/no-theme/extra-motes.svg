@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 640" aria-hidden="true">
+  <!-- No Theme extra: dust motes glinting in the window light. CSS fades them gently (twinkle). -->
+  <path d="M110 40L330 40L420 640L0 640Z" fill="#fff6dc" opacity="0.16"/>
+  <g fill="#fffbe8">
+    <circle cx="150" cy="120" r="5"/><circle cx="240" cy="200" r="3.5"/><circle cx="300" cy="90" r="4"/>
+    <circle cx="180" cy="300" r="4.5"/><circle cx="320" cy="360" r="3"/><circle cx="120" cy="420" r="3.5"/>
+    <circle cx="260" cy="470" r="5"/><circle cx="200" cy="560" r="3"/><circle cx="340" cy="540" r="4"/>
+  </g>
+  <g fill="#fffbe8"><path d="M230 260l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M110 210l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g>
+</svg>

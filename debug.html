@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    // Setup page for adults only (BUILD_PLAN Phase 7): hidden unless the address ends in ?debug=1.
+    if (new URLSearchParams(location.search).get('debug') !== '1') {
+      // The note, then a hidden <plaintext> that swallows the rest of the page so none of it runs.
+      document.write('<title>Book Spotlight</title></head><body style="margin:0;padding:48px;font:20px/1.5 system-ui,sans-serif;background:#faf7f2;color:#3a2617"><p>This page is for setup checks. Add <b>?debug=1</b> to the end of the address to open it.</p><plaintext style="display:none">');
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Book Spotlight sheet debug</title>
   <style>
@@ -24,11 +31,18 @@
     .state-ok { color: #1b6e2f; } .state-hidden, .state-duplicate, .state-missing { color: #b3261e; }
     #status { font-weight: 600; }
     .err { color: #b3261e; }
+    .review { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 14px; }
+    .review-card { display: grid; grid-template-columns: 90px 1fr; gap: 12px; background: #fff; border-radius: 8px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .review-card img { width: 90px; height: 135px; object-fit: cover; border-radius: 3px; background: #e8dccb; }
+    .review-card .t { font-weight: 700; } .review-card .s { font-size: 14px; margin: 6px 0; max-height: 160px; overflow: auto; }
+    .careful { color: #8a4b00; font-weight: 600; font-size: 13px; }
+    .review-card button.reject { background: #b3261e; }
+    td img { width: 40px; height: 60px; object-fit: cover; border-radius: 2px; background: #e8dccb; }
   </style>
 </head>
 <body>
   <h1>Book Spotlight sheet debug</h1>
-  <p class="muted">Temporary Phase 1 tool. Shows exactly what the kiosk reads from the sheet. Removed or hidden behind ?debug=1 in Phase 7.</p>
+  <p class="muted">Temporary Phase 1 and 3 tool. Shows exactly what the kiosk reads from the sheet and finds online. Removed or hidden behind ?debug=1 in Phase 7.</p>
 
   <div class="row">
     <button id="demo">Demo data</button>
@@ -43,6 +57,14 @@
 
   <h2>Things to Check (<span id="card-count">0</span>)</h2>
   <div id="cards" class="cards"></div>
+
+  <h2>Summaries waiting (<span id="review-count">0</span>)</h2>
+  <p class="muted">The teacher panel's Summaries to Review page does this on the kiosk. Approving or turning down a summary here updates an open kiosk tab straight away.</p>
+  <div id="review" class="review"></div>
+
+  <h2>Book lookups (<span id="lookup-pending">0</span> still looking)</h2>
+  <div class="row"><button id="clear-cache" class="secondary">Clear lookup cache</button> <button id="clear-approvals" class="secondary">Clear approvals and rejections</button></div>
+  <table><thead><tr><th>Cover</th><th>Title</th><th>Cover from</th><th>Summary</th><th>Rating</th><th>Pages</th><th>Year</th><th>Looked up</th></tr></thead><tbody id="lookups"></tbody></table>
 
   <h2>Settings</h2>
   <table><thead><tr><th>Setting</th><th>Value used</th><th>Cell</th></tr></thead><tbody id="settings"></tbody></table>
@@ -60,9 +82,73 @@
     import { createSheetSync, liveLoader, loadDemoTabs, extractKey } from './js/sheet.js';
     import { load, save } from './js/storage.js';
     import { STRINGS } from './js/strings.js';
+    import { createLookups, fetchJson, imageSize, coverLinkUrl } from './js/lookup.js';
+    import { createApprovalStore, needsCareful } from './js/summaries.js';
+    import { buildCatalog, isCandidate } from './js/catalog.js';
+    import { toCards } from './js/flags.js';
 
     const $ = (id) => document.getElementById(id);
     let sync = null;
+    let lastData = null;
+    let lastState = null;
+    let timer = null;
+    const approvals = createApprovalStore({ load, save });
+    const lookups = createLookups({
+      cache: { load: () => load('lookupCache', {}), save: (v) => save('lookupCache', v) },
+      fetchJson,
+      imageSize,
+      onResult: () => {
+        if (timer) return;
+        timer = setTimeout(() => { timer = null; if (lastData) render(lastData, lastState); }, 400);
+      },
+    });
+    window.addEventListener('storage', (e) => {
+      if (e.key?.endsWith('approvals') || e.key?.endsWith('rejections')) { approvals.reload(); if (lastData) render(lastData, lastState); }
+    });
+
+    function renderLookups(data) {
+      const catalog = buildCatalog(data.books, { getInfo: lookups.get, linkStatus: lookups.linkStatus, store: approvals });
+      $('lookup-pending').textContent = lookups.pending;
+      $('review-count').textContent = catalog.review.length;
+      $('review').replaceChildren(...catalog.review.map((r) => {
+        const card = document.createElement('div');
+        card.className = 'review-card';
+        const img = document.createElement('img');
+        if (r.cover) img.src = r.cover;
+        img.alt = '';
+        const body = document.createElement('div');
+        body.innerHTML = '<div class="t"></div><div class="muted a"></div><div class="careful"></div><div class="s"></div><div class="muted src"></div><div class="row"><button class="approve">Approve</button><button class="reject">Turn down</button></div>';
+        body.querySelector('.t').textContent = r.book.title;
+        body.querySelector('.a').textContent = r.book.author;
+        body.querySelector('.careful').textContent = needsCareful(r.summary) ? 'Read this one carefully.' : '';
+        body.querySelector('.s').textContent = r.summary;
+        body.querySelector('.src').textContent = `From ${r.source}`;
+        body.querySelector('.approve').onclick = () => { approvals.approve(r.id); render(lastData, lastState); };
+        body.querySelector('.reject').onclick = () => { approvals.reject(r.id); render(lastData, lastState); };
+        card.append(img, body);
+        return card;
+      }));
+      $('lookups').replaceChildren(...data.books.filter(isCandidate).map((b) => {
+        const info = lookups.get(b.key);
+        const sum = catalog.states.get(b.key);
+        const link = coverLinkUrl(b.coverLink);
+        const cover = link || info?.cover || '';
+        const img = document.createElement('img');
+        if (cover) img.src = cover;
+        img.alt = '';
+        const imgCell = document.createElement('td');
+        imgCell.append(img);
+        return tr(
+          imgCell, td(b.title),
+          td(link ? `Sheet${lookups.linkStatus(link) === false ? ' (did not load)' : ''}` : (info ? (info.coverSource || 'none found') : '...')),
+          td(`${sum.state}${info?.summarySource && !b.summary ? ` (${info.summarySource})` : ''}`),
+          td(b.rating ? `${b.rating} (sheet)` : (info?.rating ?? '')),
+          td(info?.pages ?? ''), td(info?.year ?? ''),
+          td(info ? `${new Date(info.at).toLocaleString()}${info.incomplete ? ', will retry' : ''}` : 'waiting'),
+        );
+      }));
+      return catalog;
+    }
 
     function td(text, cls) {
       const cell = document.createElement('td');
@@ -78,11 +164,16 @@
     const md = (d) => (d ? `${d.month}/${d.day}` : 'unreadable');
 
     function render(data, state) {
+      if (lastData !== data) lookups.request(data.books.filter(isCandidate), new Set(data.entries.map((e) => e.key)));
+      lastData = data;
+      lastState = state;
+      const catalog = renderLookups(data);
+      const cards = [...toCards(catalog.issues), ...data.cards];
       $('status').textContent = `Synced ${new Date(state.lastSyncedAt).toLocaleTimeString()}${data.discovered ? ' (tab ids found by discovery)' : ''}`;
       $('status').className = '';
 
-      $('card-count').textContent = data.cards.length;
-      $('cards').replaceChildren(...data.cards.map((c) => {
+      $('card-count').textContent = cards.length;
+      $('cards').replaceChildren(...cards.map((c) => {
         const el = document.createElement('div');
         el.className = 'card';
         for (const [cls, text] of [['name', c.name], ['top', c.top], ['middle', c.middle], ['bottom', c.bottom]]) {
@@ -143,6 +234,8 @@
       start(liveLoader(result.key), 'your sheet');
     };
     $('refresh').onclick = () => sync?.refreshNow();
+    $('clear-cache').onclick = () => { lookups.clear(); lastData && lookups.request(lastData.books.filter(isCandidate)); render(lastData, lastState); };
+    $('clear-approvals').onclick = () => { save('approvals', []); save('rejections', []); approvals.reload(); render(lastData, lastState); };
 
     const key = load('sheetKey');
     if (key) {

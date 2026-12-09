@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 130" aria-hidden="true">
+  <!-- Scary Stories top surface: an old carved mantel shelf with candle-wax drips. Standing edge is y = 0.
+       Palette: plank #5a4632, plankEdge #382a1d, soot #2b2620 (outline), candle cream #f3d9a8.
+       The front stays under 44 units; the carved corbels and their cobwebs hang lower only at the ends. -->
+  <defs>
+    <pattern id="dentil" width="40" height="44" patternUnits="userSpaceOnUse">
+      <rect x="8" y="26" width="24" height="12" rx="2" fill="#382a1d"/>
+    </pattern>
+  </defs>
+  <g stroke="#2b2620" stroke-width="8" stroke-linejoin="round">
+    <path d="M50 40H160V52Q160 82 132 92Q112 100 118 124H82Q66 96 78 74Q50 66 50 40Z" fill="#5a4632"/>
+    <path d="M1950 40H1840V52Q1840 82 1868 92Q1888 100 1882 124H1918Q1934 96 1922 74Q1950 66 1950 40Z" fill="#5a4632"/>
+    <circle cx="106" cy="60" r="8" fill="#382a1d" stroke-width="5"/><circle cx="1894" cy="60" r="8" fill="#382a1d" stroke-width="5"/>
+  </g>
+  <g fill="none" stroke="#f3d9a8" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <path d="M160 44L198 44M160 44L196 70M160 44L170 96M178 44Q174 56 180 60Q170 66 164 70M194 44Q186 64 194 72Q178 84 166 90"/>
+    <path d="M1840 44L1802 44M1840 44L1804 70M1840 44L1830 96M1822 44Q1826 56 1820 60Q1830 66 1836 70M1806 44Q1814 64 1806 72Q1822 84 1834 90"/>
+  </g>
+  <rect x="4" y="0" width="1992" height="16" fill="#5a4632"/>
+  <rect x="4" y="0" width="1992" height="16" fill="#f3d9a8" opacity="0.12"/>
+  <rect x="4" y="16" width="1992" height="26" fill="#5a4632"/>
+  <rect x="4" y="16" width="1992" height="26" fill="url(#dentil)"/>
+  <path d="M30 6H1970" stroke="#f3d9a8" stroke-width="4" stroke-linecap="round" opacity="0.2"/>
+  <!-- wax drips -->
+  <g fill="#f3d9a8" stroke="#2b2620" stroke-width="4" stroke-linejoin="round">
+    <path d="M300 0h40v10q0 14-6 14t-6-10q0 20-8 20t-8-14q0-6-12-10z"/>
+    <path d="M1180 0h30v8q0 18-7 18t-7-12q-2 6-8 4t-8-12z"/>
+    <path d="M1700 0h36v10q0 10-6 10t-6-6q0 16-8 16t-8-12q-8-2-8-10z"/>
+  </g>
+  <rect x="4" y="0" width="1992" height="42" rx="6" fill="none" stroke="#2b2620" stroke-width="8"/>
+  <path d="M8 16H1992" stroke="#2b2620" stroke-width="4"/>
+</svg>

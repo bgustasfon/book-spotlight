@@ -312,7 +312,9 @@ group('Flag cards (SPEC 10)', () => {
   test('the demo data raises every sheet-based flag type, each with a cell reference', async () => {
     const data = readSheet(parseCsv(await text('./demo/books.csv')), parseCsv(await text('./demo/settings-flags.csv')));
     const types = new Set(data.cards.map((c) => c.type));
-    for (const type of Object.keys(STRINGS.flags.names)) assert(types.has(type), `missing ${type}`);
+    // Cover and summary flags come from lookups (Phase 3), not the sheet alone.
+    const lookupFlags = ['noCoverFound', 'summaryNeedsApproval', 'summaryRejected'];
+    for (const type of Object.keys(STRINGS.flags.names).filter((t) => !lookupFlags.includes(t))) assert(types.has(type), `missing ${type}`);
     for (const c of data.cards) assert(/^Fix this in (cell|cells|rows) /.test(c.bottom), `bad bottom on ${c.id}`);
   });
   test('card text has no em dashes and every part is filled in', async () => {

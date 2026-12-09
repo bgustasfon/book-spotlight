@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 280" aria-hidden="true">
+  <!-- Graphic Novels middle surface: a drawing desk with a ruler and a sketch taped over the edge.
+       Palette: wallTop #fff3c9, wallBottom #ffd36e, plank #3e8fd0, plankEdge #245d8c, sign #c8352a,
+       signText/paper #fff8e1, accent #ec5240, plus ink #2a2440 (outlines) and teal #36b6a8.
+       Standing edge is y = 0. The desktop is 40 units deep inside the book columns; the legs and
+       the hanging sketch sit outside x 200-1800. The inks and pens are in the background. -->
+  <defs><style>.o{stroke:#2a2440;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <!-- trestle legs -->
+  <g class="o" fill="#245d8c">
+    <path d="M60 36H104L190 272H146Z"/><path d="M190 36H146L60 272H104Z"/>
+    <path d="M1810 36H1854L1940 272H1896Z"/><path d="M1940 36H1896L1810 272H1854Z"/>
+  </g>
+  <!-- desktop -->
+  <rect x="4" y="4" width="1992" height="36" rx="4" fill="#3e8fd0"/>
+  <rect x="8" y="6" width="1984" height="8" fill="#fff8e1" opacity="0.4"/>
+  <rect x="4" y="4" width="1992" height="36" rx="4" fill="none" class="o"/>
+  <!-- ruler lying on the front edge -->
+  <rect x="244" y="16" width="692" height="22" rx="3" fill="#ffd36e" class="o" style="stroke-width:5"/>
+  <path d="M260 20V34M280 20V28M300 20V34M320 20V28M340 20V34M360 20V28M380 20V34M400 20V28M420 20V34M440 20V28M460 20V34M480 20V28M500 20V34M520 20V28M540 20V34M560 20V28M580 20V34M600 20V28M620 20V34M640 20V28M660 20V34M680 20V28M700 20V34M720 20V28M740 20V34M760 20V28M780 20V34M800 20V28M820 20V34M840 20V28M860 20V34M880 20V28M900 20V34M920 20V28" stroke="#2a2440" stroke-width="3"/>
+  <!-- sketch page taped over the left end -->
+  <g transform="rotate(-4 110 100)">
+    <rect x="34" y="10" width="150" height="170" fill="#fff8e1" class="o" style="stroke-width:6"/>
+    <circle cx="108" cy="80" r="34" fill="none" stroke="#2a2440" stroke-width="5" stroke-dasharray="14 6"/>
+    <path d="M94 74v6M122 74v6M96 96c8 6 16 6 24 0" fill="none" stroke="#2a2440" stroke-width="5" stroke-linecap="round"/>
+    <path d="M60 140h96M60 158h60" stroke="#3e8fd0" stroke-width="5" stroke-linecap="round"/>
+    <rect x="88" y="6" width="44" height="18" fill="#ec5240" opacity="0.85"/>
+  </g>
+  <!-- a pencil on the right end -->
+  <g transform="rotate(-6 1880 26)" class="o" style="stroke-width:5">
+    <rect x="1820" y="16" width="110" height="18" fill="#ec5240"/>
+    <path d="M1930 16l26 9-26 9z" fill="#fff3c9"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" aria-hidden="true">
+  <!-- Scary Stories extra: three candle flames for the left mantel candles (wick tips at screen x 140, 250, 360, y 340).
+       Flame bottoms sit at the bottom of the viewBox; CSS flickers them by scaling from the bottom.
+       Palette: accent #e07b3c, flame yellow #ffd36b, candle cream #f3d9a8, soot #2b2620 (outline). -->
+  <defs>
+    <g id="flame">
+      <circle cx="0" cy="86" r="34" fill="#f3d9a8" opacity="0.18"/>
+      <path d="M0 118C-14 118-20 106-17 94C-14 82-4 74 0 50C4 74 14 82 17 94C20 106 14 118 0 118Z" fill="#e07b3c" stroke="#2b2620" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M0 114C-7 114-10 107-8 100C-6 94-2 90 0 78C2 90 6 94 8 100C10 107 7 114 0 114Z" fill="#ffd36b"/>
+    </g>
+  </defs>
+  <g id="flames">
+    <use href="#flame" x="40"/>
+    <use href="#flame" x="150"/>
+    <use href="#flame" x="260"/>
+  </g>
+</svg>

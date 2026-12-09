@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" aria-hidden="true">
+  <!-- Graphic Novels: a pop-art comic studio. Palette: wallTop #fff3c9, wallBottom #ffd36e, plank #3e8fd0, plankEdge #245d8c, sign #c8352a,
+       signText/paper #fff8e1, accent #ec5240, plus ink #2a2440 (outlines) and teal #36b6a8.
+       Halftone dots are a pattern; the middle stays quiet for books. -->
+  <defs>
+    <style>
+      .o{stroke:#2a2440;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+      .l{fill:none;stroke:#2a2440;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+    </style>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3c9"/><stop offset="1" stop-color="#ffd36e"/>
+    </linearGradient>
+    <pattern id="tone" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="3" fill="#ec5240" opacity="0.22"/><circle cx="21" cy="21" r="3" fill="#ec5240" opacity="0.22"/>
+    </pattern>
+    <pattern id="toneSoft" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="2.5" fill="#3e8fd0" opacity="0.07"/><circle cx="27" cy="27" r="2.5" fill="#3e8fd0" opacity="0.07"/>
+    </pattern>
+    <pattern id="toneBlue" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.5" fill="#2a2440" opacity="0.25"/><circle cx="12" cy="12" r="2.5" fill="#2a2440" opacity="0.25"/>
+    </pattern>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#wall)"/>
+  <rect width="1920" height="900" fill="url(#toneSoft)"/>
+  <!-- stronger halftone at the sides only -->
+  <rect width="500" height="900" fill="url(#tone)"/>
+  <rect x="1420" width="500" height="900" fill="url(#tone)"/>
+
+  <!-- top trim -->
+  <rect width="1920" height="18" fill="#245d8c"/>
+  <path d="M0 18H1920" class="l"/>
+
+  <!-- pop rays behind the two burst extras (the extras pop in over these) -->
+  <path d="M260 410L560 410L555.4 462.1ZM260 410L541.9 512.6L519.8 560ZM260 410L489.8 602.8L452.8 639.8ZM260 410L410 669.8L362.6 691.9ZM260 410L312.1 705.4L260 710ZM260 410L207.9 705.4L157.4 691.9ZM260 410L110 669.8L67.2 639.8ZM260 410L30.2 602.8L0.2 560ZM260 410L-21.9 512.6L-35.4 462.1ZM260 410L-40 410L-35.4 357.9ZM260 410L-21.9 307.4L0.2 260ZM260 410L30.2 217.2L67.2 180.2ZM260 410L110 150.2L157.4 128.1ZM260 410L207.9 114.6L260 110ZM260 410L312.1 114.6L362.6 128.1ZM260 410L410 150.2L452.8 180.2ZM260 410L489.8 217.2L519.8 260ZM260 410L541.9 307.4L555.4 357.9Z" fill="#fff3c9" opacity="0.75"/>
+  <path d="M1680 640L1980 640L1975.4 692.1ZM1680 640L1961.9 742.6L1939.8 790ZM1680 640L1909.8 832.8L1872.8 869.8ZM1680 640L1830 899.8L1782.6 921.9ZM1680 640L1732.1 935.4L1680 940ZM1680 640L1627.9 935.4L1577.4 921.9ZM1680 640L1530 899.8L1487.2 869.8ZM1680 640L1450.2 832.8L1420.2 790ZM1680 640L1398.1 742.6L1384.6 692.1ZM1680 640L1380 640L1384.6 587.9ZM1680 640L1398.1 537.4L1420.2 490ZM1680 640L1450.2 447.2L1487.2 410.2ZM1680 640L1530 380.2L1577.4 358.1ZM1680 640L1627.9 344.6L1680 340ZM1680 640L1732.1 344.6L1782.6 358.1ZM1680 640L1830 380.2L1872.8 410.2ZM1680 640L1909.8 447.2L1939.8 490ZM1680 640L1961.9 537.4L1975.4 587.9Z" fill="#fff3c9" opacity="0.75"/>
+  <circle cx="260" cy="410" r="70" fill="#ffd36e" opacity="0.6"/>
+  <circle cx="1680" cy="640" r="70" fill="#ffd36e" opacity="0.6"/>
+
+  <!-- faint wall of comic panels behind the top row: gentle so covers stay clear -->
+  <g fill="#fff8e1" fill-opacity="0.35" stroke="#2a2440" stroke-opacity="0.16" stroke-width="4" stroke-linejoin="round">
+    <rect x="474" y="150" width="300" height="104"/><rect x="786" y="150" width="200" height="104"/>
+    <rect x="998" y="150" width="448" height="104"/>
+    <rect x="474" y="266" width="180" height="104"/><rect x="666" y="266" width="420" height="104"/>
+    <rect x="1098" y="266" width="348" height="104"/>
+  </g>
+
+  <!-- skirting and floor (mostly under the bookmarks) -->
+  <rect y="870" width="1920" height="30" fill="#ec5240"/>
+  <path d="M0 870H1920" class="l"/>
+  <rect y="900" width="1920" height="180" fill="#3e8fd0"/>
+  <path d="M0 900H1920" class="l"/>
+  <rect y="900" width="1920" height="180" fill="url(#toneBlue)" opacity="0.6"/>
+
+  <!-- ===== left side ===== -->
+  <!-- a three-panel strip -->
+  <g>
+    <rect x="44" y="60" width="430" height="210" fill="#fff8e1" class="o"/>
+    <!-- panel 1: rocket in the sky -->
+    <rect x="58" y="74" width="128" height="182" fill="#3e8fd0"/>
+    <g class="o">
+      <path d="M122 98c22 22 24 60 12 96h-24c-12-36-10-74 12-96z" fill="#fff8e1"/>
+      <circle cx="122" cy="138" r="10" fill="#36b6a8"/>
+      <path d="M110 194l-16 18 18-4zM134 194l16 18-18-4z" fill="#ec5240"/>
+      <path d="M114 196l8 28 8-28z" fill="#ffd36e"/>
+    </g>
+    <g fill="#fff8e1"><circle cx="78" cy="96" r="4"/><circle cx="168" cy="122" r="3"/><circle cx="160" cy="230" r="4"/></g>
+    <rect x="58" y="74" width="128" height="182" class="l"/>
+    <!-- panel 2: speech bubble, no words -->
+    <rect x="198" y="74" width="128" height="182" fill="#ec5240"/>
+    <rect x="198" y="74" width="128" height="182" fill="url(#toneBlue)" opacity="0.4"/>
+    <path d="M212 96h100q8 0 8 8v52q0 8-8 8h-50l-22 24 4-24h-32q-8 0-8-8v-52q0-8 8-8z" fill="#fff8e1" class="o"/>
+    <path d="M226 116h72M226 134h52M226 150h62" class="l" style="stroke-width:5"/>
+    <rect x="198" y="74" width="128" height="182" class="l"/>
+    <!-- panel 3: a masked hero -->
+    <rect x="338" y="74" width="122" height="182" fill="#36b6a8"/>
+    <g class="o">
+      <path d="M352 256c4-44 24-62 47-62s43 18 47 62z" fill="#245d8c"/>
+      <circle cx="399" cy="150" r="40" fill="#ffd36e"/>
+      <path d="M362 146c20-12 54-12 74 0-4 16-14 18-37 12-23 6-33 4-37-12z" fill="#ec5240"/>
+      <path d="M380 172c10 8 28 8 38 0" class="l"/>
+    </g>
+    <rect x="338" y="74" width="122" height="182" class="l"/>
+  </g>
+
+  <!-- pen and brush cup on the end of the desk -->
+  <g class="o">
+    <path d="M492 590L470 520M506 590L512 506M520 590L546 528" fill="none" stroke-width="7"/>
+    <path d="M492 590L470 520M506 590L512 506M520 590L546 528" fill="none" stroke="#3e8fd0" stroke-width="3"/>
+    <path d="M466 516l8-10 6 12zM546 524l6 10-12 2z" fill="#2a2440"/>
+    <path d="M508 506l4-12 4 12z" fill="#ec5240"/>
+    <rect x="478" y="586" width="68" height="58" rx="6" fill="#ec5240"/>
+    <path d="M478 604h68" class="l"/>
+    <circle cx="496" cy="624" r="5" fill="#fff8e1" stroke="none"/><circle cx="512" cy="630" r="5" fill="#fff8e1" stroke="none"/><circle cx="528" cy="622" r="5" fill="#fff8e1" stroke="none"/>
+  </g>
+
+  <!-- long boxes of comics with a stack on top, and a giant pencil -->
+  <g class="o">
+    <rect x="30" y="790" width="380" height="104" fill="#fff8e1"/>
+    <rect x="30" y="790" width="380" height="22" fill="#ffd36e"/>
+    <rect x="170" y="830" width="100" height="40" rx="4" fill="#3e8fd0"/>
+    <rect x="56" y="686" width="340" height="104" fill="#fff8e1"/>
+    <rect x="56" y="686" width="340" height="22" fill="#ffd36e"/>
+    <rect x="176" y="726" width="100" height="40" rx="4" fill="#ec5240"/>
+    <path d="M90 686l6-20h120l4 20z" fill="#36b6a8"/>
+    <path d="M100 666l4-14h110l2 14z" fill="#ec5240"/>
+    <path d="M112 652l2-12h96l2 12z" fill="#3e8fd0"/>
+  </g>
+  <g class="o" transform="rotate(-14 450 740)">
+    <rect x="430" y="560" width="40" height="300" fill="#ffd36e"/>
+    <path d="M443 560v300M457 560v300" fill="none" stroke-width="3"/>
+    <rect x="430" y="540" width="40" height="26" fill="#ec5240"/>
+    <path d="M430 860l20 46 20-46z" fill="#fff3c9"/>
+    <path d="M442 888l8 18 8-18z" fill="#2a2440"/>
+  </g>
+
+  <!-- ===== right side ===== -->
+  <!-- a four-panel comic page -->
+  <g>
+    <rect x="1446" y="58" width="430" height="420" fill="#fff8e1" class="o"/>
+    <!-- city at night -->
+    <rect x="1460" y="72" width="246" height="190" fill="#245d8c"/>
+    <circle cx="1666" cy="110" r="22" fill="#fff8e1"/>
+    <g class="o"><path d="M1460 262V180h40v-30h36v60h30v-50h44v102z" fill="#3e8fd0"/><path d="M1610 262v-70h40v-20h56v90z" fill="#36b6a8"/></g>
+    <g fill="#ffd36e"><rect x="1472" y="196" width="10" height="12"/><rect x="1490" y="220" width="10" height="12"/><rect x="1514" y="166" width="10" height="12"/><rect x="1580" y="184" width="10" height="12"/><rect x="1626" y="206" width="10" height="12"/><rect x="1668" y="190" width="10" height="12"/><rect x="1686" y="226" width="10" height="12"/></g>
+    <rect x="1460" y="72" width="246" height="190" class="l"/>
+    <!-- lightning -->
+    <rect x="1718" y="72" width="144" height="190" fill="#36b6a8"/>
+    <rect x="1718" y="72" width="144" height="190" fill="url(#toneBlue)" opacity="0.35"/>
+    <path d="M1806 90l-46 84h30l-20 70 62-98h-32l26-56z" fill="#ffd36e" class="o"/>
+    <rect x="1718" y="72" width="144" height="190" class="l"/>
+    <!-- shout bubble with an exclamation mark -->
+    <rect x="1460" y="274" width="170" height="190" fill="#ec5240"/>
+    <path d="M1545 291.7L1562.8 315.6L1585.9 315.7L1590 337.3L1623.7 348.8L1596.2 370.6L1604 394.3L1578.4 399.8L1570.3 428.1L1545 411.4L1524.8 414.8L1511.6 399.8L1480.9 397.2L1493.8 370.6L1482.3 351.5L1500 337.3L1493.6 303.8L1527.2 315.6Z" fill="#fff8e1" class="o"/>
+    <path d="M1538 326h14l-3 44h-8z" fill="#2a2440"/><circle cx="1545" cy="386" r="7" fill="#2a2440"/>
+    <rect x="1460" y="274" width="170" height="190" class="l"/>
+    <!-- hero's swoosh -->
+    <rect x="1642" y="274" width="220" height="190" fill="#3e8fd0"/>
+    <path d="M1650 440C1700 420 1760 360 1840 300" fill="none" stroke="#fff8e1" stroke-width="22" stroke-linecap="round"/>
+    <path d="M1660 456C1716 432 1774 380 1846 330" fill="none" stroke="#ffd36e" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="1818" cy="312" r="26" fill="#ec5240" class="o"/>
+    <rect x="1642" y="274" width="220" height="190" class="l"/>
+  </g>
+
+  <!-- ink pots and a dip pen on the end of the desk -->
+  <g class="o">
+    <rect x="1384" y="600" width="36" height="44" rx="6" fill="#2a2440" stroke="#2a2440"/>
+    <rect x="1390" y="588" width="24" height="14" rx="3" fill="#245d8c"/>
+    <rect x="1388" y="614" width="28" height="14" fill="#fff8e1" stroke-width="2"/>
+    <rect x="1424" y="610" width="32" height="34" rx="6" fill="#ec5240"/>
+    <rect x="1430" y="600" width="20" height="12" rx="3" fill="#245d8c"/>
+    <path d="M1404 592L1384 520" fill="none" stroke-width="8"/>
+    <path d="M1404 592L1384 520" fill="none" stroke="#36b6a8" stroke-width="3"/>
+    <path d="M1380 522l-6-18 14 14z" fill="#ffd36e"/>
+  </g>
+
+  <!-- a flip bin crate of comics -->
+  <g class="o">
+    <g transform="rotate(-8 1560 770)"><rect x="1520" y="730" width="80" height="100" fill="#3e8fd0"/><circle cx="1560" cy="770" r="18" fill="#ffd36e"/></g>
+    <g transform="rotate(-2 1650 760)"><rect x="1610" y="716" width="84" height="110" fill="#ec5240"/><path d="M1630 740h44M1630 756h30" class="l"/></g>
+    <g transform="rotate(6 1748 768)"><rect x="1706" y="724" width="84" height="104" fill="#36b6a8"/><path d="M1748 744L1754.5 756.5L1765.5 756.1L1762.6 766.7L1775.4 776.2L1759.7 779.4L1758.4 791.6L1748 785L1736.7 793.4L1736.3 779.4L1727.7 774.6L1733.4 766.7L1727.7 753.8L1741.5 756.5Z" fill="#fff8e1" class="o"/></g>
+    <g transform="rotate(12 1836 780)"><rect x="1798" y="740" width="76" height="96" fill="#fff8e1"/><rect x="1810" y="752" width="52" height="36" fill="#245d8c"/></g>
+    <path d="M1490 800H1890L1874 898H1506Z" fill="#245d8c"/>
+    <path d="M1506 822H1874" class="l"/>
+    <rect x="1650" y="840" width="80" height="20" rx="10" fill="#2a2440"/>
+  </g>
+</svg>

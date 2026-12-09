@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" aria-hidden="true">
+  <!-- Sci-Fi room: inside a friendly spaceship. Palette: wallTop #1d2a4a, wallBottom #3c4f80, plank #8592ad, plankEdge #4d5872, sign #14203d (also the outline colour), signText #d9f2ff, accent #5aa7f0; added light yellow #ffd166 and coral #ff6b9a.
+       The middle (x 560-1360, y 30-910) stays a quiet panelled wall for the books and sign. -->
+  <defs>
+    <linearGradient id="wall" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="900">
+      <stop offset="0" stop-color="#1d2a4a"/><stop offset="1" stop-color="#3c4f80"/>
+    </linearGradient>
+    <radialGradient id="space" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#1d2a4a"/><stop offset="1" stop-color="#14203d"/>
+    </radialGradient>
+    <clipPath id="glass"><circle cx="1670" cy="320" r="182"/></clipPath>
+    <clipPath id="screen"><rect x="110" y="170" width="280" height="170" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#wall)"/>
+  <!-- panel seams: strong at the sides, faint in the book area -->
+  <g stroke="#8592ad" stroke-width="4" fill="none">
+    <path d="M160 26V880M320 26V880M480 26V880M1440 26V880M1900 26V880M0 460H500M1420 590H1920" opacity="0.14"/>
+    <path d="M800 140V910M1120 140V910" opacity="0.06"/>
+  </g>
+  <g fill="#8592ad" opacity="0.3"><circle cx="168" cy="60" r="4"/><circle cx="168" cy="120" r="4"/><circle cx="168" cy="400" r="4"/><circle cx="168" cy="460" r="4"/><circle cx="312" cy="60" r="4"/><circle cx="312" cy="120" r="4"/><circle cx="312" cy="400" r="4"/><circle cx="312" cy="460" r="4"/><circle cx="1452" cy="60" r="4"/><circle cx="1452" cy="120" r="4"/><circle cx="1452" cy="400" r="4"/><circle cx="1452" cy="460" r="4"/><circle cx="1892" cy="60" r="4"/><circle cx="1892" cy="120" r="4"/><circle cx="1892" cy="400" r="4"/><circle cx="1892" cy="460" r="4"/></g>
+
+  <!-- ceiling strip with a neon edge -->
+  <rect y="0" width="1920" height="26" fill="#4d5872"/>
+  <path d="M0 28H1920" stroke="#5aa7f0" stroke-width="14" opacity="0.25"/>
+  <path d="M0 28H1920" stroke="#5aa7f0" stroke-width="4"/>
+  <path d="M0 10H1920" stroke="#8592ad" stroke-width="4" opacity="0.5"/>
+
+  <!-- floor (mostly under the bookmarks) -->
+  <rect y="880" width="1920" height="200" fill="#4d5872"/>
+  <path d="M0 880H1920" stroke="#5aa7f0" stroke-width="14" opacity="0.25"/>
+  <path d="M0 880H1920" stroke="#5aa7f0" stroke-width="4"/>
+  <path d="M100 884V930M380 884V930M720 884V930M1060 884V930M1400 884V930M1740 884V930" stroke="#14203d" stroke-width="4" opacity="0.6"/>
+
+  <!-- LEFT: pipes along the wall -->
+  <g stroke="#14203d" stroke-width="4" stroke-linejoin="round">
+    <path d="M24 26H50V412Q50 420 58 420H470V446H58Q24 446 24 412Z" fill="#8592ad"/>
+    <path d="M24 446V880H50V446" fill="#8592ad"/>
+    <path d="M32 40V400M80 428H460" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-linecap="round"/>
+    <rect x="18" y="200" width="38" height="18" rx="4" fill="#4d5872"/>
+    <rect x="18" y="640" width="38" height="18" rx="4" fill="#4d5872"/>
+    <rect x="240" y="414" width="18" height="38" rx="4" fill="#4d5872"/>
+    <circle cx="390" cy="433" r="20" fill="#ff6b9a"/>
+    <path d="M378 433H402M390 421V445" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- LEFT: radar screen -->
+  <g>
+    <rect x="90" y="150" width="320" height="210" rx="20" fill="#8592ad" stroke="#14203d" stroke-width="4"/>
+    <rect x="110" y="170" width="280" height="170" rx="10" fill="#14203d" stroke="#14203d" stroke-width="4"/>
+    <g clip-path="url(#screen)">
+      <path d="M250 255L250 165A90 90 0 0 1 335 225Z" fill="#5aa7f0" opacity="0.3"/>
+      <g fill="none" stroke="#5aa7f0" stroke-width="3" opacity="0.7">
+        <circle cx="250" cy="255" r="32"/><circle cx="250" cy="255" r="64"/><circle cx="250" cy="255" r="96"/>
+        <path d="M250 165V345M150 255H350"/>
+      </g>
+      <path d="M250 255L322 210" stroke="#d9f2ff" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="292" cy="214" r="7" fill="#ffd166"/><circle cx="206" cy="292" r="6" fill="#ff6b9a"/><circle cx="196" cy="214" r="5" fill="#d9f2ff"/>
+    </g>
+    <path d="M124 182H220" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.25"/>
+    <g stroke="#14203d" stroke-width="4">
+      <circle cx="140" cy="380" r="9" fill="#ffd166"/><circle cx="170" cy="380" r="9" fill="#5aa7f0"/><circle cx="200" cy="380" r="9" fill="#4d5872"/>
+    </g>
+  </g>
+
+  <!-- LEFT: a sliding hatch (the robot rolls past it) -->
+  <g stroke="#14203d" stroke-width="4" stroke-linejoin="round">
+    <path d="M140 880V540Q140 480 200 480H360Q420 480 420 540V880Z" fill="#4d5872"/>
+    <path d="M164 880V550Q164 504 210 504H350Q396 504 396 550V880Z" fill="#8592ad"/>
+    <path d="M280 504V880" fill="none"/>
+    <circle cx="230" cy="580" r="30" fill="#14203d"/><circle cx="330" cy="580" r="30" fill="#14203d"/>
+    <path d="M216 566A20 20 0 0 1 240 558M316 566A20 20 0 0 1 340 558" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-linecap="round"/>
+    <path d="M164 830H396V860H164Z" fill="#ffd166"/>
+    <path d="M184 830L170 860M224 830L210 860M264 830L250 860M304 830L290 860M344 830L330 860M384 830L370 860" fill="none" stroke-width="8"/>
+    <rect x="432" y="620" width="34" height="60" rx="8" fill="#4d5872"/>
+    <circle cx="449" cy="638" r="7" fill="#5aa7f0"/><circle cx="449" cy="662" r="7" fill="#ff6b9a"/>
+  </g>
+
+  <!-- neon tubes beside the shelves -->
+  <g>
+    <rect x="484" y="150" width="32" height="710" rx="16" fill="#5aa7f0" opacity="0.14"/>
+    <rect x="494" y="150" width="12" height="710" rx="6" fill="#5aa7f0" stroke="#14203d" stroke-width="4"/>
+    <path d="M499 162V848" stroke="#d9f2ff" stroke-width="3" stroke-linecap="round"/>
+    <rect x="488" y="140" width="24" height="16" rx="4" fill="#8592ad" stroke="#14203d" stroke-width="4"/>
+    <rect x="488" y="854" width="24" height="16" rx="4" fill="#8592ad" stroke="#14203d" stroke-width="4"/>
+  </g>
+  <g>
+    <rect x="1404" y="150" width="32" height="710" rx="16" fill="#5aa7f0" opacity="0.14"/>
+    <rect x="1414" y="150" width="12" height="710" rx="6" fill="#5aa7f0" stroke="#14203d" stroke-width="4"/>
+    <path d="M1419 162V848" stroke="#d9f2ff" stroke-width="3" stroke-linecap="round"/>
+    <rect x="1408" y="140" width="24" height="16" rx="4" fill="#8592ad" stroke="#14203d" stroke-width="4"/>
+    <rect x="1408" y="854" width="24" height="16" rx="4" fill="#8592ad" stroke="#14203d" stroke-width="4"/>
+  </g>
+
+  <!-- RIGHT: the big round spaceship window (the stars extra drifts inside it) -->
+  <g>
+    <circle cx="1670" cy="320" r="182" fill="url(#space)"/>
+    <g clip-path="url(#glass)">
+      <ellipse cx="1600" cy="380" rx="170" ry="60" fill="#5aa7f0" opacity="0.16" transform="rotate(-20 1600 380)"/>
+      <ellipse cx="1760" cy="230" rx="110" ry="40" fill="#ff6b9a" opacity="0.12" transform="rotate(-20 1760 230)"/>
+      <g fill="#d9f2ff"><circle cx="1540" cy="260" r="2.5"/><circle cx="1600" cy="200" r="2"/><circle cx="1760" cy="180" r="3"/><circle cx="1820" cy="300" r="2"/><circle cx="1590" cy="420" r="2"/><circle cx="1720" cy="470" r="2.5"/><circle cx="1800" cy="420" r="2"/><circle cx="1520" cy="340" r="2"/><circle cx="1660" cy="150" r="2"/><circle cx="1850" cy="360" r="2"/></g>
+      <path d="M1560 190A160 160 0 0 1 1700 150" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity="0.12"/>
+    </g>
+    <circle cx="1670" cy="320" r="198" fill="none" stroke="#8592ad" stroke-width="32"/>
+    <circle cx="1670" cy="320" r="222" fill="none" stroke="#4d5872" stroke-width="12"/>
+    <g fill="none" stroke="#14203d" stroke-width="4">
+      <circle cx="1670" cy="320" r="228"/><circle cx="1670" cy="320" r="214"/><circle cx="1670" cy="320" r="182"/>
+    </g>
+    <g fill="#4d5872" stroke="#14203d" stroke-width="2"><circle cx="1868" cy="320" r="5"/><circle cx="1841.5" cy="419" r="5"/><circle cx="1769" cy="491.5" r="5"/><circle cx="1670" cy="518" r="5"/><circle cx="1571" cy="491.5" r="5"/><circle cx="1498.5" cy="419" r="5"/><circle cx="1472" cy="320" r="5"/><circle cx="1498.5" cy="221" r="5"/><circle cx="1571" cy="148.5" r="5"/><circle cx="1670" cy="122" r="5"/><circle cx="1769" cy="148.5" r="5"/><circle cx="1841.5" cy="221" r="5"/></g>
+    <path d="M1496 230A190 190 0 0 1 1580 150" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+  </g>
+
+  <!-- RIGHT: a wall control panel -->
+  <g stroke="#14203d" stroke-width="4" stroke-linejoin="round">
+    <rect x="1520" y="610" width="300" height="150" rx="16" fill="#4d5872"/>
+    <rect x="1540" y="630" width="150" height="70" rx="8" fill="#14203d"/>
+    <path d="M1550 670L1572 650L1594 680L1616 646L1638 672L1660 656L1680 666" fill="none" stroke="#5aa7f0" stroke-linecap="round"/>
+    <circle cx="1724" cy="652" r="16" fill="#8592ad"/><path d="M1724 652L1734 642" fill="none" stroke-linecap="round"/>
+    <circle cx="1782" cy="652" r="16" fill="#8592ad"/><path d="M1782 652L1772 642" fill="none" stroke-linecap="round"/>
+    <path d="M1550 730H1690M1710 730H1800" fill="none" stroke="#14203d" stroke-width="8" stroke-linecap="round"/>
+    <rect x="1590" y="720" width="16" height="20" rx="4" fill="#ffd166"/><rect x="1752" y="720" width="16" height="20" rx="4" fill="#ff6b9a"/>
+  </g>
+
+  <!-- RIGHT: a cargo crate on the floor -->
+  <g stroke="#14203d" stroke-width="4" stroke-linejoin="round">
+    <rect x="1600" y="790" width="220" height="90" rx="8" fill="#8592ad"/>
+    <rect x="1600" y="790" width="220" height="16" rx="6" fill="#4d5872"/>
+    <path d="M1620 822H1700V860H1620Z" fill="#ffd166"/>
+    <path d="M1640 822L1626 860M1670 822L1656 860M1700 822L1686 860" fill="none" stroke-width="6"/>
+    <path d="M1620 822H1700V860H1620Z" fill="none"/>
+    <rect x="1730" y="826" width="66" height="28" rx="6" fill="#14203d"/>
+    <circle cx="1748" cy="840" r="6" fill="#5aa7f0" stroke="none"/>
+  </g>
+</svg>

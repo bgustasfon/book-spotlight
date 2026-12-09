@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 130" aria-hidden="true">
+  <!-- Sci-Fi top surface: a metal ledge with a glowing neon edge. Standing edge is y = 0.
+       Front stays 44 units tall across the book columns; angled supports hang lower only at the ends. Palette: wallTop #1d2a4a, wallBottom #3c4f80, plank #8592ad, plankEdge #4d5872, sign #14203d (also the outline colour), signText #d9f2ff, accent #5aa7f0; added light yellow #ffd166 and coral #ff6b9a. -->
+  <g stroke="#14203d" stroke-width="8" stroke-linejoin="round">
+    <path d="M60 44H196V64L108 124H60Z" fill="#4d5872"/>
+    <path d="M1940 44H1804V64L1892 124H1940Z" fill="#4d5872"/>
+  </g>
+  <circle cx="86" cy="80" r="9" fill="#5aa7f0" stroke="#14203d" stroke-width="4"/>
+  <circle cx="1914" cy="80" r="9" fill="#5aa7f0" stroke="#14203d" stroke-width="4"/>
+  <rect x="4" y="0" width="1992" height="14" fill="#8592ad"/>
+  <rect x="4" y="0" width="1992" height="14" fill="#fff" opacity="0.2"/>
+  <rect x="4" y="14" width="1992" height="30" fill="#8592ad"/>
+  <g fill="#4d5872"><circle cx="100" cy="22" r="4"/><circle cx="220" cy="22" r="4"/><circle cx="340" cy="22" r="4"/><circle cx="460" cy="22" r="4"/><circle cx="580" cy="22" r="4"/><circle cx="700" cy="22" r="4"/><circle cx="820" cy="22" r="4"/><circle cx="940" cy="22" r="4"/><circle cx="1060" cy="22" r="4"/><circle cx="1180" cy="22" r="4"/><circle cx="1300" cy="22" r="4"/><circle cx="1420" cy="22" r="4"/><circle cx="1540" cy="22" r="4"/><circle cx="1660" cy="22" r="4"/><circle cx="1780" cy="22" r="4"/><circle cx="1900" cy="22" r="4"/></g>
+  <rect x="4" y="27" width="1992" height="16" fill="#5aa7f0" opacity="0.35"/>
+  <path d="M8 35H1992" stroke="#5aa7f0" stroke-width="8"/>
+  <path d="M8 35H1992" stroke="#d9f2ff" stroke-width="3"/>
+  <rect x="4" y="0" width="1992" height="44" rx="4" fill="none" stroke="#14203d" stroke-width="8"/>
+  <path d="M8 14H1992" stroke="#14203d" stroke-width="4"/>
+</svg>

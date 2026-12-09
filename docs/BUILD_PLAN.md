@@ -59,10 +59,10 @@ Section numbers refer to `docs/SPEC.md`.
 
 **Done when**
 
-- [ ] Every genre tab shows only its books; tabs with no visible books are hidden.
-- [ ] Books never move position between pages; only the scenery changes.
-- [ ] Rapid tapping cannot open two books or break the view.
-- [ ] Idle timers return to the Spotlight page.
+- [x] Every genre tab shows only its books; tabs with no visible books are hidden.
+- [x] Books never move position between pages; only the scenery changes.
+- [x] Rapid tapping cannot open two books or break the view.
+- [x] Idle timers return to the Spotlight page.
 
 ---
 
@@ -78,11 +78,11 @@ Section numbers refer to `docs/SPEC.md`.
 
 **Done when**
 
-- [ ] Typed Cover Link, Summary and Star Rating always win.
-- [ ] A book with an unapproved auto summary is not visible.
-- [ ] A changed summary needs re-approval.
-- [ ] Missing covers show the stand-in and raise No Cover Found.
-- [ ] Reloading the page does not repeat lookups for cached books.
+- [x] Typed Cover Link, Summary and Star Rating always win.
+- [x] A book with an unapproved auto summary is not visible.
+- [x] A changed summary needs re-approval.
+- [x] Missing covers show the stand-in and raise No Cover Found.
+- [x] Reloading the page does not repeat lookups for cached books.
 
 ---
 
@@ -100,10 +100,10 @@ Section numbers refer to `docs/SPEC.md`.
 
 **Done when**
 
-- [ ] A brand-new kiosk can be connected from the panel alone.
-- [ ] Counts update live: approving drops the review count immediately; fixing the sheet drops the flag count on the next sync.
-- [ ] The owl appears only when something is unseen and Owl Alert is TRUE.
-- [ ] Switches survive a sheet sync and a page reload.
+- [x] A brand-new kiosk can be connected from the panel alone.
+- [x] Counts update live: approving drops the review count immediately; fixing the sheet drops the flag count on the next sync.
+- [x] The owl appears only when something is unseen and Owl Alert is TRUE.
+- [x] Switches survive a sheet sync and a page reload.
 
 ---
 
@@ -121,12 +121,12 @@ Section numbers refer to `docs/SPEC.md`.
 
 **Done when**
 
-- [ ] With exactly 9 Spotlight + Shelf books and some Shelf Only books, the Spotlight page still refreshes.
-- [ ] A genre tab with 9 or fewer books never refreshes.
-- [ ] The surprise pick never changes mid-period and is never swapped out by Shelf Refresh.
-- [ ] Opening and closing books repeatedly delays refresh as specified.
-- [ ] Recommendations prefer books not on screen.
-- [ ] Tests cover the slot logic using a fake clock.
+- [x] With exactly 9 Spotlight + Shelf books and some Shelf Only books, the Spotlight page still refreshes.
+- [x] A genre tab with 9 or fewer books never refreshes.
+- [x] The surprise pick never changes mid-period and is never swapped out by Shelf Refresh.
+- [x] Opening and closing books repeatedly delays refresh as specified.
+- [x] Recommendations prefer books not on screen.
+- [x] Tests cover the slot logic using a fake clock.
 
 ---
 
@@ -146,13 +146,13 @@ Section numbers refer to `docs/SPEC.md`.
 
 **Done when**
 
-- [ ] A `?date=YYYY-MM-DD` query parameter lets Brad preview any day's theme.
-- [ ] A `?scene=<id>` parameter previews any scene directly.
-- [ ] Theme resolution tests cover events beating seasons, shortest event winning, ties going to the later start, and ranges that cross New Year.
-- [ ] `no-theme` and all eight genre rooms have finished Claude SVG art for every piece.
-- [ ] Dropping a single student piece (for example only a `sign.png`) replaces just Claude's version of that piece, and the rest of the scene is unchanged.
-- [ ] `?grid=1` shows the red stand lines, and every surface sits on them.
-- [ ] The Art by button appears only when `credits.json` has entries, and the screen groups artists by scene.
+- [x] A `?date=YYYY-MM-DD` query parameter lets Brad preview any day's theme.
+- [x] A `?scene=<id>` parameter previews any scene directly.
+- [x] Theme resolution tests cover events beating seasons, shortest event winning, ties going to the later start, and ranges that cross New Year.
+- [x] `no-theme` and all eight genre rooms have finished Claude SVG art for every piece.
+- [x] Dropping a single student piece (for example only a `sign.png`) replaces just Claude's version of that piece, and the rest of the scene is unchanged.
+- [x] `?grid=1` shows the red stand lines, and every surface sits on them.
+- [x] The Art by button appears only when `credits.json` has entries, and the screen groups artists by scene.
 
 ---
 
@@ -167,8 +167,18 @@ Section numbers refer to `docs/SPEC.md`.
 
 **Done when**
 
-- [ ] Every SPEC section is implemented or listed as a known gap.
+- [x] Every SPEC section is implemented or listed as a known gap.
 - [ ] The app is deployed to GitHub Pages and the Kiosk link works.
+
+**Known gaps at handover (2026-12-09)**
+
+- SPEC 9.1, 9.3, 9.4: the 13 seasonal scenes and their genre-room decorations aren't drawn (Phase 8). Seasonal dates show the standard shelves. `seasonalTouches` is read but has nothing to show until then.
+- SPEC 9.4: the registry has no per-scene sign placement tweaks; every sign is fitted to the sign area. Not needed for Claude's art; add one if a student sign needs it.
+- SPEC 9.5: the Banner Title fits the middle 80% of the sign area, not of the drawn sign. They match for Claude's signs; a student sign drawn much narrower could need the tweak above.
+- SPEC 13: the two sound files aren't supplied yet (`assets/sounds/page-flip.mp3`, `whoosh.mp3`).
+- SPEC 11.4: Create a Template stays greyed out until `TEMPLATE_COPY_URL` is set in `js/config.js`.
+- Not yet checked on the real touchscreen: pinch and double-tap blocking, the 5-second corner hold, carousel swipes, 60 fps on the school PC, and a full school day of running.
+- Deployment: Brad pushes with GitHub Desktop and turns on GitHub Pages (README, "Publishing").
 
 ---
 

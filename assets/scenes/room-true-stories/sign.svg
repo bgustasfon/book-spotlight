@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 220" aria-hidden="true">
+  <!-- True Stories sign: a museum placard in dark wood with a brass frame. Palette: sign #5d4a33,
+       accent (brass) #c4975a, outline #4a3a28, wallTop #efeae2. Title colour #f7ecd6 (about 7:1 on #5d4a33).
+       Blank: the kiosk writes the title in the calm middle (x 160 to 1440). -->
+  <path d="M60 30H1540Q1580 30 1580 70V150Q1580 190 1540 190H60Q20 190 20 150V70Q20 30 60 30Z" fill="#4a3a28" opacity="0.3" transform="translate(0 10)"/>
+  <path d="M60 20H1540Q1580 20 1580 60V160Q1580 200 1540 200H60Q20 200 20 160V60Q20 20 60 20Z" fill="#5d4a33" stroke="#4a3a28" stroke-width="8"/>
+  <path d="M72 38H1528Q1560 38 1560 70V150Q1560 182 1528 182H72Q40 182 40 150V70Q40 38 72 38Z" fill="none" stroke="#c4975a" stroke-width="8"/>
+  <path d="M84 52H1516Q1546 52 1546 80V140Q1546 168 1516 168H84Q54 168 54 140V80Q54 52 84 52Z" fill="none" stroke="#c4975a" stroke-width="3" opacity="0.6"/>
+  <path d="M60 24H1540Q1576 24 1576 60V76H24V60Q24 24 60 24Z" fill="#efeae2" opacity="0.07"/>
+  <g fill="#c4975a" stroke="#4a3a28" stroke-width="5">
+    <circle cx="112" cy="110" r="20"/><circle cx="1488" cy="110" r="20"/>
+  </g>
+  <g fill="#5d4a33"><circle cx="112" cy="110" r="7"/><circle cx="1488" cy="110" r="7"/></g>
+  <g fill="#c4975a"><circle cx="40" cy="38" r="6"/><circle cx="1560" cy="38" r="6"/><circle cx="40" cy="182" r="6"/><circle cx="1560" cy="182" r="6"/></g>
+</svg>

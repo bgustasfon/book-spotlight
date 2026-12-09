@@ -40,6 +40,114 @@ function box(className, rect, label) {
   return el;
 }
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function motifIcon(path) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.classList.add('bm-icon');
+  const p = document.createElementNS(SVG_NS, 'path');
+  p.setAttribute('d', path);
+  svg.append(p);
+  return svg;
+}
+
+// A soft spotlight the moment a finger lands, not only on hover (SPEC 7.3).
+function pressable(el) {
+  const on = () => el.classList.add('is-pressed');
+  const off = () => el.classList.remove('is-pressed');
+  el.addEventListener('pointerdown', on);
+  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(type, off);
+}
+
+const PALETTE_ICON = 'M12 3.5c-4.9 0-8.5 3.6-8.5 8.1 0 4.6 3.7 8.9 8 8.9 1.4 0 2-.8 2-1.8 0-1.3-1.3-1.8-1.3-3 0-1 .8-1.7 1.9-1.7h2.3c2.4 0 4.1-1.7 4.1-4.1 0-3.6-3.8-6.4-8.5-6.4zM7.6 12.3a.4.4 0 1 0 0-.1zM9.6 8.2a.4.4 0 1 0 0-.1zM14.2 7.6a.4.4 0 1 0 0-.1zM17 10.9a.4.4 0 1 0 0-.1z';
+
+/**
+ * Bottom bar (SPEC 7.3). tabs: ['Spotlight', ...genres]. sceneForTab gives each tab's colour
+ * and motif. Rebuilds only when the list of tabs changes; otherwise just moves the highlight.
+ */
+export function renderBottomBar(bar, {
+  tabs, current, sceneForTab, motifPath, onSelect, onSurprise, onArtBy = null,
+}) {
+  const signature = `${tabs.join('|')}|${onArtBy ? 'art' : ''}`;
+  if (bar.dataset.tabs !== signature) {
+    bar.dataset.tabs = signature;
+    bar.replaceChildren();
+    for (const tab of tabs) {
+      const scene = sceneForTab(tab);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'bookmark';
+      b.dataset.tab = tab;
+      b.style.setProperty('--accent', scene.palette.accent);
+      const label = document.createElement('span');
+      label.className = 'bm-label';
+      label.textContent = tab === 'Spotlight' ? STRINGS.shelf.spotlightTab : tab;
+      const ribbon = document.createElement('span');
+      ribbon.className = 'bm-ribbon';
+      ribbon.append(motifIcon(motifPath(scene.motif)), label);
+      b.append(ribbon);
+      b.addEventListener('click', () => onSelect(tab));
+      pressable(b);
+      bar.append(b);
+    }
+    const surprise = document.createElement('button');
+    surprise.type = 'button';
+    surprise.className = 'bookmark surprise-me';
+    const label = document.createElement('span');
+    label.className = 'bm-label';
+    label.textContent = STRINGS.shelf.surpriseMe;
+    const ribbon = document.createElement('span');
+    ribbon.className = 'bm-ribbon';
+    surprise.append(ribbon);
+    ribbon.append(motifIcon('M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8zM5.5 15.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z'), label);
+    surprise.addEventListener('click', () => onSurprise());
+    pressable(surprise);
+    bar.append(surprise);
+    // Art by (7.3, 7.5): small and quiet, only when there are student credits.
+    if (onArtBy) {
+      const art = document.createElement('button');
+      art.type = 'button';
+      art.className = 'art-by';
+      art.setAttribute('aria-label', STRINGS.credits.button);
+      art.append(motifIcon(PALETTE_ICON));
+      const small = document.createElement('span');
+      small.textContent = STRINGS.credits.button;
+      art.append(small);
+      art.addEventListener('click', () => onArtBy());
+      bar.append(art);
+    }
+  }
+  for (const b of bar.querySelectorAll('.bookmark[data-tab]')) {
+    const selected = b.dataset.tab === current;
+    b.classList.toggle('is-selected', selected);
+    if (selected) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  }
+}
+
+/**
+ * Puts one element in each of the nine fixed slots (SPEC 7.2). items[i] is an element or null.
+ * Each element is told its slot rectangle, so the open book knows where to slide back to.
+ */
+export function renderGrid(grid, items) {
+  const children = items.map((el, i) => {
+    const slot = SLOTS[i];
+    const cell = document.createElement('div');
+    cell.className = 'slot';
+    Object.assign(cell.style, {
+      left: `${slot.x}px`, top: `${slot.y}px`, width: `${slot.width}px`, height: `${slot.height}px`,
+    });
+    if (el) {
+      el.dataset.rect = JSON.stringify({ x: slot.x, y: slot.y, width: slot.width, height: slot.height });
+      cell.append(el);
+    }
+    return cell;
+  });
+  grid.replaceChildren(...children);
+}
+
 // Draws the slots, sign area, bottom bar and the red stand lines so art can be lined up.
 export function renderGridOverlay(stageEl) {
   const overlay = document.createElement('div');

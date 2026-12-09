@@ -1,0 +1,509 @@
+/* Shelves, bookmarks, stand-in covers, empty spots and the open book (SPEC 6.3, 7.2 to 7.4, 8.10). */
+
+/* ---------- Grid and slots ---------- */
+
+.book-grid { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+
+.slot { position: absolute; pointer-events: none; }
+
+.slot-item {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.slot-item:focus-visible { outline: 4px solid #fff3c4; outline-offset: 6px; border-radius: 6px; }
+
+.book { transition: transform 160ms ease-out; transform-origin: 50% 100%; }
+.book .cover { width: 100%; height: 100%; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), 4px 10px 14px rgba(15, 8, 4, 0.35); }
+@media (hover: hover) {
+  .book:hover { transform: translateY(-6px); }
+}
+.book:active { transform: scale(0.97); }
+/* The book is "in the reader's hands" while open, so its slot is empty. */
+.book.is-lifted { visibility: hidden; }
+
+/* ---------- Stand-in covers (6.3) ---------- */
+
+.cover {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 2px 6px 6px 2px;
+}
+
+.stand-in {
+  background-color: var(--cloth);
+  background-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.38) 0, rgba(0, 0, 0, 0.1) 5%, rgba(255, 255, 255, 0.1) 6.5%, transparent 11%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse 90% 70% at 60% 40%, rgba(255, 255, 255, 0.1), transparent 70%);
+}
+
+.cover-frame {
+  position: absolute;
+  inset: 8cqw 7cqw 8cqw 12cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5cqw;
+  padding: 6cqw 5cqw;
+  border: 0.9cqw solid color-mix(in srgb, var(--foil) 70%, transparent);
+  outline: 0.5cqw solid color-mix(in srgb, var(--foil) 35%, transparent);
+  outline-offset: 1.6cqw;
+  color: var(--foil);
+  text-align: center;
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  text-shadow: 0 0.4cqw 0 rgba(0, 0, 0, 0.3);
+}
+
+.cover-rule {
+  width: 9cqw;
+  height: 9cqw;
+  border: 0.8cqw solid currentColor;
+  transform: rotate(45deg) scale(0.6);
+  opacity: 0.8;
+}
+
+.cover-author {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 7.5cqw;
+  line-height: 1.2;
+  opacity: 0.92;
+}
+
+/* Real cover image (6.1, 6.2): fades in over the stand-in once it has loaded. */
+.cover-img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+.cover.has-image .cover-img { opacity: 1; }
+/* A soft spine crease over the printed cover, so it reads as a book, not a picture. */
+.cover.has-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0, rgba(0, 0, 0, 0.06) 4%, rgba(255, 255, 255, 0.14) 5.5%, transparent 9%);
+  pointer-events: none;
+}
+
+/* ---------- Empty spots (8.10) ---------- */
+
+.empty-spot { overflow: visible; }
+
+.spot-card {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 96%;
+}
+.spot-card svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Sits on the card's blank panel (x 66 to 254, y 140 to 365 of 320 x 480). */
+.spot-saying {
+  position: absolute;
+  left: 20.6%;
+  top: 29.2%;
+  width: 58.8%;
+  height: 46.9%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--spot-line);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Code-drawn card if the SVG is missing. */
+.spot-placeholder {
+  border-radius: 10px;
+  background: var(--spot-tint);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.18);
+}
+.spot-placeholder .spot-saying { background: #fffaf0; border-radius: 8px; }
+
+.spot-plane {
+  position: absolute;
+  left: 5px;
+  top: 70px;
+  width: 150px;
+  height: 100px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.spot-plane svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- Bottom bar: ribbon bookmarks (7.3) ---------- */
+
+.bottom-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 0 28px;
+  background: linear-gradient(180deg, #3a271a 0%, #2a1c12 100%);
+  box-shadow: 0 -10px 24px rgba(28, 18, 11, 0.3);
+}
+
+/* The brass rail the ribbons hang from. */
+.bottom-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 10px;
+  background: linear-gradient(180deg, #e2c27f 0%, #b38a45 55%, #7d5c27 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.bookmark {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 150px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The soft spotlight that starts on hover or the moment a finger lands. */
+.bookmark::before {
+  content: '';
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  top: -70px;
+  height: 200px;
+  background: radial-gradient(ellipse 50% 60% at 50% 40%, color-mix(in srgb, var(--accent) 55%, #fff6dc), transparent 70%);
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+  pointer-events: none;
+}
+
+.bm-ribbon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 128px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 22px 8px 26px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 5px),
+    color-mix(in srgb, var(--accent) 32%, #2b1d13);
+  color: rgba(246, 233, 210, 0.82);
+  /* Swallowtail notch, like a silk bookmark. */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+  transform-origin: 50% 0;
+  transition: transform 200ms ease-out, background-color 200ms ease-out, color 200ms ease-out;
+}
+
+.bm-icon {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bm-label {
+  font: 600 21px/1.12 var(--font-ui);
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (hover: hover) {
+  .bookmark:hover::before { opacity: 0.6; }
+  .bookmark:hover .bm-ribbon { color: #fff8ea; }
+}
+.bookmark.is-pressed::before { opacity: 0.75; }
+.bookmark.is-pressed .bm-ribbon { transform: scaleY(1.04); }
+
+.bookmark.is-selected::before { opacity: 0.9; }
+.bookmark.is-selected .bm-ribbon {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 5px),
+    var(--accent);
+  color: #1f160f;
+  transform: scale(1.04, 1.08);
+}
+
+.bookmark:focus-visible { outline: none; }
+.bookmark:focus-visible .bm-ribbon { box-shadow: inset 0 0 0 4px #fff3c4; }
+
+.surprise-me { --accent: #f2c14e; flex: 1.35 1 0; }
+
+/* Art by (7.3): quiet, at the far right after Surprise Me. */
+.art-by {
+  flex: none;
+  align-self: center;
+  width: 78px;
+  height: 96px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(255, 240, 210, 0.06);
+  color: rgba(246, 230, 200, 0.62);
+  font: 500 15px/1 var(--font-ui);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.art-by svg { width: 30px; height: 30px; }
+@media (hover: hover) { .art-by:hover { color: #fff3dc; background: rgba(255, 240, 210, 0.12); } }
+.art-by:active { transform: scale(0.95); }
+.art-by:focus-visible { outline: 3px solid #fff3c4; outline-offset: 2px; }
+.surprise-me .bm-ribbon {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, #f7d27a 0%, #e5a92e 100%);
+  color: #2b1a08;
+}
+
+/* ---------- Open book view (7.4) ---------- */
+
+.book-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: radial-gradient(ellipse 60% 60% at 50% 48%, rgba(30, 20, 12, 0.55), rgba(10, 6, 3, 0.82));
+}
+
+.open-book {
+  position: absolute;
+  z-index: 51;
+  --text-scale: 1;
+  border-radius: 10px 18px 18px 10px;
+  background:
+    linear-gradient(90deg, rgba(60, 40, 20, 0.16) 0, rgba(60, 40, 20, 0) 3%),
+    linear-gradient(90deg, transparent 0 530px, rgba(60, 40, 20, 0.12) 540px, transparent 575px),
+    #f8f3e9;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(80, 55, 30, 0.12);
+}
+
+.ob-cover {
+  position: absolute;
+  z-index: 52;
+  transform-origin: 0 0;
+  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.ob-text {
+  position: absolute;
+  left: 600px;
+  top: 96px;
+  right: 120px;
+  bottom: 70px;
+  display: flex;
+  flex-direction: column;
+  color: #2c2117;
+}
+
+.ob-title {
+  margin: 0;
+  font: 700 calc(54px * var(--text-scale)) / 1.08 var(--font-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.ob-author {
+  margin: 14px 0 0;
+  font: italic 400 calc(30px * var(--text-scale)) / 1.25 var(--font-display);
+  color: #6b5440;
+}
+
+.ob-stars { position: relative; display: flex; align-items: center; margin-top: 22px; height: calc(34px * var(--text-scale)); }
+.ob-stars-track { position: relative; height: 100%; }
+.ob-stars-empty, .ob-stars-full { display: flex; gap: 4px; height: 100%; }
+.ob-stars-full { position: absolute; left: 0; top: 0; overflow: hidden; white-space: nowrap; }
+.ob-stars svg { height: 100%; aspect-ratio: 1; flex: none; }
+.ob-stars-empty svg { fill: #e3d8c4; }
+.ob-stars-full svg { fill: #e0a52f; }
+.ob-stars-number { margin-left: 14px; font: 600 calc(24px * var(--text-scale)) / 1 var(--font-ui); color: #6b5440; }
+
+.ob-meta { display: flex; gap: 28px; margin: 18px 0 0; font: 500 calc(22px * var(--text-scale)) / 1.3 var(--font-ui); color: #7a634d; }
+
+.ob-summary {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin-top: 30px;
+  padding-right: 16px;
+  overflow-y: auto;
+  touch-action: pan-y;
+  font: 400 calc(27px * var(--text-scale)) / 1.55 var(--font-display);
+  color: #33271c;
+  max-width: 32em;
+}
+/* Long summaries scroll; a soft fade at the bottom shows there is more to read.
+   The extra padding lets the last line scroll clear of the fade. */
+.ob-summary.is-long {
+  padding-bottom: 56px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 72px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 72px), transparent);
+}
+
+.ob-close {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #3a2a1d;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease-out;
+}
+.ob-close svg { width: 44px; height: 44px; fill: none; stroke: #f8eedb; stroke-width: 2.6; stroke-linecap: round; }
+.ob-close:active { transform: scale(0.94); }
+.ob-close:focus-visible { outline: 4px solid #e0a52f; outline-offset: 4px; }
+
+/* ---------- If you like this, try... (8.9) ---------- */
+
+.ob-recs {
+  flex: none;
+  margin-top: auto;
+  padding-top: 22px;
+}
+.ob-recs-label {
+  margin: 0 0 12px;
+  padding-top: 16px;
+  border-top: 2px solid #e6dccb;
+  font: italic 600 24px/1.2 var(--font-display);
+  color: #6b5440;
+}
+.ob-recs-row { display: flex; gap: 22px; }
+.ob-rec {
+  width: 76px;
+  height: 114px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 140ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.ob-rec .cover { width: 100%; height: 100%; box-shadow: 0 6px 12px rgba(30, 18, 8, 0.3); }
+@media (hover: hover) { .ob-rec:hover { transform: translateY(-4px); } }
+.ob-rec:active { transform: scale(0.95); }
+.ob-rec:focus-visible { outline: 4px solid #e0a52f; outline-offset: 4px; }
+
+/* ---------- Ribbons on books (8.4, 8.11) ---------- */
+
+/* A cloth band across the top of the cover, its ends folded behind like a real ribbon. */
+.book-ribbon {
+  position: absolute;
+  top: 16px;
+  left: -9px;
+  right: -9px;
+  z-index: 4;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--ribbon);
+  color: var(--ribbon-text);
+  font: 700 17px/1 var(--font-ui);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 3px 5px rgba(20, 10, 4, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+}
+.book-ribbon::before, .book-ribbon::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  border-top: 7px solid var(--ribbon-fold);
+}
+.book-ribbon::before { left: 0; border-left: 9px solid transparent; }
+.book-ribbon::after { right: 0; border-right: 9px solid transparent; }
+.book-ribbon svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
+
+.book-ribbon.is-new { --ribbon: #c8442f; --ribbon-fold: #7e2618; --ribbon-text: #fff3e2; }
+.book-ribbon.is-surprise { --ribbon: #4f3685; --ribbon-fold: #2b1b4f; --ribbon-text: #ffd978; font-size: 15px; }
+
+/* ---------- Surprise Me sweep and the spotlight-drop beam (8.4, 8.8) ---------- */
+
+.sweep-light {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  width: 300px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 246, 214, 0.75), rgba(255, 236, 180, 0.35) 45%, rgba(255, 230, 160, 0) 70%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.drop-beam {
+  position: absolute;
+  z-index: 6;
+  width: 240px;
+  margin-left: -40px;
+  background: linear-gradient(to bottom, rgba(255, 244, 205, 0) 0%, rgba(255, 244, 205, 0.55) 55%, rgba(255, 240, 190, 0.7) 100%);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* A student's tent card (ASSETS.md): tinted by laying the scene colour over it, clipped to its shape. */
+.spot-student img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.spot-student .spot-tint {
+  position: absolute;
+  inset: 0;
+  background: var(--spot-tint);
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  -webkit-mask: var(--card-url) center / contain no-repeat;
+  mask: var(--card-url) center / contain no-repeat;
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 130" aria-hidden="true">
+  <!-- Graphic Novels top surface: a bold blue ledge under the comic panel wall. Palette: wallTop #fff3c9, wallBottom #ffd36e, plank #3e8fd0, plankEdge #245d8c, sign #c8352a,
+       signText/paper #fff8e1, accent #ec5240, plus ink #2a2440 (outlines) and teal #36b6a8.
+       Standing edge is y = 0. The ledge front stays under 44 units inside the book columns;
+       only the red brackets (outside x 200-1800) hang lower. -->
+  <defs>
+    <style>.o{stroke:#2a2440;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="3.5" fill="#245d8c"/><circle cx="15" cy="15" r="3.5" fill="#245d8c"/>
+    </pattern>
+  </defs>
+  <g class="o" fill="#ec5240">
+    <path d="M70 36H190V52Q150 110 90 122H70Z"/>
+    <path d="M1930 36H1810V52Q1850 110 1910 122H1930Z"/>
+  </g>
+  <rect x="4" y="4" width="1992" height="36" rx="4" fill="#3e8fd0"/>
+  <rect x="4" y="18" width="1992" height="22" fill="url(#dots)" opacity="0.7"/>
+  <rect x="8" y="6" width="1984" height="8" fill="#fff8e1" opacity="0.4"/>
+  <path d="M8 18H1992" stroke="#2a2440" stroke-width="4"/>
+  <rect x="4" y="4" width="1992" height="36" rx="4" fill="none" class="o"/>
+</svg>

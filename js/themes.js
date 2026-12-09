@@ -1,0 +1,177 @@
+// Scenes registry (SPEC 9.4) and theme resolution (9.2). Pure: no DOM, so it can be tested.
+// Art pieces are loaded by js/ui/scene.js; this file only says what each scene is made of.
+
+import { SPOTLIGHT } from './shelf.js';
+import { dayOfYear, rangeDays } from './settings.js';
+
+// Motifs are 24 x 24 stroke icons (round caps), drawn in code for the bookmarks.
+const MOTIF = {
+  star: 'M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z',
+  castle: 'M4 21V9h3v3h2.5V9h5V12H17V9h3v12zM10 21v-4a2 2 0 0 1 4 0v4M4 9V5M20 9V5M4 5l2 1-2 1',
+  rocket: 'M12 3c3.5 2.5 5 6.5 4 11h-8c-1-4.5.5-8.5 4-11zM8 14l-3 3v3l4-2M16 14l3 3v3l-4-2M10.5 18.5L12 21l1.5-2.5M12 8.5v.5',
+  magnifier: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3L20.5 20.5M8 9.5a3 3 0 0 1 2.5-2.5',
+  ghost: 'M5.5 20V11a6.5 6.5 0 0 1 13 0v9l-2.2-1.6-2.1 1.6-2.2-1.6-2.2 1.6-2.1-1.6zM9.5 10.5v1M14.5 10.5v1',
+  house: 'M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5',
+  bubble: 'M4 5h16v10H11l-4.5 4v-4H4zM8 9h8M8 12h5',
+  column: 'M4 20.5h16M5.5 18h13M7 18V9M12 18V9M17 18V9M4 8.5L12 4l8 4.5z',
+  ball: 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM3.8 10c3 1.5 5 4.5 5.4 9.8M20.2 10c-3 1.5-5 4.5-5.4 9.8M7 5c2 2 8 2 10 0',
+};
+
+/**
+ * Each scene:
+ *   id: the art folder in assets/scenes/, kind: room | noTheme | season, tab (rooms and No Theme)
+ *   palette:
+ *     wallTop / wallBottom: placeholder background wash
+ *     plank / plankEdge: placeholder surfaces, and the tent card outline
+ *     sign / signText: placeholder sign panel and the Banner Title colour on the sign art
+ *     spot: the tent card tint (8.10)
+ *     accent: the bookmark colour when its tab is selected (7.3)
+ *   surfaces: 'single' (one surface file on every row) or 'rows' (surface-top, -middle, -bottom)
+ *   stand: where each row's standing edge is, as a fraction down the surface image (9.5).
+ *     Claude's SVGs put it at the top (0). Set it here if a student's drawing needs it.
+ *   extras: [{ name, x, y, width, height, motion, front }] in stage pixels. motion is a CSS class
+ *     in css/scenes.css; front: true draws it in front of the surfaces (behind the books).
+ *   drawn: true once Claude's SVGs exist for every piece. Seasons are drawn in Phase 8.
+ *   theme / touches (seasons): the theme name and its three genre room touches (Phase 8).
+ */
+const S0 = [0, 0, 0];
+
+export const SCENES = [
+  { id: 'no-theme', kind: 'noTheme', tab: SPOTLIGHT, name: 'Spotlight', motif: 'star',
+    palette: { wallTop: '#efe3cf', wallBottom: '#c9ad86', plank: '#8a5a35', plankEdge: '#5e3b21', sign: '#5b3b25', signText: '#fbefd9', spot: '#e8c27a', accent: '#f1e2bd' },
+    drawn: true, surfaces: 'single', stand: S0,
+    extras: [{ name: 'motes', x: 1420, y: 120, width: 420, height: 640, motion: 'twinkle' }] },
+  { id: 'room-adventure-fantasy', kind: 'room', tab: 'Adventure & Fantasy', name: 'Adventure & Fantasy', motif: 'castle',
+    palette: { wallTop: '#dfe9d8', wallBottom: '#9fb48e', plank: '#7b6a55', plankEdge: '#524536', sign: '#3f5f3a', signText: '#f6f1df', spot: '#b9d39a', accent: '#5fae6e' },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [
+      { name: 'dragon-tail', x: 1560, y: 330, width: 260, height: 200, motion: 'sway' },
+      { name: 'sparkles', x: 80, y: 140, width: 380, height: 600, motion: 'twinkle' },
+    ] },
+  { id: 'room-sci-fi', kind: 'room', tab: 'Sci-Fi', name: 'Sci-Fi', motif: 'rocket',
+    palette: { wallTop: '#1d2a4a', wallBottom: '#3c4f80', plank: '#8592ad', plankEdge: '#4d5872', sign: '#14203d', signText: '#d9f2ff', spot: '#9ad1f0', accent: '#5aa7f0' },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [
+      { name: 'stars', x: 1500, y: 140, width: 360, height: 360, motion: 'drift-across' },
+      { name: 'robot', x: 40, y: 770, width: 150, height: 150, motion: 'roll' },
+    ] },
+  { id: 'room-mystery-thrillers', kind: 'room', tab: 'Mystery & Thrillers', name: 'Mystery & Thrillers', motif: 'magnifier',
+    palette: { wallTop: '#3a3346', wallBottom: '#6b5d74', plank: '#6e4e36', plankEdge: '#45301f', sign: '#2a2433', signText: '#f1e6c8', spot: '#c3b2d9', accent: '#9b7fd6' },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [
+      { name: 'rain', x: 1520, y: 170, width: 300, height: 400, motion: 'drift-down' },
+      { name: 'spotlight', x: 0, y: 0, width: 1920, height: 930, motion: 'sweep' },
+    ] },
+  { id: 'room-scary-stories', kind: 'room', tab: 'Scary Stories', name: 'Scary Stories', motif: 'ghost',
+    palette: { wallTop: '#3b3a32', wallBottom: '#6d5f4b', plank: '#5a4632', plankEdge: '#382a1d', sign: '#2b2620', signText: '#f3d9a8', spot: '#e3b07c', accent: '#e07b3c' },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [
+      { name: 'ghost', x: 1640, y: 420, width: 200, height: 240, motion: 'peek' },
+      { name: 'flames', x: 100, y: 230, width: 300, height: 120, motion: 'flicker' },
+    ] },
+  { id: 'room-real-life', kind: 'room', tab: 'Real Life', name: 'Real Life', motif: 'house',
+    palette: { wallTop: '#fbeee6', wallBottom: '#f0c9b4', plank: '#c79a6f', plankEdge: '#8f6845', sign: '#a8506a', signText: '#fff4f0', spot: '#f4b6c6', accent: '#e66b93' },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [{ name: 'curtain', x: 1500, y: 120, width: 140, height: 560, motion: 'sway' }] },
+  { id: 'room-graphic-novels', kind: 'room', tab: 'Graphic Novels', name: 'Graphic Novels', motif: 'bubble',
+    palette: { wallTop: '#fff3c9', wallBottom: '#ffd36e', plank: '#3e8fd0', plankEdge: '#245d8c', sign: '#c8352a', signText: '#fff8e1', spot: '#ffd36e', accent: '#ec5240' },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [
+      { name: 'zap', x: 130, y: 300, width: 260, height: 220, motion: 'pop' },
+      { name: 'boom', x: 1540, y: 520, width: 280, height: 240, motion: 'pop' },
+    ] },
+  { id: 'room-true-stories', kind: 'room', tab: 'True Stories', name: 'True Stories', motif: 'column',
+    palette: { wallTop: '#efeae2', wallBottom: '#cfc4b3', plank: '#b9ab93', plankEdge: '#857862', sign: '#5d4a33', signText: '#f7ecd6', spot: '#d9c39a', accent: '#c4975a' },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [{ name: 'light', x: 0, y: 0, width: 1920, height: 930, motion: 'glow' }] },
+  { id: 'room-sports', kind: 'room', tab: 'Sports', name: 'Sports', motif: 'ball',
+    palette: { wallTop: '#d9e8ec', wallBottom: '#8fb0bb', plank: '#a9b3b8', plankEdge: '#6c777d', sign: '#1f5d66', signText: '#eefaf8', spot: '#9fd6cd', accent: '#2fb3a1' },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [] },
+  ...[
+    ['Back to School', ['Red apple', 'Ruler', 'Welcome Back! sticky note'], ['#f3ead2', '#c9b98e', '#8a5a35', '#5e3b21', '#2f4a3a', '#f6f1df', '#f2d98a']],
+    ['Fall', ['Maple leaf', 'Acorn', 'Scarecrow on a post'], ['#f7d9a8', '#d98a4a', '#8a5a35', '#5e3b21', '#7a3416', '#fff1dc', '#f0b26a']],
+    ['Thanksgiving', ['Ear of corn', 'Gourd', 'Tiny turkey'], ['#f3dfc0', '#b88452', '#7a4f2c', '#4f321b', '#6b3a1f', '#fbefd9', '#e8b36a']],
+    ['Halloween', ['Bat', 'Pumpkin', 'Candy corn'], ['#3b3350', '#5d4a6b', '#4e3a2a', '#2e2118', '#2a2033', '#ffb347', '#f29b4b']],
+    ['Christmas', ['Snow globe', 'Candy cane', 'Ornament'], ['#e9efe6', '#a8c0a6', '#8a5a35', '#5e3b21', '#a3262a', '#fff4e6', '#e7a3a3']],
+    ['Winter', ['Knitted hat', 'Mittens', 'Snowflake ornament'], ['#eef4fa', '#b8cde0', '#9a8574', '#6a5748', '#2c4a6b', '#f2f8ff', '#bcd6ee']],
+    ['Lunar New Year', ['Red lantern', 'Orange', 'Paper fan'], ['#f6d7c3', '#c0392b', '#6b2a1a', '#401810', '#8f1d1d', '#ffd978', '#f5b971']],
+    ["Valentine's Day", ['Teddy bear holding a heart', 'Candy heart', 'Envelope with a heart seal'], ['#fde6ec', '#f3a9bd', '#f4f0ee', '#c9a9b1', '#b8325a', '#fff3f6', '#f7b8c8']],
+    ["Presidents' Day", ['Flag', 'Bald eagle', 'Liberty Bell'], ['#e8ecf3', '#9fb0cc', '#8a5a35', '#5e3b21', '#1f3566', '#f4f7ff', '#c9d4ea']],
+    ["St. Patrick's Day", ['Four-leaf clover', 'Gold coin', 'Green hat'], ['#e3f1dc', '#8fc27d', '#7a5a3a', '#4f3a24', '#256b3a', '#f3fbef', '#b6dca2']],
+    ['Spring', ['Tulip', 'Watering can', 'Butterfly'], ['#eef7e8', '#b9dca7', '#a77d55', '#6f5236', '#4f7a3a', '#fbfff4', '#f7c6d9']],
+    ['Earth Day', ['Solar panel', 'Recycling symbol', 'Globe'], ['#e4f3fb', '#9fd0b0', '#8a6a48', '#5a432c', '#2f6b4a', '#f2fff6', '#a9dcbc']],
+    ['Summer', ['Sunscreen', 'Beach ball', 'Sun wearing sunglasses'], ['#dff4fb', '#7fd0e8', '#d7b48a', '#a07f58', '#1f7a99', '#f4fcff', '#ffe08a']],
+  ].map(([theme, touches, [wallTop, wallBottom, plank, plankEdge, sign, signText, spot]]) => ({
+    id: `season-${slug(theme)}`, kind: 'season', theme, name: theme, touches, touchFolder: slug(theme),
+    palette: { wallTop, wallBottom, plank, plankEdge, sign, signText, spot, accent: '#f1e2bd' },
+    drawn: false, surfaces: 'rows', stand: S0, extras: [],
+  })),
+];
+
+function slug(name) {
+  return name.toLowerCase().replace(/['.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+const BY_ID = new Map(SCENES.map((s) => [s.id, s]));
+const BY_TAB = new Map(SCENES.filter((s) => s.tab).map((s) => [s.tab, s]));
+const BY_THEME = new Map(SCENES.filter((s) => s.theme).map((s) => [s.theme, s]));
+
+export const sceneById = (id) => BY_ID.get(id) ?? null;
+export const sceneForTheme = (theme) => BY_THEME.get(theme) ?? null;
+export const NO_THEME = BY_ID.get('no-theme');
+
+/**
+ * The scene a page shows (9.1). theme: the active theme name or null. seasonHasArt(id): whether
+ * a seasonal folder has any art yet; until Phase 8 it has none, so Spotlight stays No Theme.
+ * preview: a scene id from ?scene=, shown on every page.
+ */
+export function sceneForTab(tab, { theme = null, seasonHasArt = () => false, preview = null } = {}) {
+  if (preview && BY_ID.has(preview)) return BY_ID.get(preview);
+  if (tab !== SPOTLIGHT && BY_TAB.has(tab)) return BY_TAB.get(tab);
+  const season = theme && BY_THEME.get(theme);
+  return season && seasonHasArt(season.id) ? season : NO_THEME;
+}
+
+export const motifPath = (name) => MOTIF[name] ?? MOTIF.star;
+
+// ---------- Theme resolution (9.2) ----------
+
+const today = (date) => ({ month: date.getMonth() + 1, day: date.getDate() });
+
+// Themes that are On, readable, and include this date (ranges may wrap past New Year).
+export function activeThemes(themes, date) {
+  const d = dayOfYear(today(date));
+  return (themes ?? []).filter((t) => t.on && t.valid && rangeDays(t.start, t.end).has(d));
+}
+
+/**
+ * The active theme name, or null for No Theme.
+ * settings: { spotlightTheme, chosenTheme }. themes: the calendar from parseThemeCalendar.
+ */
+export function resolveTheme(settings, themes, date) {
+  if (settings.spotlightTheme === 'No Theme') return null;
+  if (settings.spotlightTheme === 'Seasonal') {
+    const chosen = (themes ?? []).find((t) => t.name === settings.chosenTheme);
+    // A Chosen Theme with its On box unticked shows No Theme [Theme Off]. One missing from the
+    // calendar has no On box to tick, so it is treated the same way.
+    return chosen?.on ? chosen.name : null;
+  }
+  const active = activeThemes(themes, date);
+  const events = active.filter((t) => t.type === 'Event');
+  if (events.length) {
+    // Shortest event wins; equal lengths go to the later start.
+    const len = (t) => rangeDays(t.start, t.end).size;
+    events.sort((a, b) => len(a) - len(b) || dayOfYear(b.start) - dayOfYear(a.start));
+    return events[0].name;
+  }
+  return active.find((t) => t.type === 'Season')?.name ?? null;
+}
+
+/** ?date=YYYY-MM-DD for previewing a day's theme. Returns a local Date or null. */
+export function parsePreviewDate(text) {
+  const m = String(text ?? '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return d.getMonth() === Number(m[2]) - 1 ? d : null;
+}

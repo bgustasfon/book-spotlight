@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 220" aria-hidden="true">
+  <!-- Scary Stories sign: a weathered old board with nails, a corner cobweb and a little dangling spider.
+       Blank: the kiosk writes the title in #f3d9a8 on the soot panel #2b2620 (contrast about 12:1).
+       Palette: plank #5a4632, plankEdge #382a1d, soot #2b2620 (outline), candle cream #f3d9a8, accent #e07b3c.
+       Decoration stays in the outer 10 percent so the middle is calm. -->
+  <path d="M44 34L1552 26Q1578 26 1578 52L1574 176Q1574 202 1548 202L50 198Q24 198 24 172L20 60Q20 34 44 34Z" fill="#2b2620" opacity="0.4" transform="translate(0 10)"/>
+  <path d="M44 24L1552 16Q1578 16 1578 42L1574 166Q1574 192 1548 192L50 188Q24 188 24 162L20 50Q20 24 44 24Z" fill="#5a4632" stroke="#2b2620" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M40 40l40 0M54 176h60M1490 30h60M1500 178h50" stroke="#382a1d" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 46L1530 40Q1552 40 1552 62L1550 148Q1550 170 1528 170L72 166Q48 166 48 144L46 68Q46 46 70 46Z" fill="#2b2620" stroke="#382a1d" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M72 52L1528 46Q1546 46 1546 64V82H52V70Q52 52 72 52Z" fill="#f3d9a8" opacity="0.04"/>
+  <!-- nails -->
+  <g fill="#f3d9a8" stroke="#2b2620" stroke-width="3">
+    <circle cx="36" cy="106" r="6"/><circle cx="1564" cy="102" r="6"/>
+  </g>
+  <!-- cobweb in the top-left corner -->
+  <g fill="none" stroke="#f3d9a8" stroke-width="4" stroke-linecap="round" opacity="0.6">
+    <path d="M56 54L176 52M56 54L150 96M56 54L104 140M56 54L60 150"/>
+    <path d="M110 53Q96 64 98 72Q86 80 80 94Q68 98 58 104"/>
+    <path d="M150 53Q132 70 136 90Q112 104 100 128Q80 134 59 136"/>
+  </g>
+  <!-- little spider on a thread, right end -->
+  <path d="M1492 44V98" stroke="#f3d9a8" stroke-width="3" opacity="0.7"/>
+  <g stroke="#f3d9a8" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M1478 106l-16-8M1478 114l-18 2M1480 122l-12 12M1506 106l16-8M1506 114l18 2M1504 122l12 12"/>
+  </g>
+  <circle cx="1492" cy="114" r="16" fill="#e07b3c" stroke="#f3d9a8" stroke-width="4"/>
+  <circle cx="1486" cy="111" r="3" fill="#2b2620"/><circle cx="1498" cy="111" r="3" fill="#2b2620"/>
+  <path d="M1486 120q6 5 12 0" fill="none" stroke="#2b2620" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 220" aria-hidden="true">
+  <!-- Mystery and Thrillers sign: an office-door name plate in a wooden frame. Blank: the kiosk writes the title
+       in #f1e6c8 on the ink panel #2a2433 (contrast about 13:1). Palette: plank #6e4e36, plankEdge #45301f,
+       ink #2a2433 (outline), paper #f1e6c8, accent #9b7fd6. Ornaments stay in the outer 10 percent. -->
+  <path d="M56 30H1544Q1580 30 1580 66V164Q1580 200 1544 200H56Q20 200 20 164V66Q20 30 56 30Z" fill="#2a2433" opacity="0.4" transform="translate(0 10)"/>
+  <path d="M56 20H1544Q1580 20 1580 56V164Q1580 200 1544 200H56Q20 200 20 164V56Q20 20 56 20Z" fill="#6e4e36" stroke="#2a2433" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M60 32H1540M60 188H1540" stroke="#45301f" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M70 46H1530Q1554 46 1554 70V150Q1554 174 1530 174H70Q46 174 46 150V70Q46 46 70 46Z" fill="#2a2433" stroke="#2a2433" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M74 60H1526Q1540 60 1540 74V146Q1540 160 1526 160H74Q60 160 60 146V74Q60 60 74 60Z" fill="none" stroke="#9b7fd6" stroke-width="4" opacity="0.6"/>
+  <path d="M74 52H1526Q1548 52 1548 72V88H52V72Q52 52 74 52Z" fill="#f1e6c8" opacity="0.05"/>
+  <!-- magnifier, left -->
+  <g fill="none" stroke="#9b7fd6" stroke-linecap="round">
+    <circle cx="108" cy="102" r="20" stroke-width="8"/>
+    <path d="M123 117l20 20" stroke-width="10"/>
+  </g>
+  <!-- fingerprint, right -->
+  <g fill="none" stroke="#9b7fd6" stroke-width="5" stroke-linecap="round">
+    <path d="M1474 132v-26a14 14 0 0 1 28 0v20M1464 128v-22a24 24 0 0 1 48 0v14M1488 136v-30M1454 118v-12a34 34 0 0 1 60-22"/>
+  </g>
+  <g fill="#f1e6c8" stroke="#2a2433" stroke-width="3">
+    <circle cx="34" cy="110" r="6"/><circle cx="1566" cy="110" r="6"/>
+  </g>
+</svg>

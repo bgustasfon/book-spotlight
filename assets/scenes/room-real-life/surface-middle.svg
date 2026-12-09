@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 280" aria-hidden="true">
+  <!-- Real Life middle surface: a study desk. Palette: plank #c79a6f, plankEdge #8f6845,
+       accent #e66b93, sky #bfe3f0, cloud #fff4f0, outline plum #5c3a40. Standing edge is y = 0.
+       The desktop is 40 units deep inside the book columns; the drawer unit and leg sit outside
+       x 200-1800 and hang lower. The lamp and headphones are in the background. -->
+  <defs>
+    <style>.o{stroke:#5c3a40;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style>
+  </defs>
+  <!-- drawer unit (left) -->
+  <rect x="24" y="36" width="168" height="236" rx="6" fill="#8f6845" class="o"/>
+  <rect x="40" y="56" width="136" height="96" rx="6" fill="#c79a6f" class="o"/>
+  <rect x="40" y="164" width="136" height="96" rx="6" fill="#c79a6f" class="o"/>
+  <g fill="#e66b93" class="o" style="stroke-width:6"><circle cx="108" cy="104" r="11"/><circle cx="108" cy="212" r="11"/></g>
+  <!-- leg (right) -->
+  <path d="M1842 36H1890L1882 272H1850Z" fill="#8f6845" class="o"/>
+  <!-- desktop -->
+  <rect x="4" y="4" width="1992" height="36" rx="6" fill="#c79a6f"/>
+  <rect x="8" y="6" width="1984" height="10" fill="#fff4f0" opacity="0.35"/>
+  <path d="M8 18H1992" stroke="#8f6845" stroke-width="4" opacity="0.7"/>
+  <rect x="4" y="4" width="1992" height="36" rx="6" fill="none" class="o"/>
+  <!-- sticky notes on the desk edge -->
+  <g class="o" style="stroke-width:5">
+    <path d="M250 16h34v28h-34z" fill="#e66b93" transform="rotate(-4 267 30)"/>
+    <path d="M1712 16h34v28h-34z" fill="#bfe3f0" transform="rotate(5 1729 30)"/>
+  </g>
+</svg>

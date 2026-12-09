@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 220" aria-hidden="true">
+  <!-- True Stories middle surface: the top of a museum display case, brass rim and wooden front with
+       two small glass inlays (an ammonite and a compass). Palette: sign #5d4a33, accent #c4975a,
+       plank #b9ab93, plankEdge #857862, wallTop #efeae2, outline #4a3a28, velvet #8e3b3b.
+       Standing edge is y = 0; the front is 44 units; only the legs (outside x 200 to 1800) hang lower. -->
+  <g stroke="#4a3a28" stroke-width="8" stroke-linejoin="round">
+    <path d="M78 44H182L166 200H94Z" fill="#5d4a33"/>
+    <path d="M1922 44H1818L1834 200H1906Z" fill="#5d4a33"/>
+    <rect x="84" y="196" width="92" height="18" rx="4" fill="#c4975a"/>
+    <rect x="1824" y="196" width="92" height="18" rx="4" fill="#c4975a"/>
+  </g>
+  <path d="M106 56L114 186M1894 56L1886 186" stroke="#857862" stroke-width="6" stroke-linecap="round"/>
+  <rect x="4" y="0" width="1992" height="14" fill="#c4975a"/>
+  <rect x="4" y="14" width="1992" height="30" fill="#5d4a33"/>
+  <path d="M30 5H1970" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+  <path d="M20 38H1980" stroke="#c4975a" stroke-width="3" opacity="0.7"/>
+  <!-- glass inlays in the gaps between book columns -->
+  <g stroke="#4a3a28" stroke-width="4" stroke-linejoin="round">
+    <rect x="620" y="17" width="120" height="22" rx="5" fill="#efeae2"/>
+    <rect x="1260" y="17" width="120" height="22" rx="5" fill="#efeae2"/>
+    <circle cx="680" cy="28" r="9" fill="#b9ab93" stroke-width="3"/>
+    <circle cx="1320" cy="28" r="9" fill="#c4975a" stroke-width="3"/>
+  </g>
+  <path d="M679 28A2 2 0 0 1 683 28A4 4 0 0 1 675 28A6 6 0 0 1 687 28" fill="none" stroke="#857862" stroke-width="2" stroke-linecap="round"/>
+  <path d="M1320 21L1323 28H1317Z" fill="#8e3b3b"/><path d="M1320 35L1323 28H1317Z" fill="#857862"/>
+  <path d="M640 22l10 0M1280 22l10 0" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#c4975a"><circle cx="40" cy="28" r="5"/><circle cx="1960" cy="28" r="5"/></g>
+  <rect x="4" y="0" width="1992" height="44" rx="4" fill="none" stroke="#4a3a28" stroke-width="8"/>
+  <path d="M8 14H1992" stroke="#4a3a28" stroke-width="4"/>
+</svg>

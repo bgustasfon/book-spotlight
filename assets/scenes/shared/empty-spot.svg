@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 480" aria-hidden="true">
+  <!-- Shared empty spot: a folded paper tent card (SPEC 8.10). Shapes with class "tint" take the
+       scene colour from the CSS variable --spot-tint; --spot-line is the outline tone. No text:
+       the kiosk writes the saying on the cream panel (x 66 to 254, y 140 to 390). -->
+  <style>
+    .tint { fill: var(--spot-tint, #e8c27a); }
+    .line { stroke: var(--spot-line, #5b4630); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+  </style>
+  <ellipse cx="160" cy="458" rx="134" ry="13" fill="#000" opacity="0.16"/>
+  <!-- back panel, seen at the sides because the card leans back -->
+  <path class="tint line" d="M58 52H262L298 446H22Z"/>
+  <path d="M58 52H262L298 446H22Z" fill="#000" opacity="0.22"/>
+  <!-- front panel -->
+  <path class="tint" d="M46 66H274L288 446H32Z"/>
+  <path d="M248 66H274L288 446H260Z" fill="#000" opacity="0.1"/>
+  <path d="M46 66H72L58 446H32Z" fill="#fff" opacity="0.14"/>
+  <path class="line" fill="none" d="M46 66H274L288 446H32Z"/>
+  <!-- the fold along the top -->
+  <path d="M46 66H274L262 52H58Z" fill="#fff" opacity="0.45"/>
+  <path class="line" fill="none" d="M46 66H274"/>
+  <!-- stitched border and the blank panel for the saying -->
+  <rect x="56" y="126" width="208" height="278" rx="20" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 9" opacity="0.6"/>
+  <rect x="66" y="140" width="188" height="250" rx="14" fill="#fffaf0"/>
+  <rect x="66" y="140" width="188" height="250" rx="14" fill="none" class="line" opacity="0.45"/>
+  <rect x="74" y="370" width="172" height="12" rx="6" class="tint" opacity="0.35"/>
+  <!-- a little sparkle above the panel -->
+  <path d="M160 82L165 98L181 103L165 108L160 124L155 108L139 103L155 98Z" fill="#fff" opacity="0.85"/>
+  <circle cx="122" cy="96" r="4" fill="#fff" opacity="0.7"/>
+  <circle cx="200" cy="110" r="3" fill="#fff" opacity="0.6"/>
+</svg>

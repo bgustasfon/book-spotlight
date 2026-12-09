@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 220" aria-hidden="true">
+  <!-- Mystery and Thrillers bottom surface: a row of metal filing cabinets, the middle drawer pulled open
+       so coloured folder tabs show. Standing edge is y = 0; only the top 40 units show above the bookmarks bar.
+       Palette: metal #6b5d74, ink #2a2433 (outline), paper #f1e6c8, accent #9b7fd6, cork #b4875a, clue red #c4554d. -->
+  <rect x="4" y="0" width="1992" height="216" fill="#6b5d74"/>
+  <g fill="none" stroke="#2a2433" stroke-width="6" stroke-linejoin="round">
+    <rect x="32" y="30" width="620" height="88" rx="6"/><rect x="32" y="128" width="620" height="84" rx="6"/>
+    <rect x="1348" y="30" width="620" height="88" rx="6"/><rect x="1348" y="128" width="620" height="84" rx="6"/>
+  </g>
+  <path d="M676 16V216M1324 16V216" stroke="#2a2433" stroke-width="6"/>
+  <g fill="#f1e6c8" stroke="#2a2433" stroke-width="4">
+    <rect x="302" y="36" width="80" height="16" rx="2"/><rect x="1618" y="36" width="80" height="16" rx="2"/>
+    <rect x="302" y="140" width="80" height="16" rx="2"/><rect x="1618" y="140" width="80" height="16" rx="2"/>
+  </g>
+  <g fill="#2a2433"><rect x="292" y="66" width="100" height="14" rx="7"/><rect x="1608" y="66" width="100" height="14" rx="7"/>
+    <rect x="292" y="170" width="100" height="14" rx="7"/><rect x="1608" y="170" width="100" height="14" rx="7"/></g>
+  <!-- the open drawer: dark inside, folder tabs, then the pulled-out front -->
+  <rect x="700" y="16" width="600" height="22" fill="#2a2433"/>
+  <g stroke="#2a2433" stroke-width="4" stroke-linejoin="round">
+    <path d="M730 38V26q0-4 4-4h60q4 0 4 4v12z" fill="#f1e6c8"/>
+    <path d="M820 38V24q0-4 4-4h60q4 0 4 4v14z" fill="#9b7fd6"/>
+    <path d="M930 38V26q0-4 4-4h60q4 0 4 4v12z" fill="#b4875a"/>
+    <path d="M1030 38V22q0-4 4-4h60q4 0 4 4v16z" fill="#c4554d"/>
+    <path d="M1130 38V26q0-4 4-4h60q4 0 4 4v12z" fill="#f1e6c8"/>
+    <path d="M1210 38V24q0-4 4-4h60q4 0 4 4v14z" fill="#9b7fd6"/>
+  </g>
+  <rect x="688" y="34" width="624" height="120" rx="6" fill="#6b5d74" stroke="#2a2433" stroke-width="8"/>
+  <rect x="692" y="38" width="616" height="8" fill="#f1e6c8" opacity="0.2"/>
+  <rect x="960" y="52" width="80" height="16" rx="2" fill="#f1e6c8" stroke="#2a2433" stroke-width="4"/>
+  <rect x="950" y="84" width="100" height="14" rx="7" fill="#2a2433"/>
+  <!-- cabinet top -->
+  <rect x="4" y="0" width="1992" height="16" fill="#6b5d74"/>
+  <rect x="4" y="0" width="1992" height="16" fill="#f1e6c8" opacity="0.22"/>
+  <rect x="4" y="16" width="1992" height="5" fill="#2a2433" opacity="0.3"/>
+  <path d="M30 6H1970" stroke="#f1e6c8" stroke-width="4" stroke-linecap="round" opacity="0.3"/>
+  <rect x="4" y="0" width="1992" height="216" rx="6" fill="none" stroke="#2a2433" stroke-width="8"/>
+  <path d="M8 16H1992" stroke="#2a2433" stroke-width="4"/>
+</svg>

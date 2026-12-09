@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" aria-hidden="true">
+  <!-- Mystery and Thrillers: a detective's office on a rainy night.
+       Palette: wallTop #3a3346, wallBottom #6b5d74, plank #6e4e36, plankEdge #45301f,
+       ink #2a2433 (outlines), paper #f1e6c8, accent #9b7fd6; added: cork #b4875a, clue red #c4554d.
+       The corkboard behind the top row stays calm; clues sit in the gaps between book slots. -->
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3346"/><stop offset="1" stop-color="#6b5d74"/>
+    </linearGradient>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2433"/><stop offset="1" stop-color="#6b5d74"/>
+    </linearGradient>
+    <radialGradient id="dim" cx="0.5" cy="0.42" r="0.78">
+      <stop offset="0.5" stop-color="#2a2433" stop-opacity="0"/><stop offset="1" stop-color="#2a2433" stop-opacity="0.6"/>
+    </radialGradient>
+    <pattern id="paper" width="64" height="64" patternUnits="userSpaceOnUse">
+      <rect width="3" height="64" fill="#2a2433" opacity="0.18"/>
+      <path d="M32 28l4 4-4 4-4-4z" fill="#2a2433" opacity="0.16"/>
+    </pattern>
+    <pattern id="cork" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="10" r="2" fill="#45301f" opacity="0.2"/>
+      <circle cx="28" cy="30" r="1.6" fill="#45301f" opacity="0.2"/>
+      <circle cx="30" cy="8" r="1.4" fill="#f1e6c8" opacity="0.18"/>
+    </pattern>
+    <path id="scribble" d="M0 0h26m10 0h34M0 14h44m8 0h12M0 28h18m8 0h36" fill="none" stroke="#6b5d74" stroke-width="4" stroke-linecap="round"/>
+    <g id="pin">
+      <circle r="7" fill="#c4554d" stroke="#2a2433" stroke-width="3"/><circle cx="-2" cy="-2" r="2" fill="#f1e6c8"/>
+    </g>
+  </defs>
+
+  <!-- wall, wallpaper and crown -->
+  <rect width="1920" height="1080" fill="url(#wall)"/>
+  <rect width="1920" height="700" fill="url(#paper)"/>
+  <rect width="1920" height="22" fill="#6e4e36"/>
+  <path d="M0 22H1920" stroke="#2a2433" stroke-width="4"/>
+
+  <!-- wainscoting, chair rail and floor -->
+  <rect y="700" width="1920" height="380" fill="#6e4e36"/>
+  <g fill="none" stroke="#45301f" stroke-width="4">
+    <rect x="40" y="734" width="380" height="140" rx="6"/><rect x="480" y="734" width="460" height="140" rx="6"/>
+    <rect x="980" y="734" width="460" height="140" rx="6"/><rect x="1500" y="734" width="380" height="140" rx="6"/>
+  </g>
+  <rect y="688" width="1920" height="20" fill="#6e4e36"/>
+  <rect y="688" width="1920" height="5" fill="#f1e6c8" opacity="0.15"/>
+  <path d="M0 688H1920M0 708H1920" stroke="#2a2433" stroke-width="4"/>
+  <rect y="902" width="1920" height="178" fill="#45301f"/>
+  <path d="M0 902H1920" stroke="#2a2433" stroke-width="4"/>
+
+  <!-- corkboard behind the top row (its lower edge hides behind the ledge) -->
+  <rect x="470" y="148" width="980" height="240" rx="8" fill="#6e4e36" stroke="#2a2433" stroke-width="4"/>
+  <rect x="486" y="162" width="948" height="226" fill="#b4875a"/>
+  <rect x="486" y="162" width="948" height="226" fill="url(#cork)"/>
+  <rect x="486" y="162" width="948" height="226" fill="none" stroke="#45301f" stroke-width="4"/>
+
+  <!-- clues in the gaps and margins -->
+  <g stroke="#2a2433" stroke-width="4" stroke-linejoin="round">
+    <g transform="rotate(-4 800 212)">
+      <rect x="746" y="176" width="108" height="74" rx="3" fill="#f1e6c8"/>
+      <use href="#scribble" x="764" y="198" stroke="none"/>
+    </g>
+    <g transform="rotate(4 800 312)">
+      <rect x="752" y="266" width="96" height="94" rx="3" fill="#f1e6c8"/>
+      <rect x="762" y="276" width="76" height="62" fill="#3a3346" stroke="none"/>
+      <g fill="#2a2433" stroke="none">
+        <circle cx="800" cy="306" r="11"/>
+        <path d="M778 338q22-30 44 0z"/>
+        <rect x="784" y="294" width="32" height="5" rx="2"/><rect x="790" y="284" width="20" height="12" rx="3"/>
+      </g>
+    </g>
+    <g transform="rotate(3 1120 206)">
+      <rect x="1066" y="174" width="108" height="66" rx="3" fill="#f1e6c8"/>
+      <path d="M1076 190h88" stroke="#c4554d" stroke-width="3"/>
+      <use href="#scribble" x="1080" y="204" stroke="none"/>
+    </g>
+    <g transform="rotate(-3 1120 312)">
+      <rect x="1068" y="268" width="104" height="88" rx="3" fill="#f1e6c8"/>
+      <path d="M1082 344c18-4 22-30 40-30s16-20 30-24" fill="none" stroke="#9b7fd6" stroke-dasharray="8 8" stroke-linecap="round"/>
+      <path d="M1144 280l14 14M1158 280l-14 14" stroke="#c4554d" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(-6 522 212)">
+      <rect x="494" y="186" width="56" height="52" rx="3" fill="#9b7fd6"/>
+      <path d="M504 206h30M504 220h20" stroke="#2a2433" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    </g>
+    <g transform="rotate(5 522 312)">
+      <rect x="496" y="282" width="52" height="62" rx="3" fill="#f1e6c8"/>
+      <g fill="none" stroke="#6b5d74" stroke-width="3" stroke-linecap="round">
+        <path d="M512 328a10 12 0 1 1 20 0M507 330a15 18 0 1 1 30 0M517 326a5 6 0 1 1 10 0"/>
+      </g>
+    </g>
+    <g transform="rotate(4 1398 210)">
+      <rect x="1370" y="182" width="56" height="58" rx="3" fill="#f1e6c8"/>
+      <path d="M1380 204h34M1380 218h24" stroke="#6b5d74" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(-5 1398 314)">
+      <rect x="1372" y="278" width="52" height="70" rx="3" fill="#f1e6c8"/>
+      <circle cx="1394" cy="306" r="11" fill="none" stroke="#2a2433" stroke-width="4"/>
+      <path d="M1402 314l12 14" stroke-linecap="round" stroke-width="5"/>
+    </g>
+  </g>
+  <!-- red string between the pins -->
+  <path d="M522 192L800 182L1120 180L1398 188M800 182L800 272L1088 274L1398 284M522 288L800 272" fill="none" stroke="#c4554d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#pin" x="522" y="192"/><use href="#pin" x="800" y="182"/><use href="#pin" x="1120" y="180"/>
+  <use href="#pin" x="1398" y="188"/><use href="#pin" x="800" y="272"/><use href="#pin" x="1088" y="274"/>
+  <use href="#pin" x="1398" y="284"/><use href="#pin" x="522" y="288"/>
+
+  <!-- left: a suspect's portrait and a wall clock -->
+  <g stroke="#2a2433" stroke-width="4" stroke-linejoin="round">
+    <rect x="70" y="170" width="140" height="170" rx="4" fill="#6e4e36"/>
+    <rect x="88" y="188" width="104" height="134" fill="#6b5d74"/>
+    <g fill="#2a2433" stroke="none">
+      <circle cx="140" cy="254" r="22"/>
+      <path d="M100 322q40-62 80 0z"/>
+      <rect x="106" y="230" width="68" height="8" rx="4"/><path d="M118 232l4-26h36l4 26z"/>
+    </g>
+    <rect x="118" y="226" width="44" height="6" fill="#9b7fd6" stroke="none"/>
+
+    <circle cx="330" cy="250" r="78" fill="#6e4e36"/>
+    <circle cx="330" cy="250" r="62" fill="#f1e6c8"/>
+    <g stroke="#6b5d74" stroke-width="5" stroke-linecap="round">
+      <path d="M330 196v10M330 294v10M276 250h10M374 250h10"/>
+    </g>
+    <path d="M330 250l-8-36M330 250l30-6" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="330" cy="250" r="6" fill="#c4554d"/>
+  </g>
+
+  <!-- left: a coat stand with a trench coat and fedora -->
+  <g stroke="#2a2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="322" y="420" width="16" height="476" rx="6" fill="#45301f"/>
+    <path d="M330 880l-60 22M330 880l60 22" stroke="#45301f" stroke-width="12"/>
+    <path d="M330 880l-60 22M330 880l60 22" fill="none"/>
+    <circle cx="330" cy="414" r="12" fill="#6e4e36"/>
+    <path d="M300 444l30-10 30 10" fill="none" stroke-width="6"/>
+    <!-- coat -->
+    <path d="M300 452l60-6 34 14 22 300-130 6 4-300z" fill="#b4875a"/>
+    <path d="M330 450l-14 120 24 0-10-120M360 446l-12 124" fill="none" stroke-width="3"/>
+    <path d="M298 600h120" stroke="#45301f" stroke-width="14"/>
+    <rect x="344" y="592" width="18" height="16" rx="3" fill="#f1e6c8"/>
+    <path d="M306 460l-20 200M410 466l14 200" fill="none" stroke-width="3" opacity="0.6"/>
+    <circle cx="372" cy="520" r="4" fill="#45301f"/><circle cx="372" cy="560" r="4" fill="#45301f"/>
+    <circle cx="374" cy="650" r="4" fill="#45301f"/>
+    <!-- fedora on the left hook -->
+    <path d="M246 456q50-14 100 0" fill="none" stroke="#2a2433" stroke-width="10"/>
+    <path d="M262 452l6-32q28-10 56 0l6 32z" fill="#3a3346"/>
+    <path d="M266 438q30 8 62 0" fill="none" stroke="#9b7fd6" stroke-width="7"/>
+  </g>
+
+  <!-- left: umbrella stand and a crumpled note -->
+  <g stroke="#2a2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 800l12-92q6-6 12 0l6 92z" fill="#9b7fd6"/>
+    <path d="M168 708v-20q0-16 14-16t14 16" fill="none" stroke="#45301f" stroke-width="8"/>
+    <path d="M168 708v-20q0-16 14-16t14 16" fill="none" stroke-width="2"/>
+    <rect x="118" y="790" width="90" height="110" rx="8" fill="#6b5d74"/>
+    <rect x="118" y="790" width="90" height="16" rx="6" fill="#f1e6c8" opacity="0.25" stroke="none"/>
+    <path d="M226 900q-4-20 14-24t24 10q6 16-10 20z" fill="#f1e6c8"/>
+    <path d="M236 888l10 4 8-8" fill="none" stroke-width="3"/>
+  </g>
+
+  <!-- typewriter at the left end of the desk -->
+  <g stroke="#2a2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M494 604v-40l6-4h28l6 4v40z" fill="#f1e6c8"/>
+    <path d="M502 572h22M502 584h16" stroke="#6b5d74" stroke-width="3"/>
+    <rect x="474" y="598" width="80" height="12" rx="6" fill="#3a3346"/>
+    <path d="M468 645l8-36h72l8 36z" fill="#6b5d74"/>
+    <rect x="482" y="614" width="60" height="6" rx="3" fill="#2a2433" stroke="none"/>
+    <g fill="#f1e6c8" stroke="none">
+      <circle cx="484" cy="628" r="3"/><circle cx="494" cy="628" r="3"/><circle cx="504" cy="628" r="3"/><circle cx="514" cy="628" r="3"/>
+      <circle cx="524" cy="628" r="3"/><circle cx="534" cy="628" r="3"/><circle cx="544" cy="628" r="3"/>
+      <circle cx="488" cy="637" r="3"/><circle cx="498" cy="637" r="3"/><circle cx="508" cy="637" r="3"/><circle cx="518" cy="637" r="3"/>
+      <circle cx="528" cy="637" r="3"/><circle cx="538" cy="637" r="3"/>
+    </g>
+  </g>
+
+  <!-- right: rainy window over the city (the rain extra falls over the glass) -->
+  <g stroke="#2a2433" stroke-width="4" stroke-linejoin="round">
+    <rect x="1490" y="140" width="360" height="460" rx="6" fill="#6e4e36"/>
+    <rect x="1520" y="170" width="300" height="400" fill="url(#night)" stroke="none"/>
+    <circle cx="1756" cy="238" r="34" fill="#f1e6c8" stroke="none"/>
+    <circle cx="1746" cy="230" r="7" fill="#6b5d74" opacity="0.25" stroke="none"/>
+    <circle cx="1766" cy="250" r="5" fill="#6b5d74" opacity="0.25" stroke="none"/>
+    <path d="M1700 270q8-18 28-12 10-16 30-8 18-6 28 8 20 0 20 16h-106z" fill="#6b5d74" opacity="0.85" stroke="none"/>
+    <path d="M1540 214q6-12 20-8 8-10 22-4 14-2 18 10h-60z" fill="#6b5d74" opacity="0.6" stroke="none"/>
+    <!-- rooftops -->
+    <path d="M1520 570V470h44v-28h36v58h26v-90h56v70h20v-40h48v20h30v-50h40V570z" fill="#2a2433" stroke="none"/>
+    <g stroke="#2a2433" stroke-width="5" stroke-linecap="round">
+      <path d="M1632 410l-6 -24M1672 410l6-24"/>
+    </g>
+    <rect x="1622" y="350" width="60" height="38" rx="10" fill="#2a2433" stroke="none"/>
+    <path d="M1618 352q34-20 68 0z" fill="#2a2433" stroke="none"/>
+    <g fill="#f1e6c8" opacity="0.8" stroke="none">
+      <rect x="1532" y="486" width="10" height="14"/><rect x="1548" y="510" width="10" height="14"/>
+      <rect x="1608" y="460" width="10" height="14"/><rect x="1640" y="430" width="10" height="14"/>
+      <rect x="1658" y="470" width="10" height="14"/><rect x="1710" y="460" width="10" height="14"/>
+      <rect x="1772" y="440" width="10" height="14"/><rect x="1794" y="480" width="10" height="14"/>
+      <rect x="1588" y="520" width="10" height="14"/>
+    </g>
+    <g fill="#9b7fd6" stroke="none"><rect x="1730" y="490" width="10" height="14"/><rect x="1616" y="494" width="10" height="14"/></g>
+    <!-- glass sheen and drops -->
+    <path d="M1540 330l60-60M1550 360l90-90M1700 540l70-70" stroke="#f1e6c8" stroke-width="6" stroke-linecap="round" opacity="0.08"/>
+    <g fill="#f1e6c8" opacity="0.35" stroke="none">
+      <circle cx="1560" cy="300" r="3"/><circle cx="1606" cy="244" r="2.5"/><circle cx="1740" cy="330" r="3"/>
+      <circle cx="1790" cy="410" r="2.5"/><circle cx="1690" cy="200" r="2"/><circle cx="1574" cy="420" r="2.5"/>
+    </g>
+    <path d="M1670 170V570M1520 370H1820" stroke="#6e4e36" stroke-width="12"/>
+    <rect x="1520" y="170" width="300" height="400" fill="none"/>
+    <rect x="1476" y="596" width="388" height="22" rx="4" fill="#6e4e36"/>
+    <rect x="1478" y="598" width="384" height="5" fill="#f1e6c8" opacity="0.15" stroke="none"/>
+  </g>
+
+  <!-- right: radiator under the window -->
+  <g stroke="#2a2433" stroke-width="4" stroke-linejoin="round">
+    <path d="M1520 868h300" stroke="#45301f" stroke-width="10"/>
+    <rect x="1548" y="732" width="30" height="150" rx="12" fill="#6b5d74"/><rect x="1586" y="732" width="30" height="150" rx="12" fill="#6b5d74"/>
+    <rect x="1624" y="732" width="30" height="150" rx="12" fill="#6b5d74"/><rect x="1662" y="732" width="30" height="150" rx="12" fill="#6b5d74"/>
+    <rect x="1700" y="732" width="30" height="150" rx="12" fill="#6b5d74"/><rect x="1738" y="732" width="30" height="150" rx="12" fill="#6b5d74"/>
+    <rect x="1776" y="732" width="30" height="150" rx="12" fill="#6b5d74"/>
+    <path d="M1556 748v116M1594 748v116M1632 748v116M1670 748v116M1708 748v116M1746 748v116M1784 748v116" stroke="#f1e6c8" stroke-width="4" stroke-linecap="round" opacity="0.2"/>
+    <path d="M1560 882v16M1794 882v16" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- dim light at the edges -->
+  <rect width="1920" height="1080" fill="url(#dim)"/>
+
+  <!-- banker's lamp at the right end of the desk, glowing -->
+  <circle cx="1415" cy="600" r="80" fill="#f1e6c8" opacity="0.08"/>
+  <ellipse cx="1415" cy="628" rx="56" ry="20" fill="#f1e6c8" opacity="0.16"/>
+  <g stroke="#2a2433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M1386 645q0-16 29-16t29 16z" fill="#45301f"/>
+    <rect x="1411" y="590" width="8" height="42" fill="#b4875a"/>
+    <path d="M1372 596q4-32 43-32t43 32z" fill="#9b7fd6"/>
+    <path d="M1384 584q30-12 62 0" fill="none" stroke="#f1e6c8" stroke-width="4" opacity="0.4"/>
+    <path d="M1446 596v16" stroke-width="2"/><circle cx="1446" cy="615" r="3" fill="#b4875a" stroke-width="2"/>
+  </g>
+</svg>

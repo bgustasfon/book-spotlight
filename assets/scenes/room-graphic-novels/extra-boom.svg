@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 240" aria-hidden="true">
+  <!-- Graphic Novels extra: a BOOM-style burst (shapes only, no words). Pops in and out from the centre.
+       Palette: plank #3e8fd0, wallTop #fff3c9, accent #ec5240, teal #36b6a8, ink #2a2440. -->
+  <g id="boom">
+    <path d="M152.7 14.7L166.1 50.7L190.7 47.2L197.3 67.3L235.9 65.6L216.8 93.6L228.1 108.1L220.6 124.3L253.2 150.4L208.1 153.4L210.1 177.1L181.7 175L173.6 202.9L146.7 185L126.9 193L109.9 181.3L72.1 201.9L78.7 164.7L54.7 158.9L59.2 138.4L23.6 126L55.4 107.7L52.7 90.5L67.9 78.6L52.1 43.3L94.3 57L104.8 34.9L129.3 47Z" fill="#2a2440" transform="translate(5 5)"/>
+    <path d="M152.7 14.7L166.1 50.7L190.7 47.2L197.3 67.3L235.9 65.6L216.8 93.6L228.1 108.1L220.6 124.3L253.2 150.4L208.1 153.4L210.1 177.1L181.7 175L173.6 202.9L146.7 185L126.9 193L109.9 181.3L72.1 201.9L78.7 164.7L54.7 158.9L59.2 138.4L23.6 126L55.4 107.7L52.7 90.5L67.9 78.6L52.1 43.3L94.3 57L104.8 34.9L129.3 47Z" fill="#3e8fd0" stroke="#2a2440" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M148.8 41.1L158.8 67.7L177 65.1L181.9 80L210.4 78.7L196.3 99.4L204.7 110.2L199.1 122.1L223.3 141.5L189.9 143.6L191.4 161.2L170.4 159.7L164.3 180.3L144.4 167L129.8 173L117.2 164.3L89.2 179.6L94.1 152L76.3 147.7L79.7 132.6L53.3 123.4L76.9 109.9L74.9 97.1L86.1 88.4L74.5 62.2L105.6 72.3L113.4 56L131.6 65Z" fill="#fff3c9" stroke="#2a2440" stroke-width="4" stroke-linejoin="round"/>
+    <g fill="#ec5240" stroke="#2a2440" stroke-width="4" stroke-linejoin="round">
+      <path d="M84 86H112Q124 86 124 98V118Q124 142 102 150Q84 144 84 124Z"/>
+      <path d="M128 116a18 26 0 1 0 36 0a18 26 0 1 0 -36 0ZM139 116a7 12 0 1 0 14 0a7 12 0 1 0 -14 0Z" fill-rule="evenodd"/>
+      <path d="M172 88H190L186 130H176Z"/><circle cx="181" cy="144" r="8"/>
+    </g>
+    <path d="M96 100V128" stroke="#fff3c9" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#36b6a8" stroke="#2a2440" stroke-width="3"><circle cx="40" cy="46" r="7"/><circle cx="238" cy="196" r="6"/></g>
+  </g>
+</svg>

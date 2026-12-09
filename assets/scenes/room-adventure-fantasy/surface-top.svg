@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 150" aria-hidden="true">
+  <!-- Adventure &amp; Fantasy top surface: a torch-lit stone ledge. Standing edge is y = 0.
+       Front stays 44 units tall across the book columns; carved corbels hang below only at the ends. Palette: wallTop #dfe9d8, wallBottom #9fb48e, plank #7b6a55, plankEdge #524536 (outlines), sign #3f5f3a, signText #f6f1df, accent #5fae6e; added gold #f2c14e and banner red #b4513c. -->
+  <g stroke="#524536" stroke-width="8" stroke-linejoin="round">
+    <path d="M60 44H200V70Q200 96 176 100Q200 108 200 128Q186 146 150 140Q96 132 80 96Q60 70 60 44Z" fill="#7b6a55"/>
+    <path d="M1940 44H1800V70Q1800 96 1824 100Q1800 108 1800 128Q1814 146 1850 140Q1904 132 1920 96Q1940 70 1940 44Z" fill="#7b6a55"/>
+  </g>
+  <path d="M96 60Q100 90 130 110M1904 60Q1900 90 1870 110" fill="none" stroke="#dfe9d8" stroke-width="5" stroke-linecap="round" opacity="0.4"/>
+  <rect x="4" y="0" width="1992" height="18" fill="#9fb48e"/>
+  <rect x="4" y="18" width="1992" height="26" fill="#7b6a55"/>
+  <path d="M130 18V44M280 18V44M430 18V44M580 18V44M730 18V44M880 18V44M1030 18V44M1180 18V44M1330 18V44M1480 18V44M1630 18V44M1780 18V44" stroke="#524536" stroke-width="4" opacity="0.7"/>
+  <path d="M30 6H1970" stroke="#f2c14e" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  <ellipse cx="34" cy="10" rx="70" ry="8" fill="#f2c14e" opacity="0.35"/>
+  <ellipse cx="1966" cy="10" rx="70" ry="8" fill="#f2c14e" opacity="0.35"/>
+  <rect x="4" y="0" width="1992" height="44" rx="4" fill="none" stroke="#524536" stroke-width="8"/>
+  <path d="M8 18H1992" stroke="#524536" stroke-width="4"/>
+</svg>

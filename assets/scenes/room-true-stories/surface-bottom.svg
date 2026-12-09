@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 300" aria-hidden="true">
+  <!-- True Stories bottom surface: a long marble cap resting on three pedestals, with blank brass plaques.
+       Palette: wallTop #efeae2, wallBottom #cfc4b3, plank #b9ab93, plankEdge #857862, accent #c4975a,
+       outline #4a3a28. Standing edge is y = 0. Only the top ~40 units show above the bookmarks bar,
+       so the plaques sit on the cap's front band. -->
+  <defs>
+    <g id="ped">
+      <rect x="-124" y="44" width="248" height="22" fill="#b9ab93"/>
+      <rect x="-110" y="66" width="220" height="234" fill="#efeae2"/>
+      <rect x="60" y="66" width="50" height="234" fill="#cfc4b3"/>
+      <path d="M-80 90c20 40-10 80 20 120s0 60 10 90" fill="none" stroke="#b9ab93" stroke-width="4" stroke-linecap="round"/>
+      <g fill="none" stroke="#4a3a28" stroke-width="8" stroke-linejoin="round">
+        <rect x="-124" y="44" width="248" height="22"/><path d="M-110 66V300M110 66V300"/>
+      </g>
+      <rect x="-60" y="130" width="120" height="40" rx="6" fill="#c4975a" stroke="#4a3a28" stroke-width="6"/>
+    </g>
+  </defs>
+  <use href="#ped" x="360"/><use href="#ped" x="1000"/><use href="#ped" x="1640"/>
+  <rect x="4" y="0" width="1992" height="16" fill="#efeae2"/>
+  <rect x="4" y="16" width="1992" height="28" fill="#cfc4b3"/>
+  <path d="M120 24c60 10 100 0 160 14M760 22c50 12 90 2 140 14M1420 24c60 8 100 0 150 14" fill="none" stroke="#b9ab93" stroke-width="4" stroke-linecap="round"/>
+  <path d="M30 6H1970" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  <g fill="#c4975a" stroke="#4a3a28" stroke-width="5" stroke-linejoin="round">
+    <rect x="290" y="21" width="140" height="18" rx="4"/><rect x="930" y="21" width="140" height="18" rx="4"/><rect x="1570" y="21" width="140" height="18" rx="4"/>
+  </g>
+  <path d="M300 26H360M940 26H1000M1580 26H1640" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <rect x="4" y="0" width="1992" height="44" rx="4" fill="none" stroke="#4a3a28" stroke-width="8"/>
+  <path d="M8 16H1992" stroke="#4a3a28" stroke-width="4"/>
+</svg>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" aria-hidden="true">
+  <!-- Sports room: a locker room. Palette: wallTop #d9e8ec, wallBottom #8fb0bb, plank #a9b3b8,
+       plankEdge #6c777d, sign #1f5d66, accent #2fb3a1; added: outline #23414a, gold #e3b341.
+       Lockers, jerseys, balls and a pennant sit at the sides; the tiled wall behind the books stays calm. -->
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9e8ec"/><stop offset="1" stop-color="#8fb0bb"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.4"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="tiles" width="80" height="60" patternUnits="userSpaceOnUse">
+      <path d="M0 1H80M1 0V60" stroke="#ffffff" stroke-width="2" opacity="0.4"/>
+    </pattern>
+    <g id="locker">
+      <rect x="6" y="0" width="93" height="714" rx="4" fill="#2fb3a1" stroke="#23414a" stroke-width="4"/>
+      <rect x="80" y="4" width="15" height="706" fill="#1f5d66" opacity="0.25"/>
+      <g fill="#1f5d66"><rect x="28" y="30" width="50" height="7" rx="3.5"/><rect x="28" y="46" width="50" height="7" rx="3.5"/>
+        <rect x="28" y="62" width="50" height="7" rx="3.5"/><rect x="28" y="640" width="50" height="7" rx="3.5"/>
+        <rect x="28" y="656" width="50" height="7" rx="3.5"/><rect x="28" y="672" width="50" height="7" rx="3.5"/></g>
+      <rect x="32" y="100" width="42" height="20" rx="3" fill="#d9e8ec" stroke="#23414a" stroke-width="3"/>
+      <rect x="76" y="320" width="9" height="56" rx="4.5" fill="#a9b3b8" stroke="#23414a" stroke-width="3"/>
+    </g>
+    <g id="jersey">
+      <path d="M-50 0L-20-10Q0 8 20-10L50 0L64 38L42 46L40 124H-40L-42 46L-64 38Z" stroke="#23414a" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M-20-10Q0 8 20-10" fill="none" stroke="#23414a" stroke-width="5"/>
+    </g>
+    <path id="star" d="M0-22L5.2-7.1L20.9-6.8L8.4 2.7L12.9 17.8L0 9L-12.9 17.8L-8.4 2.7L-20.9-6.8L-5.2-7.1Z"/>
+    <g id="bench">
+      <rect x="40" y="-34" width="16" height="74" fill="#6c777d" stroke="#23414a" stroke-width="4"/>
+      <rect x="344" y="-34" width="16" height="74" fill="#6c777d" stroke="#23414a" stroke-width="4"/>
+      <rect x="0" y="-60" width="400" height="26" rx="6" fill="#e3b341" stroke="#23414a" stroke-width="4"/>
+      <path d="M12-52H388" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+    </g>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#wall)"/>
+  <rect y="30" width="1920" height="870" fill="url(#tiles)"/>
+  <ellipse cx="960" cy="440" rx="700" ry="440" fill="url(#glow)"/>
+
+  <!-- ceiling trim, floor -->
+  <rect y="0" width="1920" height="26" fill="#6c777d"/>
+  <path d="M0 28H1920" stroke="#23414a" stroke-width="4"/>
+  <rect y="900" width="1920" height="180" fill="#6c777d"/>
+  <rect y="900" width="1920" height="22" fill="#1f5d66"/>
+  <path d="M0 900H1920M0 922H1920" stroke="#23414a" stroke-width="4"/>
+
+  <!-- left locker bank -->
+  <g>
+    <rect x="12" y="136" width="440" height="20" rx="4" fill="#6c777d" stroke="#23414a" stroke-width="4"/>
+    <rect x="16" y="156" width="432" height="722" fill="#1f5d66" stroke="#23414a" stroke-width="4"/>
+    <use href="#locker" x="20" y="160"/>
+    <!-- open locker: dark inside with a hanging jersey and a ball -->
+    <rect x="131" y="160" width="93" height="714" fill="#1f5d66" stroke="#23414a" stroke-width="4"/>
+    <rect x="131" y="160" width="93" height="714" fill="#23414a" opacity="0.4"/>
+    <rect x="136" y="250" width="83" height="8" fill="#a9b3b8" stroke="#23414a" stroke-width="3"/>
+    <path d="M178 258v20" stroke="#a9b3b8" stroke-width="5" stroke-linecap="round"/>
+    <use href="#jersey" transform="translate(178 292) scale(0.66)" fill="#d9e8ec"/>
+    <path d="M154 320h48M154 330h48" stroke="#2fb3a1" stroke-width="6" transform="translate(0 30)"/>
+    <circle cx="178" cy="820" r="34" fill="#d9e8ec" stroke="#23414a" stroke-width="4"/>
+    <path d="M178 806l12 9-5 14h-14l-5-14z" fill="#6c777d"/>
+    <path d="M178 806v-20M190 815l18-6M185 829l10 14M171 829l-10 14M166 815l-18-6" stroke="#6c777d" stroke-width="3"/>
+    <path d="M131 160L95 144V890L131 874Z" fill="#2fb3a1" stroke="#23414a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M100 160v10M100 180v10" stroke="#1f5d66" stroke-width="4"/>
+    <use href="#locker" x="230" y="160"/>
+    <use href="#locker" x="335" y="160"/>
+  </g>
+
+  <!-- right locker bank -->
+  <g>
+    <rect x="1468" y="136" width="440" height="20" rx="4" fill="#6c777d" stroke="#23414a" stroke-width="4"/>
+    <rect x="1472" y="156" width="432" height="722" fill="#1f5d66" stroke="#23414a" stroke-width="4"/>
+    <use href="#locker" x="1476" y="160"/>
+    <use href="#locker" x="1581" y="160"/>
+    <rect x="1692" y="160" width="93" height="714" fill="#1f5d66" stroke="#23414a" stroke-width="4"/>
+    <rect x="1692" y="160" width="93" height="714" fill="#23414a" opacity="0.4"/>
+    <rect x="1697" y="250" width="83" height="8" fill="#a9b3b8" stroke="#23414a" stroke-width="3"/>
+    <path d="M1739 258v20" stroke="#a9b3b8" stroke-width="5" stroke-linecap="round"/>
+    <use href="#jersey" transform="translate(1739 292) scale(0.66)" fill="#e3b341"/>
+    <path d="M1712 330h54" stroke="#1f5d66" stroke-width="7"/>
+    <rect x="1702" y="790" width="74" height="60" rx="10" fill="#6c777d" stroke="#23414a" stroke-width="4"/>
+    <path d="M1712 790q27-26 54 0" fill="none" stroke="#23414a" stroke-width="4"/>
+    <use href="#locker" x="1791" y="160"/>
+    <path d="M1785 160L1830 142V892L1785 874Z" fill="#2fb3a1" stroke="#23414a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M1824 160v10M1824 180v10" stroke="#1f5d66" stroke-width="4"/>
+  </g>
+
+  <!-- pennant above the left lockers -->
+  <g stroke="#23414a" stroke-width="4" stroke-linejoin="round">
+    <rect x="80" y="44" width="10" height="84" rx="4" fill="#a9b3b8"/>
+    <path d="M90 50L360 82L90 116Z" fill="#1f5d66"/>
+    <path d="M90 58L150 65L150 109L90 108Z" fill="#2fb3a1"/>
+  </g>
+  <use href="#star" transform="translate(220 83) scale(0.8)" fill="#e3b341" stroke="#23414a" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- balls on top of the right lockers -->
+  <g stroke="#23414a" stroke-width="4">
+    <circle cx="1820" cy="100" r="34" fill="#d9e8ec"/>
+    <path d="M1790 86q30 10 60-4M1800 126q8-30 40-52M1786 108q34 0 54 24" fill="none" stroke="#2fb3a1" stroke-width="5"/>
+    <circle cx="1820" cy="100" r="34" fill="none"/>
+    <circle cx="1530" cy="108" r="27" fill="#e3b341"/>
+    <path d="M1503 108H1557M1530 81V135M1511 89q12 19 0 38M1549 89q-12 19 0 38" fill="none" stroke="#23414a" stroke-width="3"/>
+  </g>
+
+  <!-- small wall hooks in the gaps beside the shelves: a jersey on the left, a medal on the right -->
+  <circle cx="505" cy="186" r="6" fill="#a9b3b8" stroke="#23414a" stroke-width="3"/>
+  <use href="#jersey" transform="translate(505 206) scale(0.5)" fill="#2fb3a1"/>
+  <path d="M480 228h50" stroke="#e3b341" stroke-width="5"/>
+  <circle cx="1415" cy="186" r="6" fill="#a9b3b8" stroke="#23414a" stroke-width="3"/>
+  <path d="M1400 190L1415 250L1430 190" fill="none" stroke="#2fb3a1" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="1415" cy="266" r="20" fill="#e3b341" stroke="#23414a" stroke-width="4"/>
+  <use href="#star" transform="translate(1415 267) scale(0.45)" fill="#ffffff" opacity="0.6"/>
+
+  <!-- benches in front of the lockers -->
+  <use href="#bench" x="40" y="866"/>
+  <use href="#bench" x="1480" y="866"/>
+</svg>

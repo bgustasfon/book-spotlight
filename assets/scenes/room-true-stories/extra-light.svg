@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 930" aria-hidden="true">
+  <!-- True Stories extra: soft gallery light cones from the two ceiling spotlights onto the side portraits.
+       Palette: warm light #fff6e0 (a tint of wallTop #efeae2). Placed at x 0, y 0. CSS slowly brightens
+       and dims the whole piece (motion "glow"); the cones stay off the book columns. -->
+  <g id="beams" fill="#fff6e0">
+    <path d="M433 69L461 89L432 476Q280 530 96 470Z" opacity="0.14"/>
+    <path d="M1487 69L1459 89L1488 476Q1640 530 1824 470Z" opacity="0.14"/>
+    <path d="M440 80L456 92L380 470Q270 500 150 460Z" opacity="0.08"/>
+    <path d="M1480 80L1464 92L1540 470Q1650 500 1770 460Z" opacity="0.08"/>
+    <ellipse cx="270" cy="325" rx="150" ry="160" opacity="0.1"/>
+    <ellipse cx="1650" cy="328" rx="150" ry="160" opacity="0.1"/>
+  </g>
+</svg>

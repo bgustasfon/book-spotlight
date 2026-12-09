@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" aria-hidden="true">
+  <!-- True Stories room: a calm museum gallery. Palette: wallTop #efeae2, wallBottom #cfc4b3, plank #b9ab93,
+       plankEdge #857862, sign #5d4a33, accent (brass) #c4975a; added: outline #4a3a28, velvet #8e3b3b.
+       Portraits, a fossil and a compass sit at the sides; the marble wall behind the books stays quiet. -->
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efeae2"/><stop offset="1" stop-color="#cfc4b3"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.3" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="oval"><ellipse cx="270" cy="325" rx="88" ry="100"/></clipPath>
+    <g id="plinth">
+      <rect x="-90" y="0" width="180" height="26" rx="3" fill="#b9ab93"/>
+      <rect x="-76" y="26" width="152" height="180" fill="#efeae2"/>
+      <rect x="40" y="26" width="36" height="180" fill="#cfc4b3"/>
+      <path d="M-60 60c20 30 0 60 30 90s10 40 20 56" fill="none" stroke="#b9ab93" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <rect x="-92" y="200" width="184" height="22" rx="3" fill="#b9ab93"/>
+      <g fill="none" stroke="#4a3a28" stroke-width="4" stroke-linejoin="round">
+        <rect x="-90" y="0" width="180" height="26" rx="3"/><rect x="-76" y="26" width="152" height="174"/>
+        <rect x="-92" y="200" width="184" height="22" rx="3"/>
+      </g>
+      <rect x="-34" y="120" width="68" height="26" rx="4" fill="#c4975a" stroke="#4a3a28" stroke-width="4"/>
+    </g>
+    <g id="post">
+      <ellipse cx="0" cy="0" rx="34" ry="10" fill="#c4975a" stroke="#4a3a28" stroke-width="4"/>
+      <rect x="-7" y="-122" width="14" height="118" fill="#c4975a" stroke="#4a3a28" stroke-width="4"/>
+      <rect x="-3" y="-118" width="4" height="110" fill="#ffffff" opacity="0.35"/>
+      <circle cx="0" cy="-132" r="14" fill="#c4975a" stroke="#4a3a28" stroke-width="4"/>
+    </g>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#wall)"/>
+  <ellipse cx="960" cy="430" rx="720" ry="470" fill="url(#glow)"/>
+
+  <!-- marble block joints and soft veins (stronger at the sides, faint in the middle) -->
+  <g fill="none" stroke="#b9ab93" stroke-width="3" opacity="0.45">
+    <path d="M0 360H500M1420 360H1920M500 34V690M1420 34V690"/>
+  </g>
+  <g fill="none" stroke="#b9ab93" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <path d="M20 120c60 40 40 90 110 130s30 70 90 100"/>
+    <path d="M60 420c50 20 80 70 70 120s60 60 90 120"/>
+    <path d="M1900 110c-60 50-30 90-100 130s-40 60-90 90"/>
+    <path d="M1880 430c-40 30-90 60-80 110s-70 70-100 110"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.6">
+    <path d="M30 140c50 30 40 80 100 116"/><path d="M1890 128c-50 40-30 80-90 110"/>
+  </g>
+  <g fill="none" stroke="#b9ab93" stroke-width="3" stroke-linecap="round" opacity="0.18">
+    <path d="M620 300c80 40 140 10 220 60s150 20 230 70"/><path d="M1080 560c70 30 120 0 180 40"/>
+  </g>
+
+  <!-- cornice -->
+  <rect y="0" width="1920" height="26" fill="#b9ab93"/>
+  <rect y="20" width="1920" height="6" fill="#857862" opacity="0.5"/>
+  <path d="M0 28H1920" stroke="#4a3a28" stroke-width="4"/>
+
+  <!-- dado rail, lower wall, skirting and floor -->
+  <rect y="702" width="1920" height="200" fill="#cfc4b3"/>
+  <g fill="none" stroke="#b9ab93" stroke-width="4">
+    <rect x="40" y="740" width="400" height="130" rx="6"/><rect x="1480" y="740" width="400" height="130" rx="6"/>
+  </g>
+  <rect y="690" width="1920" height="14" fill="#b9ab93"/>
+  <path d="M0 690H1920M0 704H1920" stroke="#4a3a28" stroke-width="4"/>
+  <rect y="900" width="1920" height="180" fill="#857862"/>
+  <rect y="900" width="1920" height="28" fill="#b9ab93"/>
+  <path d="M0 900H1920M0 928H1920" stroke="#4a3a28" stroke-width="4"/>
+
+  <!-- ceiling spotlights aimed at the side portraits -->
+  <g stroke="#4a3a28" stroke-width="4" stroke-linejoin="round">
+    <rect x="462" y="26" width="16" height="16" fill="#857862"/>
+    <path d="M461 38L481 52L461 89L433 69Z" fill="#c4975a"/>
+    <rect x="1442" y="26" width="16" height="16" fill="#857862"/>
+    <path d="M1459 38L1439 52L1459 89L1487 69Z" fill="#c4975a"/>
+  </g>
+
+  <!-- left portrait: an oval frame with a friendly silhouette -->
+  <g>
+    <rect x="130" y="180" width="280" height="290" rx="8" fill="#c4975a" stroke="#4a3a28" stroke-width="4"/>
+    <rect x="150" y="200" width="240" height="250" rx="4" fill="#efeae2" stroke="#857862" stroke-width="4"/>
+    <ellipse cx="270" cy="325" rx="88" ry="100" fill="#cfc4b3"/>
+    <g clip-path="url(#oval)" fill="#857862">
+      <circle cx="270" cy="296" r="38"/>
+      <path d="M180 440Q192 352 270 348Q348 352 360 440Z"/>
+      <path d="M232 284q8-40 46-38q32 4 32 40q-14-16-40-16t-38 14z" fill="#5d4a33"/>
+    </g>
+    <ellipse cx="270" cy="325" rx="88" ry="100" fill="none" stroke="#4a3a28" stroke-width="4"/>
+    <rect x="236" y="474" width="68" height="18" rx="4" fill="#c4975a" stroke="#4a3a28" stroke-width="4"/>
+  </g>
+
+  <!-- right portrait: a square frame with a silhouette wearing a bun -->
+  <g>
+    <rect x="1510" y="186" width="280" height="284" rx="8" fill="#c4975a" stroke="#4a3a28" stroke-width="4"/>
+    <rect x="1530" y="206" width="240" height="244" rx="4" fill="#efeae2" stroke="#857862" stroke-width="4"/>
+    <rect x="1556" y="230" width="188" height="196" fill="#cfc4b3" stroke="#4a3a28" stroke-width="4"/>
+    <g fill="#857862">
+      <circle cx="1650" cy="268" r="17"/><circle cx="1650" cy="310" r="34"/>
+      <path d="M1572 424Q1582 362 1650 356Q1718 362 1728 424Z"/>
+    </g>
+    <path d="M1626 300q22 10 50-2" fill="none" stroke="#efeae2" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+    <rect x="1616" y="474" width="68" height="18" rx="4" fill="#c4975a" stroke="#4a3a28" stroke-width="4"/>
+  </g>
+
+  <!-- small display boxes in the gaps of the top row -->
+  <g stroke="#4a3a28" stroke-width="4" stroke-linejoin="round">
+    <rect x="760" y="224" width="80" height="80" rx="4" fill="#cfc4b3"/>
+    <rect x="770" y="234" width="60" height="60" fill="#b9ab93" stroke="none" opacity="0.6"/>
+    <path d="M790 238l10 22 10-22z" fill="#8e3b3b" stroke-width="3"/>
+    <circle cx="800" cy="272" r="14" fill="#c4975a" stroke-width="3"/>
+    <rect x="1080" y="224" width="80" height="80" rx="4" fill="#cfc4b3"/>
+    <rect x="1090" y="234" width="60" height="60" fill="#b9ab93" stroke="none" opacity="0.6"/>
+    <path d="M1120 240l18 30-18 20-18-20z" fill="#857862" stroke-width="3"/>
+    <rect x="784" y="312" width="32" height="10" rx="3" fill="#c4975a" stroke-width="3"/>
+    <rect x="1104" y="312" width="32" height="10" rx="3" fill="#c4975a" stroke-width="3"/>
+  </g>
+  <path d="M766 232l18 0M1086 232l18 0" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- left: an ammonite fossil in a glass box on a marble plinth -->
+  <use href="#plinth" x="270" y="690"/>
+  <g stroke="#4a3a28" stroke-width="4" stroke-linejoin="round">
+    <path d="M248 690L256 664H284L292 690Z" fill="#c4975a"/>
+    <circle cx="276" cy="612" r="42" fill="#b9ab93"/>
+    <path d="M270 612A6 6 0 0 1 282 612A12 12 0 0 1 258 612A18 18 0 0 1 294 612A24 24 0 0 1 246 612A30 30 0 0 1 306 612" fill="none" stroke="#857862" stroke-linecap="round"/>
+    <rect x="195" y="540" width="150" height="150" rx="4" fill="#ffffff" fill-opacity="0.22"/>
+  </g>
+  <path d="M210 556v40M222 556v18" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- right: a brass compass in a glass box on a marble plinth -->
+  <use href="#plinth" x="1650" y="690"/>
+  <g stroke="#4a3a28" stroke-width="4" stroke-linejoin="round">
+    <path d="M1626 690L1634 662H1666L1674 690Z" fill="#857862"/>
+    <circle cx="1650" cy="612" r="46" fill="#c4975a"/>
+    <circle cx="1650" cy="612" r="34" fill="#efeae2"/>
+    <path d="M1650 584L1660 612H1640Z" fill="#8e3b3b" stroke-width="3"/>
+    <path d="M1650 640L1660 612H1640Z" fill="#857862" stroke-width="3"/>
+    <circle cx="1650" cy="612" r="4" fill="#c4975a" stroke-width="2"/>
+    <rect x="1575" y="540" width="150" height="150" rx="4" fill="#ffffff" fill-opacity="0.22"/>
+  </g>
+  <path d="M1622 612h-8M1686 612h-8M1650 650v-6" stroke="#857862" stroke-width="3" stroke-linecap="round"/>
+  <path d="M1590 556v40M1602 556v18" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- velvet ropes on brass posts -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M82 806Q270 900 458 806M1462 806Q1650 900 1838 806" stroke="#4a3a28" stroke-width="22"/>
+    <path d="M82 806Q270 900 458 806M1462 806Q1650 900 1838 806" stroke="#8e3b3b" stroke-width="14"/>
+    <path d="M140 826Q270 878 400 826M1520 826Q1650 878 1780 826" stroke="#ffffff" stroke-width="3" opacity="0.25"/>
+  </g>
+  <use href="#post" x="70" y="920"/>
+  <use href="#post" x="470" y="920"/>
+  <use href="#post" x="1450" y="920"/>
+  <use href="#post" x="1850" y="920"/>
+</svg>

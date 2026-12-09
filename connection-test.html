@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    // Setup page for adults only (BUILD_PLAN Phase 7): hidden unless the address ends in ?debug=1.
+    if (new URLSearchParams(location.search).get('debug') !== '1') {
+      // The note, then a hidden <plaintext> that swallows the rest of the page so none of it runs.
+      document.write('<title>Book Spotlight</title></head><body style="margin:0;padding:48px;font:20px/1.5 system-ui,sans-serif;background:#faf7f2;color:#3a2617"><p>This page is for setup checks. Add <b>?debug=1</b> to the end of the address to open it.</p><plaintext style="display:none">');
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Book Spotlight connection test</title>
   <style>

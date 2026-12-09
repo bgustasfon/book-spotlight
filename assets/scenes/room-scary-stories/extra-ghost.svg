@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" aria-hidden="true">
+  <!-- Scary Stories extra: a friendly little ghost peeking out from behind the wardrobe on the right
+       (the right edge of this viewBox lines up with the wardrobe's edge). It slides in and back out.
+       Palette: ghost white #f8f4ea, soot #2b2620 (outline), accent #e07b3c (cheeks), candle cream #f3d9a8. -->
+  <g id="ghost" stroke="#2b2620" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M74 152C52 146 40 128 46 112C58 112 68 124 78 134Z" fill="#f8f4ea"/>
+    <path d="M210 226L210 100A70 70 0 0 0 70 104C66 150 72 190 62 222Q76 234 90 222Q104 236 118 222Q132 236 146 222Q160 236 174 222Q190 236 210 226Z" fill="#f8f4ea"/>
+    <path d="M82 120C80 160 84 196 76 220Q82 224 90 222C98 190 94 150 98 110Z" fill="#2b2620" opacity="0.08" stroke="none"/>
+    <ellipse cx="112" cy="102" rx="9" ry="13" fill="#2b2620" stroke="none"/>
+    <ellipse cx="150" cy="102" rx="9" ry="13" fill="#2b2620" stroke="none"/>
+    <circle cx="109" cy="97" r="3.5" fill="#f8f4ea" stroke="none"/><circle cx="147" cy="97" r="3.5" fill="#f8f4ea" stroke="none"/>
+    <ellipse cx="96" cy="124" rx="10" ry="6" fill="#e07b3c" opacity="0.4" stroke="none"/>
+    <ellipse cx="166" cy="124" rx="10" ry="6" fill="#e07b3c" opacity="0.4" stroke="none"/>
+    <path d="M122 124q9 9 18 0" fill="none"/>
+  </g>
+</svg>

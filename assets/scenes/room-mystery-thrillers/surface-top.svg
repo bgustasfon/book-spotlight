@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 130" aria-hidden="true">
+  <!-- Mystery and Thrillers top surface: the wooden ledge under the corkboard. Standing edge is y = 0.
+       Palette: plank #6e4e36, plankEdge #45301f, ink #2a2433 (outline), paper #f1e6c8, accent #9b7fd6, clue red #c4554d.
+       The front stays under 44 units; only the end brackets, a tag and a magnifier hang lower, outside the book columns. -->
+  <g stroke="#2a2433" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M60 40H180V58Q180 116 124 126H60Z" fill="#45301f"/>
+    <path d="M1940 40H1820V58Q1820 116 1876 126H1940Z" fill="#45301f"/>
+    <!-- evidence tag on a string -->
+    <path d="M150 60L150 82" fill="none" stroke-width="4"/>
+    <path d="M132 84H168V124H132Z" fill="#f1e6c8" stroke-width="5"/>
+    <path d="M140 100H160M140 112H154" stroke="#c4554d" stroke-width="4"/>
+    <!-- magnifier hanging from the right bracket -->
+    <path d="M1850 60V74" fill="none" stroke-width="4"/>
+    <path d="M1850 76L1850 90" stroke="#45301f" stroke-width="10"/>
+    <circle cx="1850" cy="106" r="16" fill="#9b7fd6" fill-opacity="0.35" stroke-width="6"/>
+  </g>
+  <rect x="4" y="0" width="1992" height="16" fill="#6e4e36"/>
+  <rect x="4" y="0" width="1992" height="16" fill="#f1e6c8" opacity="0.14"/>
+  <rect x="4" y="16" width="1992" height="26" fill="#6e4e36"/>
+  <path d="M60 30C400 24 700 36 1000 30S1600 24 1940 32" fill="none" stroke="#45301f" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  <path d="M30 6H1970" stroke="#f1e6c8" stroke-width="4" stroke-linecap="round" opacity="0.25"/>
+  <rect x="4" y="0" width="1992" height="42" rx="6" fill="none" stroke="#2a2433" stroke-width="8"/>
+  <path d="M8 16H1992" stroke="#2a2433" stroke-width="4"/>
+</svg>

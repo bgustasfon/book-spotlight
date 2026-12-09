@@ -1,0 +1,187 @@
+// Layered scenes (SPEC 9.5): background, extras, sign, surfaces, each its own art piece.
+// For every piece: a student's .webp, .png or .jpg wins, then Claude's .svg, then a code
+// placeholder (ASSETS.md). Pieces fall back one by one, so a scene can mix all three.
+// Changing page crossfades the scenery; the books themselves never move (SPEC 7.2).
+
+import { ROW_BOTTOMS_Y, SURFACE, SIGN_AREA } from '../config.js';
+import { STRINGS } from '../strings.js';
+import { done } from './animations.js';
+
+export const STUDENT_FORMATS = ['webp', 'png', 'jpg'];
+const ROOT = 'assets/scenes';
+const ROW_NAMES = ['top', 'middle', 'bottom'];
+const PLANK_HEIGHT = 30;
+
+// Student files the kiosk knows about, as "scene/file" (from the "file" field in credits.json).
+// Knowing them up front means the kiosk never asks the server for files that aren't there.
+let studentFiles = new Set();
+let studentVersion = 0;
+export function setStudentFiles(credits) {
+  studentFiles = new Set(credits.filter((c) => c.file).map((c) => `${c.scene}/${c.file}`));
+  studentVersion += 1;
+}
+
+const student = (folder, name) => {
+  const ext = STUDENT_FORMATS.find((e) => studentFiles.has(`${folder}/${name}.${e}`));
+  return ext ? `${ROOT}/${folder}/${name}.${ext}` : null;
+};
+
+/**
+ * Where each piece comes from (9.5): a student's .webp, .png or .jpg, then Claude's .svg
+ * (scenes with drawn: true), then null for a code placeholder. Pure apart from the student list.
+ * Returns { background, sign, surfaces: [3], extras: [{...extra, url}] }.
+ */
+export function resolvePieces(scene) {
+  const f = scene.id;
+  const claude = (name) => (scene.drawn ? `${ROOT}/${f}/${name}.svg` : null);
+  const piece = (name) => student(f, name) ?? claude(name);
+  // Rows: a student's row file, then a student's shared "surface" file, then Claude's.
+  const surfaces = ROW_NAMES.map((r) => student(f, `surface-${r}`) ?? student(f, 'surface')
+    ?? claude(scene.surfaces === 'single' ? 'surface' : `surface-${r}`));
+  const extras = scene.extras.map((x) => ({ ...x, url: piece(`extra-${x.name}`) })).filter((x) => x.url);
+  return { background: piece('background'), sign: piece('sign'), surfaces, extras };
+}
+
+/** True if any piece of the scene has art (seasons have none until Phase 8). */
+export function sceneHasArt(scene) {
+  const p = resolvePieces(scene);
+  return Boolean(p.background || p.sign || p.surfaces.some(Boolean));
+}
+
+// onFail: what to do if the file is missing or broken, so no broken-image icon ever shows.
+const img = (cls, url, onFail = (el) => el.remove()) => {
+  const el = document.createElement('img');
+  el.className = cls;
+  el.addEventListener('error', () => {
+    console.warn(`Scene art did not load, using a placeholder: ${url}`);
+    onFail(el);
+  }, { once: true });
+  el.src = url;
+  el.alt = '';
+  el.draggable = false;
+  el.decoding = 'async';
+  return el;
+};
+
+const plank = (p) => {
+  const el = document.createElement('div');
+  el.className = 'plank';
+  el.style.height = `${PLANK_HEIGHT}px`;
+  el.style.background = `linear-gradient(180deg, ${p.plank} 0%, ${p.plank} 45%, ${p.plankEdge} 100%)`;
+  return el;
+};
+
+function buildLayer(scene, pieces, signEl) {
+  const p = scene.palette;
+  const layer = document.createElement('div');
+  layer.className = 'scene';
+  layer.dataset.scene = scene.id;
+
+  const placeholderBackground = () => {
+    layer.classList.add('scene-placeholder');
+    layer.style.background = `radial-gradient(ellipse 70% 55% at 50% 40%, rgba(255,255,255,0.28), transparent 70%), linear-gradient(180deg, ${p.wallTop} 0%, ${p.wallBottom} 100%)`;
+    const label = document.createElement('span');
+    label.className = 'placeholder-label';
+    label.textContent = STRINGS.placeholder(scene.kind === 'room' ? `${scene.name} room` : `${scene.name} page`);
+    layer.append(label);
+  };
+  if (pieces.background) {
+    layer.append(img('piece-background', pieces.background, (el) => { el.remove(); placeholderBackground(); }));
+  } else {
+    placeholderBackground();
+  }
+
+  const extra = (x) => {
+    const el = img(`piece-extra motion-${x.motion}`, x.url);
+    el.dataset.extra = x.name;
+    Object.assign(el.style, { left: `${x.x}px`, top: `${x.y}px`, width: `${x.width}px`, height: `${x.height}px` });
+    return el;
+  };
+  for (const x of pieces.extras.filter((e) => !e.front)) layer.append(extra(x));
+
+  if (pieces.sign) {
+    const sign = img('piece-sign', pieces.sign, (el) => {
+      el.remove();
+      signEl?.classList.remove('has-art');
+    });
+    Object.assign(sign.style, {
+      left: `${SIGN_AREA.x}px`, top: `${SIGN_AREA.y}px`, width: `${SIGN_AREA.width}px`, height: `${SIGN_AREA.height}px`,
+    });
+    layer.append(sign);
+  }
+
+  // Surfaces: 1000 px wide, centred, with the stand line on the row's book bottom.
+  const left = SURFACE.centreX - SURFACE.width / 2;
+  ROW_BOTTOMS_Y.forEach((y, row) => {
+    const url = pieces.surfaces[row];
+    const place = (el) => {
+      el.dataset.row = ROW_NAMES[row];
+      Object.assign(el.style, { left: `${left}px`, top: `${y}px`, width: `${SURFACE.width}px` });
+      return el;
+    };
+    let el;
+    if (url) {
+      el = img('piece-surface', url, (bad) => bad.replaceWith(place(plank(p))));
+      el.style.transform = `translateY(${-(scene.stand?.[row] ?? 0) * 100}%)`;
+    } else {
+      el = plank(p);
+    }
+    place(el);
+    layer.append(el);
+  });
+
+  for (const x of pieces.extras.filter((e) => e.front)) layer.append(extra(x));
+  return layer;
+}
+
+// Fits the Banner Title inside the middle 80% of the sign (9.5).
+export function fitSignText(textEl) {
+  const maxW = SIGN_AREA.width * 0.8;
+  const maxH = SIGN_AREA.height * 0.8;
+  let size = 64;
+  textEl.style.fontSize = `${size}px`;
+  while (size > 24 && (textEl.scrollWidth > maxW || textEl.scrollHeight > maxH)) {
+    size -= 2;
+    textEl.style.fontSize = `${size}px`;
+  }
+}
+
+/**
+ * Shows a scene behind the books. host: the scene container. sign: the sign element.
+ * The crossfade cleans up older layers when it ends.
+ */
+export async function showScene(host, sign, scene) {
+  const id = `${scene.id}#${studentVersion}`;
+  if (host.lastElementChild?.dataset.layer === id) return;
+  const pieces = resolvePieces(scene);
+
+  sign.style.setProperty('--sign-bg', scene.palette.sign);
+  sign.style.setProperty('--sign-text', scene.palette.signText);
+  sign.classList.toggle('has-art', Boolean(pieces.sign));
+
+  const layer = buildLayer(scene, pieces, sign);
+  layer.dataset.layer = id;
+  host.append(layer);
+  const clearOlder = () => {
+    while (host.firstElementChild && host.firstElementChild !== layer) host.firstElementChild.remove();
+  };
+  // A crossfade is only a fade, so it stays under Reduced Motion (SPEC 13).
+  if (host.children.length === 1) {
+    clearOlder();
+    return;
+  }
+  await done(layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }));
+  if (layer.isConnected) clearOlder();
+}
+
+/** Starts loading a scene's pieces early so the first tap on its tab is instant. */
+const preloaded = new Set();
+export function preloadScene(scene) {
+  const p = resolvePieces(scene);
+  for (const url of [p.background, p.sign, ...p.surfaces, ...p.extras.map((x) => x.url)]) {
+    if (!url || preloaded.has(url)) continue;
+    preloaded.add(url);
+    const i = new Image();
+    i.src = url;
+  }
+}

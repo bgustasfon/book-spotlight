@@ -286,10 +286,12 @@ Claude draws a finished SVG version of every art piece. Students in the school's
 
 ```json
 [
-  { "name": "Maya R.", "piece": "Background", "scene": "room-sci-fi" },
-  { "name": "Jordan T.", "piece": "Snow globe decoration", "scene": "touches-christmas" }
+  { "name": "Maya R.", "piece": "Background", "scene": "room-sci-fi", "file": "background.png" },
+  { "name": "Jordan T.", "piece": "Snow globe decoration", "scene": "touches-christmas", "file": "top.png" }
 ]
 ```
+
+`file` is the student's art file in that scene's folder. The kiosk uses it to know which student pieces exist (9.5).
 
 - **Names are first name and last initial only.** The kiosk is a public website. If an entry looks like a full name, Claude Code must ask Brad before adding it.
 - **Screen:** opened from the Art by button. A full-screen panel in the No Theme style, titled "Art by", grouped by scene in a friendly order (Spotlight page, genre rooms in Tab Order, seasonal decorations, seasonal scenes), each line reading "Maya R., Background". Pieces with several artists list each name.
@@ -462,7 +464,7 @@ Scenes are **not** single painted images. Each scene is assembled from separate 
 
 **Missing pieces:** each piece falls back independently, so a scene can mix student art, Claude's SVG and placeholders. A missing image must never show a broken-image icon.
 
-**Loading:** for each piece, try the student formats `.webp`, then `.png`, then `.jpg`; then Claude's `.svg`; then the code placeholder. Never delete a Claude `.svg` when student art is added. Preload the current scene's pieces and the Spotlight page's pieces; load others when first needed.
+**Loading:** for each piece, use a student `.webp`, then `.png`, then `.jpg`; then Claude's `.svg`; then the code placeholder. The kiosk learns which student files exist from the `file` field of their `credits.json` entries (7.5), so it never asks the server for files that aren't there (each miss would show as an error in the console). Scenes whose Claude art is finished are marked `drawn` in the registry. Never delete a Claude `.svg` when student art is added. Preload the current scene's pieces and the Spotlight page's pieces; load others when first needed.
 
 **Alignment tools:** `?grid=1` draws the slots, the sign area and a red line at each row's book bottom, so stand lines can be checked against student art. `?scene=<id>` previews any scene.
 

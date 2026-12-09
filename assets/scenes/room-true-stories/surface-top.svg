@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 150" aria-hidden="true">
+  <!-- True Stories top surface: a marble gallery ledge. Palette: wallTop #efeae2, wallBottom #cfc4b3,
+       plank #b9ab93, plankEdge #857862, accent #c4975a, outline #4a3a28. Standing edge is y = 0.
+       The front is 42 units tall; only the scroll corbels at the ends (outside x 200 to 1800) hang lower. -->
+  <g stroke="#4a3a28" stroke-width="8" stroke-linejoin="round">
+    <path d="M70 40H190V70Q190 134 128 140H100Q70 140 70 110Z" fill="#b9ab93"/>
+    <path d="M1930 40H1810V70Q1810 134 1872 140H1900Q1930 140 1930 110Z" fill="#b9ab93"/>
+  </g>
+  <g fill="none" stroke="#4a3a28" stroke-width="6" stroke-linecap="round">
+    <path d="M150 64v30a20 20 0 0 1-30 10"/><path d="M1850 64v30a20 20 0 0 0 30 10"/>
+  </g>
+  <rect x="4" y="0" width="1992" height="18" fill="#efeae2"/>
+  <rect x="4" y="18" width="1992" height="24" fill="#cfc4b3"/>
+  <g fill="none" stroke="#b9ab93" stroke-width="4" stroke-linecap="round">
+    <path d="M60 24c80 10 120 0 180 14M520 22c60 12 140 4 200 16M1080 24c90 8 140 0 220 14M1620 22c70 12 130 2 230 16"/>
+  </g>
+  <path d="M40 30c30-4 50 6 80 2M900 32c40-6 60 4 90 0M1480 30c30-4 60 6 90 0" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M30 6H1970" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  <rect x="4" y="0" width="1992" height="42" rx="4" fill="none" stroke="#4a3a28" stroke-width="8"/>
+  <path d="M8 18H1992" stroke="#4a3a28" stroke-width="4"/>
+</svg>

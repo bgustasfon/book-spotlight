@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" aria-hidden="true">
+  <!-- Mystery and Thrillers extra: rain streaks on the window glass. Palette: paper #f1e6c8, accent #9b7fd6.
+       The pattern repeats every 40 units vertically, so the 40 px drift-down loop is seamless. -->
+  <defs>
+    <pattern id="rain" width="300" height="40" patternUnits="userSpaceOnUse">
+      <g stroke="#f1e6c8" stroke-width="3" stroke-linecap="round" opacity="0.5">
+        <path d="M24 4l-5 14M88 20l-5 14M140 6l-5 14M196 22l-5 14M246 3l-5 14M284 18l-5 14"/>
+      </g>
+      <g stroke="#9b7fd6" stroke-width="3" stroke-linecap="round" opacity="0.45">
+        <path d="M56 12l-4 11M168 16l-4 11M222 8l-4 11M116 24l-4 11"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect id="streaks" width="300" height="400" fill="url(#rain)"/>
+</svg>

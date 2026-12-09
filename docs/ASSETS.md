@@ -1,12 +1,12 @@
 # Book Spotlight: Art and Sound Guide
 
-Claude draws a finished SVG version of every art piece, so the kiosk looks complete from the start. Students in the school's art classes can replace any piece with their own, one piece at a time (SPEC 9.5). The kiosk layers the pieces into place. Dropping a correctly named student file into the right folder must replace Claude's version of that piece automatically, with no code changes.
+Claude draws a finished SVG version of every art piece, so the kiosk looks complete from the start. Students in the school's art classes can replace any piece with their own, one piece at a time (SPEC 9.5). The kiosk layers the pieces into place. A correctly named student file in the right folder, plus its line in `assets/credits.json` (with the `file` field), replaces Claude's version of that piece automatically, with no code changes.
 
 ## Where each piece comes from
 
 For every piece, the kiosk tries, in order:
 
-1. **Student art:** `<name>.webp`, then `<name>.png`, then `<name>.jpg`.
+1. **Student art:** `<name>.webp`, then `<name>.png`, then `<name>.jpg`, if `credits.json` lists that file for the scene.
 2. **Claude's art:** `<name>.svg`, drawn with the `draw-scene-art` skill.
 3. **Code placeholder:** see "Placeholders" below. This only shows if both are missing.
 
@@ -90,7 +90,7 @@ Placeholders should look tidy enough to show students.
 
 ## Credits
 
-Every **student** piece added gets a line in `assets/credits.json` (SPEC 7.5): the artist's **first name and last initial only**, the piece, and the scene id. Ask Brad for the artist of any piece he hasn't named. Claude's art is not credited.
+Every **student** piece added gets a line in `assets/credits.json` (SPEC 7.5): the artist's **first name and last initial only**, the piece, the scene id (`shared` for the tent card, `touches-<theme>` for decorations) and the `file` name. The kiosk only shows student files listed here. Ask Brad for the artist of any piece he hasn't named. Claude's art is not credited.
 
 ## Icons
 

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 560" aria-hidden="true">
+  <!-- Real Life extra: a light, airy curtain panel hanging from its top edge. CSS sways it from the top.
+       Palette: accent #e66b93, sign #a8506a, cloud #fff4f0, plank #c79a6f (rings), outline plum #5c3a40. -->
+  <g id="curtain">
+    <path d="M6 6H134C130 120 138 260 132 380C128 450 136 510 128 552C100 540 80 556 60 548C40 540 22 554 10 546C14 480 4 400 8 300C12 200 2 100 6 6Z" fill="#e66b93" opacity="0.5"/>
+    <path d="M30 14C34 140 26 300 32 540M66 14C62 160 70 330 64 546M102 14C106 150 98 320 104 544" fill="none" stroke="#a8506a" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M46 20C50 160 44 320 48 520M86 20C82 170 88 330 84 524" fill="none" stroke="#fff4f0" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+    <path d="M6 6H134C130 120 138 260 132 380C128 450 136 510 128 552C100 540 80 556 60 548C40 540 22 554 10 546C14 480 4 400 8 300C12 200 2 100 6 6Z" fill="none" stroke="#5c3a40" stroke-width="4" stroke-linejoin="round"/>
+    <g fill="#c79a6f" stroke="#5c3a40" stroke-width="3">
+      <circle cx="16" cy="8" r="6"/><circle cx="52" cy="8" r="6"/><circle cx="88" cy="8" r="6"/><circle cx="124" cy="8" r="6"/>
+    </g>
+  </g>
+</svg>

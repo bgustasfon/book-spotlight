@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 260" aria-hidden="true">
+  <!-- Scary Stories middle surface: a dusty old table with a frayed lace runner. Standing edge is y = 0.
+       Palette: plank #5a4632, plankEdge #382a1d, soot #2b2620 (outline), candle cream #f3d9a8.
+       The candelabra is drawn in the background beside the shelves. The front stays under 44 units across
+       the book columns; the turned legs hang lower at the ends (outside SVG x 200 to 1800). -->
+  <g stroke="#2b2620" stroke-width="8" stroke-linejoin="round">
+    <path d="M86 40H160V70Q174 86 160 104V130Q178 156 158 182L150 250H96L88 182Q68 156 86 130V104Q72 86 86 70Z" fill="#5a4632"/>
+    <path d="M1914 40H1840V70Q1826 86 1840 104V130Q1822 156 1842 182L1850 250H1904L1912 182Q1932 156 1914 130V104Q1928 86 1914 70Z" fill="#5a4632"/>
+  </g>
+  <path d="M110 76V240M1890 76V240" stroke="#f3d9a8" stroke-width="4" stroke-linecap="round" opacity="0.18"/>
+  <g fill="none" stroke="#f3d9a8" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <path d="M160 44L198 44M160 44L194 74M160 44L168 100M180 44Q174 56 182 62Q170 70 162 72M196 44Q186 68 192 78Q176 88 164 94"/>
+  </g>
+  <rect x="4" y="0" width="1992" height="16" fill="#5a4632"/>
+  <rect x="4" y="0" width="1992" height="16" fill="#f3d9a8" opacity="0.14"/>
+  <rect x="4" y="16" width="1992" height="26" fill="#5a4632"/>
+  <path d="M40 28Q80 40 120 28T200 28T280 28T360 28T440 28T520 28T600 28T680 28T760 28T840 28M1160 28Q1200 40 1240 28T1320 28T1400 28T1480 28T1560 28T1640 28T1720 28T1800 28T1880 28T1960 28" fill="none" stroke="#382a1d" stroke-width="4" stroke-linecap="round"/>
+  <!-- dust specks on the top -->
+  <g fill="#f3d9a8" opacity="0.35">
+    <circle cx="120" cy="8" r="2"/><circle cx="380" cy="6" r="2.5"/><circle cx="610" cy="9" r="2"/><circle cx="1290" cy="7" r="2.5"/>
+    <circle cx="1530" cy="9" r="2"/><circle cx="1760" cy="6" r="2"/><circle cx="1880" cy="9" r="2.5"/><circle cx="460" cy="10" r="1.5"/>
+  </g>
+  <path d="M30 6H1970" stroke="#f3d9a8" stroke-width="4" stroke-linecap="round" opacity="0.2"/>
+  <rect x="4" y="0" width="1992" height="42" rx="6" fill="none" stroke="#2b2620" stroke-width="8"/>
+  <path d="M8 16H1992" stroke="#2b2620" stroke-width="4"/>
+  <!-- lace runner draped over the front -->
+  <path d="M840 0H1160V30Q1146 44 1132 32Q1118 44 1104 32Q1090 44 1076 32Q1062 44 1048 32Q1034 44 1020 32Q1006 44 992 32Q978 44 964 32Q950 44 936 32Q922 44 908 32Q894 44 880 32Q866 44 852 32Q846 36 840 30Z" fill="#f3d9a8" stroke="#2b2620" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="#5a4632" opacity="0.5">
+    <circle cx="880" cy="18" r="4"/><circle cx="920" cy="18" r="4"/><circle cx="960" cy="18" r="4"/><circle cx="1000" cy="18" r="4"/>
+    <circle cx="1040" cy="18" r="4"/><circle cx="1080" cy="18" r="4"/><circle cx="1120" cy="18" r="4"/>
+  </g>
+</svg>

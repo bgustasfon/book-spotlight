@@ -33,15 +33,18 @@ export function cardId(issue) {
 export function toCard(issue) {
   const s = STRINGS.flags;
   const detail = { ...issue, label: settingLabel(issue.setting) };
-  const bottom = issue.rows
-    ? s.where.rows(issue.rows, issue.tab)
-    : s.where.cell(issue.cells ?? [], issue.tab);
+  let bottom;
+  if (issue.type === 'summaryNeedsApproval' && issue.why === 'pending') bottom = s.where.review;
+  else if (issue.rows) bottom = s.where.rows(issue.rows, issue.tab);
+  else if (!issue.cells?.length && issue.row) bottom = s.where.rows([issue.row], issue.tab);
+  else bottom = s.where.cell(issue.cells ?? [], issue.tab);
+  const middle = s.middle[issue.type];
   return {
     id: cardId(issue),
     type: issue.type,
     name: s.names[issue.type],
     top: s.top[issue.type](detail),
-    middle: s.middle[issue.type],
+    middle: typeof middle === 'function' ? middle(detail) : middle,
     bottom,
     tab: issue.tab,
     cells: issue.cells ?? [],

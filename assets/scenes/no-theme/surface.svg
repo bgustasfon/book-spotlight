@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 140" aria-hidden="true">
+  <!-- No Theme surface: a polished wooden shelf, used on all three rows. The standing edge is y = 0.
+       The shelf front stays under 44 units (22 px on screen) so it ends above the next row's books;
+       only the end brackets, outside the book columns, hang lower. -->
+  <g stroke="#5e3b21" stroke-width="8" stroke-linejoin="round">
+    <path d="M70 40H190V60Q190 120 130 132H110L70 132Z" fill="#7a4d2c"/>
+    <path d="M1930 40H1810V60Q1810 120 1870 132H1890L1930 132Z" fill="#7a4d2c"/>
+  </g>
+  <rect x="4" y="0" width="1992" height="16" fill="#b07a4e"/>
+  <rect x="4" y="16" width="1992" height="28" fill="#8a5a35"/>
+  <path d="M60 28C400 22 700 34 1000 28S1600 22 1940 30" fill="none" stroke="#6e4426" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M30 6H1970" stroke="#d9a46e" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  <rect x="4" y="0" width="1992" height="44" rx="6" fill="none" stroke="#5e3b21" stroke-width="8"/>
+  <path d="M8 16H1992" stroke="#5e3b21" stroke-width="4"/>
+</svg>

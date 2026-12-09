@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" aria-hidden="true">
+  <!-- Graphic Novels extra: a ZAP-style burst (shapes only, no words). Pops in and out from the centre.
+       Palette: accent #ec5240, wallBottom #ffd36e, plankEdge #245d8c, paper #fff8e1, ink #2a2440. -->
+  <g id="zap">
+    <path d="M130 10L150.1 45.5L177 40.1L184.9 62.3L225.7 61.9L205 91.3L217 108L205 124.7L231.8 157L184.9 153.7L179.4 179.3L150.1 170.5L130 196.2L109.9 170.5L85.3 172.5L75.1 153.7L28.2 157L55 124.7L35.9 108L55 91.3L34.3 61.9L75.1 62.3L86.5 45.2L109.9 45.5Z" fill="#2a2440" transform="translate(5 5)"/>
+    <path d="M130 10L150.1 45.5L177 40.1L184.9 62.3L225.7 61.9L205 91.3L217 108L205 124.7L231.8 157L184.9 153.7L179.4 179.3L150.1 170.5L130 196.2L109.9 170.5L85.3 172.5L75.1 153.7L28.2 157L55 124.7L35.9 108L55 91.3L34.3 61.9L75.1 62.3L86.5 45.2L109.9 45.5Z" fill="#ec5240" stroke="#2a2440" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M130 35.5L144.9 61.8L164.8 57.8L170.6 74.2L200.8 73.9L185.5 95.6L194.4 108L185.5 120.4L205.4 144.3L170.6 141.8L166.6 160.8L144.9 154.2L130 173.3L115.1 154.2L96.9 155.7L89.4 141.8L54.6 144.3L74.5 120.4L60.4 108L74.5 95.6L59.2 73.9L89.4 74.2L97.8 61.5L115.1 61.8Z" fill="#ffd36e" stroke="#2a2440" stroke-width="4" stroke-linejoin="round"/>
+    <g fill="#245d8c" stroke="#2a2440" stroke-width="4" stroke-linejoin="round">
+      <path d="M90 78H118L106 104H120L84 146L94 114H80Z"/>
+      <path d="M126 80H160L142 118H158L152 138H118L136 100H122Z"/>
+      <path d="M168 78H192L184 104H194L166 146L172 114H160Z"/>
+    </g>
+    <g fill="#fff8e1"><circle cx="100" cy="66" r="4"/><circle cx="178" cy="150" r="3.5"/></g>
+  </g>
+</svg>

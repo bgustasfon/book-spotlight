@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 220" aria-hidden="true">
+  <!-- Adventure &amp; Fantasy sign: a green cloth banner on a wooden pole. Blank: the kiosk writes the title
+       in #f6f1df on the plain #3f5f3a middle (about 6.3:1). Palette: wallTop #dfe9d8, wallBottom #9fb48e, plank #7b6a55, plankEdge #524536 (outlines), sign #3f5f3a, signText #f6f1df, accent #5fae6e; added gold #f2c14e and banner red #b4513c. -->
+  <g stroke="#524536" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 50H40L92 118L40 190H150Z" fill="#5fae6e"/>
+    <path d="M1450 50H1560L1508 118L1560 190H1450Z" fill="#5fae6e"/>
+    <path d="M150 50V190L178 172V50Z" fill="#3f5f3a"/>
+    <path d="M1450 50V190L1422 172V50Z" fill="#3f5f3a"/>
+  </g>
+  <path d="M120 40H1480V186L1440 204L1400 186L1360 204L1320 186L240 186L200 204L160 186L120 204Z" fill="#524536" opacity="0.3" transform="translate(0 8)"/>
+  <path d="M120 36H1480V186L1440 204L1400 186L1360 204L1320 186H280L240 204L200 186L160 204L120 186Z" fill="#3f5f3a" stroke="#524536" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M146 58H1454V170H146Z" fill="none" stroke="#f2c14e" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="#f2c14e" stroke="#524536" stroke-width="4" stroke-linejoin="round">
+    <path d="M196 92Q200 110 218 114Q200 118 196 136Q192 118 174 114Q192 110 196 92Z"/><path d="M1404 92Q1408 110 1426 114Q1408 118 1404 136Q1400 118 1382 114Q1400 110 1404 92Z"/>
+  </g>
+  <rect x="60" y="16" width="1480" height="26" rx="13" fill="#7b6a55" stroke="#524536" stroke-width="8"/>
+  <path d="M80 24H1520" stroke="#f6f1df" stroke-width="4" stroke-linecap="round" opacity="0.3"/>
+  <g fill="#f2c14e" stroke="#524536" stroke-width="8"><circle cx="48" cy="29" r="22"/><circle cx="1552" cy="29" r="22"/></g>
+</svg>

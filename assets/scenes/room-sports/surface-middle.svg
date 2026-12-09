@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 160" aria-hidden="true">
+  <!-- Sports middle surface: a gold-fronted trophy shelf with blank shield plates, on curved metal brackets.
+       Palette: plank #a9b3b8, plankEdge #6c777d, accent #2fb3a1, gold #e3b341, outline #23414a.
+       Standing edge is y = 0; front is 42 units; brackets (outside x 200 to 1800) hang lower. -->
+  <g stroke="#23414a" stroke-width="8" stroke-linejoin="round">
+    <path d="M80 42H190V60Q190 140 110 146H80Z" fill="#6c777d"/>
+    <path d="M1920 42H1810V60Q1810 140 1890 146H1920Z" fill="#6c777d"/>
+  </g>
+  <path d="M100 60Q170 70 160 120M1900 60Q1830 70 1840 120" fill="none" stroke="#a9b3b8" stroke-width="6" stroke-linecap="round"/>
+  <rect x="4" y="0" width="1992" height="10" fill="#a9b3b8"/>
+  <rect x="4" y="10" width="1992" height="32" fill="#e3b341"/>
+  <rect x="4" y="34" width="1992" height="8" fill="#23414a" opacity="0.15"/>
+  <path d="M30 4H1970" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  <path d="M20 16H1980" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+  <g fill="#2fb3a1" stroke="#23414a" stroke-width="5" stroke-linejoin="round">
+    <path d="M340 15H380V28Q380 38 360 41Q340 38 340 28Z"/>
+    <path d="M980 15H1020V28Q1020 38 1000 41Q980 38 980 28Z"/>
+    <path d="M1620 15H1660V28Q1660 38 1640 41Q1620 38 1620 28Z"/>
+  </g>
+  <g fill="#a9b3b8"><circle cx="40" cy="26" r="5"/><circle cx="680" cy="26" r="5"/><circle cx="1320" cy="26" r="5"/><circle cx="1960" cy="26" r="5"/></g>
+  <rect x="4" y="0" width="1992" height="42" rx="4" fill="none" stroke="#23414a" stroke-width="8"/>
+  <path d="M8 10H1992" stroke="#23414a" stroke-width="4"/>
+</svg>

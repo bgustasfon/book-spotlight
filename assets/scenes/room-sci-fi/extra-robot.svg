@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150" aria-hidden="true">
+  <!-- Sci-Fi extra: a friendly little wheeled robot facing right (placed at x 40 y 770; CSS rolls it
+       along the floor behind the surfaces). Palette: plank #8592ad, plankEdge #4d5872, sign #14203d
+       (outline), accent #5aa7f0, signText #d9f2ff, yellow #ffd166, coral #ff6b9a. -->
+  <g id="robot" stroke="#14203d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M60 22L56 8" fill="none"/>
+    <circle cx="55" cy="7" r="6" fill="#ffd166"/>
+    <rect x="56" y="58" width="22" height="10" fill="#4d5872"/>
+    <rect x="34" y="66" width="72" height="50" rx="14" fill="#8592ad"/>
+    <path d="M40 76Q44 70 52 70H90" fill="none" stroke="#fff" stroke-opacity="0.35"/>
+    <circle cx="58" cy="92" r="9" fill="#5aa7f0"/>
+    <rect x="74" y="84" width="22" height="7" rx="3" fill="#ff6b9a"/><rect x="74" y="96" width="16" height="7" rx="3" fill="#ffd166"/>
+    <path d="M100 86Q116 86 120 76" fill="none" stroke="#4d5872" stroke-width="8"/>
+    <path d="M100 86Q116 86 120 76" fill="none"/>
+    <path d="M116 70L126 74L120 82" fill="none"/>
+    <rect x="40" y="20" width="72" height="42" rx="16" fill="#8592ad"/>
+    <rect x="70" y="27" width="38" height="28" rx="10" fill="#14203d"/>
+    <circle cx="94" cy="41" r="7" fill="#5aa7f0"/>
+    <circle cx="96" cy="39" r="2.5" fill="#d9f2ff" stroke="none"/>
+    <path d="M78 50Q86 54 92 51" fill="none" stroke="#5aa7f0" stroke-width="3"/>
+    <circle cx="52" cy="41" r="6" fill="#4d5872"/>
+    <rect x="26" y="114" width="94" height="32" rx="16" fill="#4d5872"/>
+    <g fill="#8592ad"><circle cx="43" cy="130" r="9"/><circle cx="73" cy="130" r="9"/><circle cx="103" cy="130" r="9"/></g>
+    <g fill="#14203d" stroke="none"><circle cx="43" cy="130" r="3"/><circle cx="73" cy="130" r="3"/><circle cx="103" cy="130" r="3"/></g>
+  </g>
+</svg>

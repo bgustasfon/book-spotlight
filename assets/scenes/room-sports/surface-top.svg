@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 150" aria-hidden="true">
+  <!-- Sports top surface: a metal trophy shelf with a gold rim and blank rectangular trophy plates,
+       on angled brackets. Palette: plank #a9b3b8, plankEdge #6c777d, accent #2fb3a1, gold #e3b341,
+       outline #23414a. Standing edge is y = 0; front is 42 units; brackets (outside x 200 to 1800) hang lower. -->
+  <g stroke="#23414a" stroke-width="8" stroke-linejoin="round">
+    <path d="M76 42H190V56L106 140H76Z" fill="#6c777d"/>
+    <path d="M1924 42H1810V56L1894 140H1924Z" fill="#6c777d"/>
+  </g>
+  <g fill="#a9b3b8" stroke="#23414a" stroke-width="4"><circle cx="96" cy="64" r="7"/><circle cx="1904" cy="64" r="7"/><circle cx="96" cy="112" r="7"/><circle cx="1904" cy="112" r="7"/></g>
+  <rect x="4" y="0" width="1992" height="12" fill="#e3b341"/>
+  <rect x="4" y="12" width="1992" height="30" fill="#a9b3b8"/>
+  <path d="M30 5H1970" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  <path d="M10 36H1990" stroke="#6c777d" stroke-width="4" opacity="0.7"/>
+  <g fill="#e3b341" stroke="#23414a" stroke-width="5" stroke-linejoin="round">
+    <rect x="300" y="17" width="120" height="20" rx="4"/><rect x="940" y="17" width="120" height="20" rx="4"/><rect x="1580" y="17" width="120" height="20" rx="4"/>
+  </g>
+  <path d="M310 23H350M950 23H990M1590 23H1630" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <rect x="4" y="0" width="1992" height="42" rx="4" fill="none" stroke="#23414a" stroke-width="8"/>
+  <path d="M8 12H1992" stroke="#23414a" stroke-width="4"/>
+</svg>
