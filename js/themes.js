@@ -16,7 +16,24 @@ const MOTIF = {
   bubble: 'M4 5h16v10H11l-4.5 4v-4H4zM8 9h8M8 12h5',
   column: 'M4 20.5h16M5.5 18h13M7 18V9M12 18V9M17 18V9M4 8.5L12 4l8 4.5z',
   ball: 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM3.8 10c3 1.5 5 4.5 5.4 9.8M20.2 10c-3 1.5-5 4.5-5.4 9.8M7 5c2 2 8 2 10 0',
+  heart: 'M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z',
+  hourglass: 'M6.5 3.5h11M6.5 20.5h11M8 3.5v2c0 3 8 3.5 8 6.5s-8 3.5-8 6.5v2M16 3.5v2c0 3-8 3.5-8 6.5s8 3.5 8 6.5v2M10 18.5h4',
+  smile: 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM8 13.5c1 2 2.4 3 4 3s3-1 4-3M9 9.5v1M15 9.5v1',
+  blossom: blossomPath(),
+  ruins: 'M3.5 20.5h17M5 20.5V11h4v9.5M9 20.5V7l2.5-1.5 1.5 2.5-1 1.5 1 1.5V20.5M14 20.5v-7l2-1 1 1.5 1.5-.5v7M6.5 13.5v1M6.5 16.5v1',
+  moon: 'M14.5 4a8 8 0 1 0 5.5 13 6.5 6.5 0 0 1-5.5-13zM6 3.5v4M4 5.5h4M18 9v2.5M16.75 10.25h2.5',
 };
+
+// Five rounded petals around the centre, for the Manga bookmark.
+function blossomPath() {
+  const pt = (r, a) => `${(12 + r * Math.cos(a)).toFixed(2)} ${(12 + r * Math.sin(a)).toFixed(2)}`;
+  let d = '';
+  for (let k = 0; k < 5; k += 1) {
+    const a = -Math.PI / 2 + (k * 2 * Math.PI) / 5;
+    d += `M12 12Q${pt(9, a - 0.55)} ${pt(8.5, a)}Q${pt(9, a + 0.55)} 12 12z`;
+  }
+  return `${d}M12 10.6v2.8`;
+}
 
 /**
  * Each scene:
@@ -65,14 +82,16 @@ export const SCENES = [
       { name: 'rain', x: 1520, y: 170, width: 300, height: 400, motion: 'drift-down', clip: true },
       { name: 'spotlight', x: 0, y: 0, width: 1920, height: 930, motion: 'sweep' },
     ] },
-  { id: 'room-scary-stories', kind: 'room', tab: 'Scary Stories', name: 'Scary Stories', motif: 'ghost',
+  // Horror, Realistic Fiction and Non-Fiction were Scary Stories, Real Life and True Stories before
+  // Phase 9. Their folders keep the old names so the art and any student credits keep working.
+  { id: 'room-scary-stories', kind: 'room', tab: 'Horror', name: 'Horror', motif: 'ghost',
     palette: { wallTop: '#3b3a32', wallBottom: '#6d5f4b', plank: '#5a4632', plankEdge: '#382a1d', sign: '#2b2620', signText: '#f3d9a8', spot: '#e3b07c', accent: '#e07b3c' },
     drawn: true, surfaces: 'rows', stand: S0,
     extras: [
       { name: 'ghost', x: 1640, y: 420, width: 200, height: 240, motion: 'peek', clip: true },
       { name: 'flames', x: 100, y: 230, width: 300, height: 120, motion: 'flicker' },
     ] },
-  { id: 'room-real-life', kind: 'room', tab: 'Real Life', name: 'Real Life', motif: 'house',
+  { id: 'room-real-life', kind: 'room', tab: 'Realistic Fiction', name: 'Realistic Fiction', motif: 'house',
     palette: { wallTop: '#fbeee6', wallBottom: '#f0c9b4', plank: '#c79a6f', plankEdge: '#8f6845', sign: '#a8506a', signText: '#fff4f0', spot: '#f4b6c6', accent: '#e66b93' },
     drawn: true, surfaces: 'rows', stand: S0,
     extras: [{ name: 'curtain', x: 1466, y: 96, width: 140, height: 560, motion: 'sway' }] },
@@ -83,7 +102,7 @@ export const SCENES = [
       { name: 'zap', x: 130, y: 300, width: 260, height: 220, motion: 'pop' },
       { name: 'boom', x: 1540, y: 520, width: 280, height: 240, motion: 'pop' },
     ] },
-  { id: 'room-true-stories', kind: 'room', tab: 'True Stories', name: 'True Stories', motif: 'column',
+  { id: 'room-true-stories', kind: 'room', tab: 'Non-Fiction', name: 'Non-Fiction', motif: 'column',
     palette: { wallTop: '#efeae2', wallBottom: '#cfc4b3', plank: '#b9ab93', plankEdge: '#857862', sign: '#5d4a33', signText: '#f7ecd6', spot: '#d9c39a', accent: '#c4975a' },
     drawn: true, surfaces: 'rows', stand: S0,
     extras: [{ name: 'light', x: 0, y: 0, width: 1920, height: 930, motion: 'glow' }] },
@@ -91,6 +110,25 @@ export const SCENES = [
     palette: { wallTop: '#d9e8ec', wallBottom: '#8fb0bb', plank: '#a9b3b8', plankEdge: '#6c777d', sign: '#1f5d66', signText: '#eefaf8', spot: '#9fd6cd', accent: '#2fb3a1' },
     drawn: true, surfaces: 'rows', stand: S0,
     extras: [] },
+  // Phase 9 rooms. drawn: false shows the code placeholder until their art lands (steps 9.3 to 9.5).
+  { id: 'room-romance', kind: 'room', tab: 'Romance', name: 'Romance', motif: 'heart',
+    palette: { wallTop: '#fde8e4', wallBottom: '#f2b8b5', plank: '#c99a7a', plankEdge: '#8f6447', sign: '#9e2f45', signText: '#fff1f3', spot: '#f7b5b0', accent: '#c9304f' },
+    drawn: false, surfaces: 'rows', stand: S0, extras: [] },
+  { id: 'room-historical-fiction', kind: 'room', tab: 'Historical Fiction', name: 'Historical Fiction', motif: 'hourglass',
+    palette: { wallTop: '#e9dcc0', wallBottom: '#b49a6c', plank: '#6d4a2c', plankEdge: '#43291a', sign: '#3d2a1a', signText: '#f1dfb4', spot: '#d8bf8a', accent: '#a65a3a' },
+    drawn: false, surfaces: 'rows', stand: S0, extras: [] },
+  { id: 'room-humor', kind: 'room', tab: 'Humor', name: 'Humor', motif: 'smile',
+    palette: { wallTop: '#e9f7d4', wallBottom: '#a9dc6a', plank: '#f08a3c', plankEdge: '#b05a1c', sign: '#6a2f8f', signText: '#fff6e0', spot: '#c8ec8f', accent: '#9ccc3c' },
+    drawn: false, surfaces: 'rows', stand: S0, extras: [] },
+  { id: 'room-manga', kind: 'room', tab: 'Manga', name: 'Manga', motif: 'blossom',
+    palette: { wallTop: '#fbf4ee', wallBottom: '#e7d3cf', plank: '#a8835e', plankEdge: '#6e5238', sign: '#22223a', signText: '#ffffff', spot: '#f6c6d3', accent: '#5c6bc0' },
+    drawn: false, surfaces: 'rows', stand: S0, extras: [] },
+  { id: 'room-dystopian', kind: 'room', tab: 'Dystopian', name: 'Dystopian', motif: 'ruins',
+    palette: { wallTop: '#4a4d47', wallBottom: '#7b7d6c', plank: '#6b6a60', plankEdge: '#3e3d36', sign: '#262622', signText: '#e8e2c4', spot: '#c9c08a', accent: '#c2b04a' },
+    drawn: false, surfaces: 'rows', stand: S0, extras: [] },
+  { id: 'room-supernatural', kind: 'room', tab: 'Supernatural', name: 'Supernatural', motif: 'moon',
+    palette: { wallTop: '#1f2340', wallBottom: '#3d3f6e', plank: '#5b4a6e', plankEdge: '#382c47', sign: '#16182e', signText: '#dff8f4', spot: '#a9e6dc', accent: '#7be0d0' },
+    drawn: false, surfaces: 'rows', stand: S0, extras: [] },
   ...[
     ['Back to School', ['Red apple', 'Ruler', 'Welcome Back! sticky note'], ['#f3ead2', '#c9b98e', '#8a5a35', '#5e3b21', '#2f4a3a', '#f6f1df', '#f2d98a']],
     ['Fall', ['Maple leaf', 'Acorn', 'Scarecrow on a post'], ['#f7d9a8', '#d98a4a', '#8a5a35', '#5e3b21', '#7a3416', '#fff1dc', '#f0b26a']],

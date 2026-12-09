@@ -3,16 +3,31 @@
 
 import { cellRef } from './csv.js';
 
+// The librarian's 14 genres (Phase 9), in her dropdown order, which is also the default tab order.
 export const GENRES = [
   'Adventure & Fantasy',
   'Sci-Fi',
   'Mystery & Thrillers',
-  'Scary Stories',
-  'Real Life',
+  'Horror',
+  'Realistic Fiction',
   'Graphic Novels',
-  'True Stories',
+  'Romance',
   'Sports',
+  'Historical Fiction',
+  'Humor',
+  'Manga',
+  'Dystopian',
+  'Supernatural',
+  'Non-Fiction',
 ];
+
+// The first eight genres had three different names. Sheets that still use them keep working,
+// with no flag: the old name simply means the new genre.
+export const GENRE_ALIASES = {
+  'Scary Stories': 'Horror',
+  'Real Life': 'Realistic Fiction',
+  'True Stories': 'Non-Fiction',
+};
 
 export const STATUSES = ['Spotlight + Shelf', 'Shelf Only', 'Hidden'];
 
@@ -77,7 +92,16 @@ export function editDistance(a, b) {
   return prev[b.length];
 }
 
-const GENRE_NORMS = GENRES.map((g) => [normaliseGenre(g), g]);
+const GENRE_NORMS = [
+  ...GENRES.map((g) => [normaliseGenre(g), g]),
+  ...Object.entries(GENRE_ALIASES).map(([old, g]) => [normaliseGenre(old), g]),
+];
+
+/** A genre name or an old alias, typed exactly (case, spaces and "&" aside), or null. */
+export function genreFromName(text) {
+  const n = normaliseGenre(text);
+  return n ? GENRE_NORMS.find(([norm]) => norm === n)?.[1] ?? null : null;
+}
 
 // { genre, how: 'exact' | 'fuzzy' } or null. Fuzzy allows up to 2 edits (SPEC 4.1 rule 3).
 export function matchGenre(token) {

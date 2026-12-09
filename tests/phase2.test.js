@@ -74,7 +74,7 @@ group('Bottom bar tabs (SPEC 7.3)', () => {
     assertEqual(visibleTabs(DEFAULT_ORDER, pools), [SPOTLIGHT, 'Sci-Fi', 'Sports']);
   });
   test('genres follow the sheet\'s Tab Order', () => {
-    const order = [SPOTLIGHT, 'Sports', 'Real Life', 'Sci-Fi', ...GENRES.filter((g) => !['Sports', 'Real Life', 'Sci-Fi'].includes(g))];
+    const order = [SPOTLIGHT, 'Sports', 'Realistic Fiction', 'Sci-Fi', ...GENRES.filter((g) => !['Sports', 'Realistic Fiction', 'Sci-Fi'].includes(g))];
     assertEqual(visibleTabs(order, pools), [SPOTLIGHT, 'Sports', 'Sci-Fi']);
   });
   test('Spotlight still shows when there are no books at all', () => {
@@ -267,6 +267,6 @@ group('Stand-in covers and scenes (SPEC 6.3, 9.4)', () => {
   test('every tab has a scene, and unknown tabs fall back to Spotlight', () => {
     for (const tab of DEFAULT_ORDER) assertEqual(sceneForTab(tab).tab, tab);
     assertEqual(sceneForTab('Poetry').id, 'no-theme');
-    assertEqual(SCENES.filter((s) => s.kind !== 'season').length, 9);
+    assertEqual(SCENES.filter((s) => s.kind !== 'season').length, 15);
   });
 });

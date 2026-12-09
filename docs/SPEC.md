@@ -205,12 +205,13 @@ Look up each visible-candidate book once, cache the result, and only re-look-up 
 - Cover: `https://covers.openlibrary.org/b/id/<cover_i>-L.jpg`
 - Summary: fetch `https://openlibrary.org<key>.json` and read `description` (a string, or an object with `value`).
 - Rating: `ratings_average` rounded to one decimal, shown only if `ratings_count` is at least 3.
+- Search with the **first author only**, without nicknames in quotes or brackets (a cell like `Maia Kobabe & Swati "Lucky" Srikumar` finds nothing; `Maia Kobabe` finds the book).
 - Page count: `number_of_pages_median`. Year: `first_publish_year`.
 
 **Backup cover sources** (used in order only if Open Library has no cover, or its cover image turns out to be a placeholder: under 100 px wide, or not taller than it is wide. Open Library's cover server has been seen returning a 79 x 79 grey square with a success status):
 
 1. **Wikipedia** (no key): `https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=<title> <author> novel&gsrlimit=1&prop=pageimages&piprop=original`. Use the image only if the page title closely matches the book title.
-2. **Apple iTunes Search** (no key): `https://itunes.apple.com/search?term=<title> <author>&media=ebook&limit=5`. Use `artworkUrl100` with `100x100` replaced by `600x600`, only if `trackName` closely matches the title.
+2. **Apple iTunes Search** (no key): `https://itunes.apple.com/search?term=<title> <author>&media=ebook&limit=5`. Use `artworkUrl100` with `100x100` replaced by `600x600`, only if `trackName` closely matches the title. Also asked when Open Library has no rating: use `averageUserRating`, rounded to one decimal, if `userRatingCount` is at least 3.
 
 **Optional: Google Books** (no key): `https://www.googleapis.com/books/v1/volumes?q=intitle:<title>+inauthor:<author>`. It is known to be blocked at Brad's school. Try it once per session; if it fails, disable it silently for the session. When reachable, it may supply a summary, rating or cover that Open Library lacked.
 
@@ -276,6 +277,7 @@ Setup has a **Check connections** button that tests the sheet, Open Library sear
 - Contents: cover, title, author, star rating (if any), summary, page count and publish year (only if available), and a strip "If you like this, try..." with 2 or 3 tappable recommendations (8.9).
 - A large X button (at least 90 px) and tapping outside the book both close it. It slides back into its slot.
 - Text Size scales only this view's text: Normal 1.0, Large 1.2, Extra Large 1.4.
+- Nothing scrolls. The whole summary fits the page: if it is long, the recommendation strip makes way first, then the summary text shrinks (to no less than 75% of its Text Size); a summary still too long ends with "...".
 - Sounds: page-flip on open, whoosh on close (if sound is on).
 
 ### 7.5 Art by (credits screen)

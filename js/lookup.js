@@ -7,7 +7,7 @@ import { normaliseName, editDistance } from './books.js';
 import { cleanSummary } from './summaries.js';
 
 // Bump when the shape of a result changes, so old cached results are looked up again.
-export const LOOKUP_VERSION = 1;
+export const LOOKUP_VERSION = 2;
 export const MAX_AT_ONCE = 3;
 export const PACE_MS = 400; // gap between lookup starts, so a first sync doesn't hammer the APIs
 export const RETRY_MS = 30 * 60 * 1000; // a lookup that couldn't reach a source tries again after this
@@ -29,6 +29,15 @@ export function titleMatches(wanted, found) {
   if (!a || !b) return false;
   if (a === b) return true;
   return Math.min(a.length, b.length) >= 6 && editDistance(a, b) <= 2;
+}
+
+/**
+ * The first author only, without nicknames in quotes or brackets. Searching with a whole cell like
+ * 'Maia Kobabe & Swati "Lucky" Srikumar' finds nothing on Open Library; 'Maia Kobabe' finds the book.
+ */
+export function firstAuthor(author) {
+  const first = String(author ?? '').split(/&|,|;|\band\b/i)[0];
+  return first.replace(/["“”][^"“”]*["“”]|\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 const lastNames = (author) => String(author ?? '')
@@ -84,7 +93,8 @@ export function coverLinkUrl(link) {
  * tried again later (RETRY_MS) instead of being remembered as "nothing found".
  */
 export async function lookupBook(book, { fetchJson, imageSize, googleBooks = { disabled: true }, now = Date.now }) {
-  const { title, author } = book;
+  const { title } = book;
+  const author = firstAuthor(book.author) || book.author;
   const r = {
     v: LOOKUP_VERSION, cover: '', coverSource: '', summary: '', summarySource: '',
     rating: null, pages: null, year: null, incomplete: false, at: now(),
@@ -133,11 +143,13 @@ export async function lookupBook(book, { fetchJson, imageSize, googleBooks = { d
       // Wikipedia is a backup; if it's unreachable, iTunes may still have the cover.
     }
   }
-  if (!r.cover) {
+  // Apple Books: a backup cover, and reader ratings when Open Library has too few.
+  if (!r.cover || r.rating === null) {
     try {
       const data = await fetchJson(SOURCES.itunes(title, author));
       const hits = (data?.results ?? []).filter((x) => titleMatches(title, x.trackName));
       const hit = hits.find((x) => authorMatches(author, x.artistName)) ?? hits[0];
+      if (r.rating === null && hit) r.rating = roundRating(hit.averageUserRating, hit.userRatingCount);
       if (hit?.artworkUrl100) await tryCover(hit.artworkUrl100.replace('100x100', '600x600'), 'iTunes');
     } catch {
       // Both backups failed. If Open Library worked, "no cover" is still a real answer.

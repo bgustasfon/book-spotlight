@@ -368,9 +368,9 @@
 .ob-text {
   position: absolute;
   left: 70px;
-  top: 96px;
-  right: 120px;
-  bottom: 70px;
+  top: 64px;
+  right: 48px;
+  bottom: 48px;
   display: flex;
   flex-direction: column;
   color: #2c2117;
@@ -381,13 +381,19 @@
   font: 700 calc(54px * var(--text-scale)) / 1.08 var(--font-display);
   letter-spacing: -0.01em;
   text-wrap: balance;
+  padding-right: 84px; /* clear of the X button */
 }
 
 .ob-author {
   margin: 14px 0 0;
   font: italic 400 calc(30px * var(--text-scale)) / 1.25 var(--font-display);
   color: #6b5440;
+  padding-right: 84px;
 }
+
+/* Stars and the page count / year share one line, leaving more room for the summary. */
+.ob-facts { display: flex; flex-wrap: wrap; align-items: center; column-gap: 32px; row-gap: 10px; margin-top: 20px; }
+.ob-facts .ob-stars, .ob-facts .ob-meta { margin-top: 0; }
 
 .ob-stars { position: relative; display: flex; align-items: center; margin-top: 22px; height: calc(34px * var(--text-scale)); }
 .ob-stars-track { position: relative; height: 100%; }
@@ -403,20 +409,12 @@
 .ob-summary {
   flex: 0 1 auto;
   min-height: 0;
-  margin-top: 30px;
-  padding-right: 16px;
-  overflow-y: auto;
-  touch-action: pan-y;
-  font: 400 calc(27px * var(--text-scale)) / 1.55 var(--font-display);
+  margin-top: 24px;
+  padding-right: 8px;
+  /* Never scrolls: openBook.js shrinks the text to fit instead (SPEC 8.8). */
+  overflow: hidden;
+  font: 400 calc(27px * var(--text-scale)) / 1.5 var(--font-display);
   color: #33271c;
-  max-width: 32em;
-}
-/* Long summaries scroll; a soft fade at the bottom shows there is more to read.
-   The extra padding lets the last line scroll clear of the fade. */
-.ob-summary.is-long {
-  padding-bottom: 56px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 72px), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 72px), transparent);
 }
 
 .ob-close {

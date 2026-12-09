@@ -2,7 +2,7 @@ import { group, test, assert, assertEqual, assertRejects } from './harness.js';
 import { TAB_GIDS } from '../js/config.js';
 import { parseCsv, columnLetter, cellRef } from '../js/csv.js';
 import {
-  parseBooks, mapHeaders, matchGenre, normaliseGenre, parseRating, matchStatus, GENRES,
+  parseBooks, mapHeaders, matchGenre, normaliseGenre, parseRating, matchStatus, GENRES, GENRE_ALIASES, editDistance,
 } from '../js/books.js';
 import {
   parseSettings, normaliseLabel, parseMonthDay, rangesOverlap, truncate, defaultSettings, resolveTabOrder,
@@ -92,13 +92,13 @@ group('Books rules (SPEC 4.1)', () => {
     assertEqual(issues.length, 0);
   });
   test('rule 3: a near miss is used and raises Spelling Error', () => {
-    const { books, issues } = parse(book('Pax', 'Sara Pennypacker', 'Real Lfe'));
-    assertEqual(books[0].genres, ['Real Life']);
-    assertEqual(ofType(issues, 'spellingError')[0].tokens, [{ token: 'Real Lfe', genre: 'Real Life' }]);
+    const { books, issues } = parse(book('Pax', 'Sara Pennypacker', 'Realistc Fction'));
+    assertEqual(books[0].genres, ['Realistic Fiction']);
+    assertEqual(ofType(issues, 'spellingError')[0].tokens, [{ token: 'Realistc Fction', genre: 'Realistic Fiction' }]);
   });
   test('rule 3: an unknown genre is dropped and raises Spelling Error', () => {
-    const { books, issues } = parse(book('X', 'Y', 'Real Life, Poetry'));
-    assertEqual(books[0].genres, ['Real Life']);
+    const { books, issues } = parse(book('X', 'Y', 'Realistic Fiction, Poetry'));
+    assertEqual(books[0].genres, ['Realistic Fiction']);
     assertEqual(ofType(issues, 'spellingError')[0].tokens, [{ token: 'Poetry', genre: null }]);
   });
   test('rule 3: fuzzy matching stops at 2 edits', () => {
@@ -106,13 +106,25 @@ group('Books rules (SPEC 4.1)', () => {
     assertEqual(matchGenre('Mystery'), null);
     assertEqual(normaliseGenre('Mystery & Thrillers'), 'mysterythrillers');
   });
+  test('rule 3: the old names Scary Stories, Real Life and True Stories still work, with no flag (Phase 9)', () => {
+    const { books, issues } = parse(book('X', 'Y', 'scary stories, Real Life, True Stories'));
+    assertEqual([books[0].genres, issues.length], [['Horror', 'Realistic Fiction', 'Non-Fiction'], 0]);
+  });
+  // Fuzzy matching allows 2 edits, so a genre typed correctly must never read as a typo of another.
+  // Closest pair: Horror and Humor (3 edits). A typo between them raises Spelling Error naming the guess.
+  test('rule 3: no genre name is a near miss of another', () => {
+    const names = [...GENRES, ...Object.keys(GENRE_ALIASES)].map(normaliseGenre);
+    for (let a = 0; a < names.length; a += 1) {
+      for (let b = a + 1; b < names.length; b += 1) assert(editDistance(names[a], names[b]) > 2, `${names[a]} / ${names[b]}`);
+    }
+  });
   test('rule 3: repeated genres are removed', () => {
     const { books, issues } = parse(book('X', 'Y', 'Sci-Fi, sci fi, Sci-Fi'));
     assertEqual([books[0].genres, issues.length], [['Sci-Fi'], 0]);
   });
   test('rule 4: more than 3 genres keeps the first 3 and raises Too Many Genres', () => {
-    const { books, issues } = parse(book('X', 'Y', 'Graphic Novels, Sci-Fi, Scary Stories, Adventure & Fantasy'));
-    assertEqual(books[0].genres, ['Graphic Novels', 'Sci-Fi', 'Scary Stories']);
+    const { books, issues } = parse(book('X', 'Y', 'Graphic Novels, Sci-Fi, Horror, Adventure & Fantasy'));
+    assertEqual(books[0].genres, ['Graphic Novels', 'Sci-Fi', 'Horror']);
     assertEqual(ofType(issues, 'tooManyGenres')[0].cells, ['C2']);
   });
   test('rule 5: no valid genre raises Missing Genre but keeps the book for the Spotlight page', () => {
@@ -165,8 +177,8 @@ group('Books demo data', () => {
     assertEqual(where('missingGenre'), ['C33', 'C34']);
     assertEqual(where('blankStatus'), ['D31']);
     assertEqual(where('duplicate'), ['2+30']);
-    // 33 data rows minus 1 blank row; then minus Hidden, missing author and the duplicate.
-    assertEqual([entries.length, books.length], [32, 29]);
+    // 41 data rows minus 1 blank row; then minus Hidden, missing author and the duplicate.
+    assertEqual([entries.length, books.length], [40, 37]);
   });
 });
 
@@ -239,13 +251,25 @@ group('Settings rules (SPEC 4.2)', () => {
   test('Tab Order: Tab 1 is always Spotlight and every genre appears exactly once', () => {
     const issues = [];
     const order = resolveTabOrder(
-      ['Mystery & Thrillers', 'Adventure & Fantasy', 'Sci-Fi', 'sci fi', 'Scary Stories', 'Real Life', '', 'Nonsense', 'Sports'],
-      ['F34', 'F35', 'F36', 'F37', 'F38', 'F39', 'F40', 'F41', 'F42'],
+      ['Mystery & Thrillers', 'Adventure & Fantasy', 'Sci-Fi', 'sci fi', 'Horror', 'Realistic Fiction', '', 'Nonsense', 'Sports',
+        'Manga', 'Humor', 'Romance', 'Dystopian', 'Supernatural', 'Non-Fiction'],
+      Array.from({ length: 15 }, (_, i) => `F${34 + i}`),
       issues,
     );
-    assertEqual(order, ['Spotlight', 'Adventure & Fantasy', 'Sci-Fi', 'Mystery & Thrillers', 'Scary Stories', 'Real Life', 'Graphic Novels', 'True Stories', 'Sports']);
+    assertEqual(order, ['Spotlight', 'Adventure & Fantasy', 'Sci-Fi', 'Mystery & Thrillers', 'Horror', 'Realistic Fiction',
+      'Graphic Novels', 'Historical Fiction', 'Sports', 'Manga', 'Humor', 'Romance', 'Dystopian', 'Supernatural', 'Non-Fiction']);
     assertEqual(issues.map((i) => [i.type, i.cells[0], i.tabNumber]), [['duplicateTab', 'F37', 4]]);
     assertEqual(new Set(order.slice(1)).size, GENRES.length);
+  });
+  test('Tab Order: an older sheet with only Tab 1 to 9 and the old genre names still lists all 14 genres', () => {
+    const issues = [];
+    const order = resolveTabOrder(
+      ['Spotlight', 'Sports', 'True Stories', 'Adventure & Fantasy', 'Sci-Fi', 'Mystery & Thrillers', 'Scary Stories', 'Real Life', 'Graphic Novels'],
+      [], issues,
+    );
+    assertEqual(order, ['Spotlight', 'Sports', 'Non-Fiction', 'Adventure & Fantasy', 'Sci-Fi', 'Mystery & Thrillers', 'Horror',
+      'Realistic Fiction', 'Graphic Novels', 'Romance', 'Historical Fiction', 'Humor', 'Manga', 'Dystopian', 'Supernatural']);
+    assertEqual(issues.length, 0);
   });
   test('Theme Calendar dates read "Mon D", full names, missing spaces and date cells', () => {
     assertEqual(parseMonthDay('Aug 1'), { month: 8, day: 1 });

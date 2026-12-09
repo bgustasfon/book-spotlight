@@ -84,7 +84,9 @@ function buildPanel(book, recs = [], onPick = () => {}) {
   author.className = 'ob-author';
   author.textContent = STRINGS.openBook.by(book.author);
   text.append(title, author);
-  if (book.rating) text.append(stars(book.rating));
+  const facts = document.createElement('div');
+  facts.className = 'ob-facts';
+  if (book.rating) facts.append(stars(book.rating));
   const meta = [book.pages && STRINGS.openBook.pages(book.pages), book.year && STRINGS.openBook.published(book.year)].filter(Boolean);
   if (meta.length) {
     const m = document.createElement('p');
@@ -94,8 +96,9 @@ function buildPanel(book, recs = [], onPick = () => {}) {
       span.textContent = item;
       m.append(span);
     }
-    text.append(m);
+    facts.append(m);
   }
+  if (facts.childElementCount) text.append(facts);
   if (book.summary) {
     const summary = document.createElement('div');
     summary.className = 'ob-summary';
@@ -132,7 +135,7 @@ export function createBookView({
     const { panel, board, hinge, text } = buildBook(book);
     backdrop.addEventListener('click', () => closeBook());
     stage.append(backdrop, panel, board);
-    markLong(panel);
+    fitText(panel);
     current = { book, backdrop, panel, board, hinge, text };
     getSlotEl(book.key)?.classList.add('is-lifted');
     onChange(true);
@@ -214,18 +217,47 @@ export function createBookView({
     return { panel, board, hinge, text: panel.querySelector('.ob-text') };
   }
 
-  // The summary comes first: if the "try..." strip would leave it fewer than 4 lines
-  // (long titles at Extra Large text), the strip is left out.
-  const MIN_SUMMARY_LINES = 4;
-  function markLong(panel) {
+  // No scrolling (SPEC 8.8, Brad 2026-12-09): the whole summary must fit the page. The summary comes first,
+  // so the "try..." strip makes way before the summary text shrinks too far. Text shrinks one pixel at a
+  // time, never below 75% of the Text Size setting; a summary still too long after that ends with "...".
+  const SHRINK_WITH_RECS = 0.88;
+  const SHRINK_FLOOR = 0.75;
+  function fitText(panel) {
     const summary = panel.querySelector('.ob-summary');
+    if (!summary) return;
+    summary.style.fontSize = '';
+    const base = parseFloat(getComputedStyle(summary).fontSize) || 27;
+    const fits = () => summary.scrollHeight <= summary.clientHeight + 1;
+    const shrinkTo = (floor) => {
+      let size = parseFloat(summary.style.fontSize) || base;
+      while (!fits() && size > base * floor) {
+        size -= 1;
+        summary.style.fontSize = `${size}px`;
+      }
+      return fits();
+    };
+    if (shrinkTo(SHRINK_WITH_RECS)) return;
     const recs = panel.querySelector('.ob-recs');
-    if (summary && recs) {
-      const line = parseFloat(getComputedStyle(summary).lineHeight) || 40;
-      const fullHeight = Math.min(summary.scrollHeight, line * MIN_SUMMARY_LINES);
-      if (summary.clientHeight + 2 < fullHeight) recs.remove();
+    if (recs) {
+      recs.remove();
+      summary.style.fontSize = '';
+      if (shrinkTo(SHRINK_WITH_RECS)) return;
     }
-    if (summary && summary.scrollHeight > summary.clientHeight + 2) summary.classList.add('is-long');
+    if (shrinkTo(SHRINK_FLOOR)) return;
+    clampWords(summary);
+  }
+
+  // Trims whole words until the text fits, then adds "...".
+  function clampWords(summary) {
+    const words = summary.textContent.split(/\s+/);
+    let lo = 1;
+    let hi = words.length;
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      summary.textContent = `${words.slice(0, mid).join(' ')}...`;
+      if (summary.scrollHeight <= summary.clientHeight + 1) lo = mid; else hi = mid - 1;
+    }
+    summary.textContent = `${words.slice(0, lo).join(' ').replace(/[,;:.!?]+$/, '')}...`;
   }
 
   // A recommendation was tapped: the new book replaces the open one in place (8.9).
@@ -235,7 +267,7 @@ export function createBookView({
     const { panel, board, hinge, text } = buildBook(book);
     old.panel.after(panel);
     old.board.after(board);
-    markLong(panel);
+    fitText(panel);
     getSlotEl(old.book.key)?.classList.remove('is-lifted');
     getSlotEl(book.key)?.classList.add('is-lifted');
     current = { ...old, book, panel, board, hinge, text };

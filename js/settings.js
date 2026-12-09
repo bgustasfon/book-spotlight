@@ -2,7 +2,7 @@
 // Pure functions: rows in, settings, cell references, themes and issues out.
 
 import { cellRef } from './csv.js';
-import { GENRES, normaliseGenre } from './books.js';
+import { GENRES, genreFromName } from './books.js';
 
 export const THEMES = [
   { name: 'Back to School', type: 'Season' },
@@ -22,6 +22,8 @@ export const THEMES = [
 const THEME_NAMES = THEMES.map((t) => t.name);
 
 const DEFAULT_TABS = ['Spotlight', ...GENRES];
+// Tab 1 (Spotlight) plus one Tab row per genre: Tab 1 to 15 since Phase 9.
+const TAB_NUMBERS = DEFAULT_TABS.map((_, i) => i + 1);
 
 // label (normalised) -> definition. Order matches SPEC 3.3.
 const DEFS = [
@@ -49,7 +51,7 @@ const DEFS = [
   ['surprise pick changes every', 'surpriseEveryMin', { type: 'int', def: 60, min: 10, max: 240 }],
   ['surprise pick chance', 'surpriseChance', { type: 'int', def: 100, min: 0, max: 100, percent: true }],
   ['surprise pick animations', 'surpriseAnimations', { type: 'bool', def: true }],
-  ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => [`tab ${n}`, `tab${n}`, { type: 'tab' }]),
+  ...TAB_NUMBERS.map((n) => [`tab ${n}`, `tab${n}`, { type: 'tab' }]),
 ].map(([label, key, def]) => ({ label, key, ...def }));
 
 const BY_LABEL = new Map(DEFS.map((d) => [d.label, d]));
@@ -184,14 +186,15 @@ function readValue(def, raw, cell, issues) {
   }
 }
 
-// Tab 1 is always Spotlight; every genre appears exactly once in Tabs 2 to 9 (SPEC 4.2).
+// Tab 1 is always Spotlight; every genre appears exactly once in Tabs 2 to 15 (SPEC 4.2).
+// Blank or unknown slots take the next unused genre in default order. Older sheets with only
+// Tab 1 to 9 still list every genre: the genres they leave out follow in default order.
 export function resolveTabOrder(tabValues, tabCells, issues) {
   const order = ['Spotlight'];
   const used = new Set();
   const slots = [];
-  for (let i = 1; i < 9; i += 1) {
-    const n = normaliseGenre(tabValues[i]);
-    const genre = n ? GENRES.find((g) => normaliseGenre(g) === n) : null;
+  for (let i = 1; i < DEFAULT_TABS.length; i += 1) {
+    const genre = genreFromName(tabValues[i]);
     if (genre && used.has(genre)) {
       issues.push({ type: 'duplicateTab', tab: 'Settings', cells: [tabCells[i]].filter(Boolean), tabNumber: i + 1, genre });
       slots.push(null);
@@ -292,8 +295,8 @@ export function parseSettings(rows) {
     issues.push({ type: 'missingPasscode', tab: 'Settings', cells: [cells.passcode ?? cells.passcodeLock].filter(Boolean) });
   }
 
-  const tabValues = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => found[`tab${n}`] ?? '');
-  const tabCells = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => cells[`tab${n}`]);
+  const tabValues = TAB_NUMBERS.map((n) => found[`tab${n}`] ?? '');
+  const tabCells = TAB_NUMBERS.map((n) => cells[`tab${n}`]);
   settings.tabOrder = resolveTabOrder(tabValues, tabCells, issues);
 
   const themes = parseThemeCalendar(rows, issues);

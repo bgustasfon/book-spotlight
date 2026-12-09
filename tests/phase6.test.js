@@ -72,8 +72,8 @@ group('Phase 6: theme resolution (9.2)', () => {
 });
 
 group('Phase 6: scenes registry (9.4)', () => {
-  test('all 22 scene ids, each with a palette', () => {
-    assertEqual(SCENES.length, 22);
+  test('all 28 scene ids, each with a palette', () => {
+    assertEqual(SCENES.length, 28);
     const ids = SCENES.map((s) => s.id);
     for (const id of ['no-theme', 'room-scary-stories', 'season-st-patricks-day', 'season-valentines-day', 'season-presidents-day', 'season-lunar-new-year']) {
       assert(ids.includes(id), id);
@@ -85,7 +85,9 @@ group('Phase 6: scenes registry (9.4)', () => {
     assertEqual(seasons.length, 13);
     assert(seasons.every((s) => s.touches.length === 3));
     // Phase 8 draws seasons a batch at a time; the drawn ones are checked in phase8.test.js.
-    assert(SCENES.filter((s) => s.kind !== 'season').every((s) => s.drawn));
+    // Phase 9's six new rooms are drawn two at a time; the rest are checked in phase9.test.js.
+    const NEW_ROOMS = ['room-romance', 'room-historical-fiction', 'room-humor', 'room-manga', 'room-dystopian', 'room-supernatural'];
+    assert(SCENES.filter((s) => s.kind !== 'season' && !NEW_ROOMS.includes(s.id)).every((s) => s.drawn));
   });
   test('Spotlight shows a season only once it has art (9.1)', () => {
     assertEqual(sceneForTab('Spotlight', { theme: 'Christmas' }).id, 'no-theme');
