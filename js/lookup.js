@@ -9,7 +9,7 @@ import { cleanSummary, trimPromo } from './summaries.js';
 import { LOOKUP_SOURCES } from './settings.js';
 
 // Bump when the shape of a result changes, so old cached results are looked up again.
-export const LOOKUP_VERSION = 3;
+export const LOOKUP_VERSION = 4;
 export const MAX_AT_ONCE = 3;
 export const PACE_MS = 400; // gap between lookup starts, so a first sync doesn't hammer the APIs
 export const RETRY_MS = 30 * 60 * 1000; // a lookup that couldn't reach a source tries again after this

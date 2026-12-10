@@ -15,27 +15,50 @@ const CAREFUL_RE = new RegExp(`\\b(${CAREFUL_WORDS.join('|')})\\b`, 'i');
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" };
 
-// Publisher descriptions (Apple Books especially) open with sales lines: "An instant New York
-// Times bestseller!", quoted blurbs, "This edition features sprayed edges". Students want the story.
+// Publisher descriptions (Apple Books especially) wrap the story in sales text. Before it: "An
+// instant New York Times bestseller!", quoted blurbs, "This edition features sprayed edges". After
+// it: "Perfect for readers who love:", award lists, more praise, "Check out more titles in the
+// series", a note about the publisher. Students want the story, so trimPromo keeps only that.
+
+// A sales paragraph: skipped wherever it is, and the story carries on after it.
 const HYPE_RE = /best-?sell|award finalist|finalist!|edition features|supplies last|beautifully designed|starred review|praise for|^\s*["“][^"”]{1,200}["”]\s*[—–-]/i;
+// The end of the story: this paragraph and everything after it is cut.
+const STOP_RE = new RegExp([
+  '^(?:perfect|great|ideal|recommended) for (?:readers|fans|kids|anyone)',
+  '^(?:for )?(?:readers|fans) who (?:love|loved|enjoy|enjoyed)',
+  'check out (?:more|the other|all|the rest)',
+  '(?:more|other) (?:titles|books|adventures) in the',
+  'also available|don[’\']t miss|look for (?:more|the next|book)',
+  'is the premier|is an imprint|imprint of',
+  '^(?:an? |the )[^.!?]{0,70}(?:selection|pick|honor book|award winner|winner|best book)s?!',
+  '^praise for',
+].join('|'), 'i');
+// A sentence about the author's awards rather than the book: "Printz Award Honoree Rex Ogle explores..."
+const CREDIT_RE = /award-winning|acclaimed|best-?selling|honoree|medalist|award winner|award honor|finalist/i;
 const PARAGRAPH_RE = /(?:<br\s*\/?>\s*(?:<\/?(?:b|i|em|strong)>\s*)*){2,}|<\/?p[^>]*>|\n\s*\n/i;
-const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const SENTENCE_RE = /(?<=[.!?…])\s+(?=["“‘(]?[A-Z])/;
+const plain = (html) => html.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
 /**
- * Drops sales paragraphs, "For fans of..." lines and a leading "From the award-winning author X
- * comes..." clause, keeping the story. Never returns less than the first real paragraph.
+ * Keeps the story part of a publisher description and cuts the sales text around it (see above).
+ * Also drops "For fans of..." lines, a leading "From the award-winning author X comes" clause and
+ * sentences about the author's awards. Never returns less than the first story paragraph.
  * raw: a string, or Open Library's { type, value } object. Run before cleanSummary.
  */
 export function trimPromo(raw) {
-  let t = typeof raw === 'object' && raw !== null ? raw.value : raw;
-  t = String(t ?? '');
-  const paras = t.split(PARAGRAPH_RE).filter((p) => p && plain(p));
-  const story = paras.filter((p) => !HYPE_RE.test(plain(p)));
+  const t = String((typeof raw === 'object' && raw !== null ? raw.value : raw) ?? '');
+  const paras = t.split(PARAGRAPH_RE).map((p) => (p ? plain(p) : '')).filter(Boolean);
+  const story = [];
+  for (const p of paras) {
+    if (story.length && STOP_RE.test(p)) break;
+    if (!HYPE_RE.test(p) && !STOP_RE.test(p)) story.push(p);
+  }
   if (!story.length) return t;
-  let out = story.join('\n\n').replace(/\s*For fans of [^.!?]*[.!?]/gi, '');
-  out = out.replace(/^(\s*(?:<[^>]+>\s*)*)From\b[^<]{0,120}?\b(?:author|illustrator|creator)s?\b[^<]{0,80}?(?:,\s+|\s+comes\s+)([a-z])/i,
-    (m, tags, first) => tags + first.toUpperCase());
-  return out;
+  story[0] = story[0].replace(/^From\b.{0,120}?\b(?:author|illustrator|creator)s?\b.{0,80}?(?:,\s+|\s+comes\s+)([a-z])/i,
+    (m, first) => first.toUpperCase());
+  const kept = story.map((p) => p.replace(/\s*For fans of [^.!?]*[.!?]/gi, '')
+    .split(SENTENCE_RE).filter((sentence) => !CREDIT_RE.test(sentence)).join(' ').trim()).filter(Boolean);
+  return (kept.length ? kept : story).join('\n\n');
 }
 
 /**

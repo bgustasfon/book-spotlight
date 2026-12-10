@@ -175,6 +175,18 @@ group('Phase 9.7: newer titles (the librarian\'s list)', () => {
     assertEqual(clean('From highly acclaimed, award-winning author Candace Fleming comes a thrilling look at Attu Island.'), 'A thrilling look at Attu Island.');
     assertEqual(clean('From award-winning author Rex Ogle, a mixed-format novel about three boys.'), 'A mixed-format novel about three boys.');
   });
+  test('the description stops where the story ends', () => {
+    const shookTail = 'Shake will have to find a way back onto the court.<br /><br /><b>Perfect for readers who love:</b><br /><b>● Sports Stories</b><br /><br />A Read Across America selection!<br /><br />"Witty and poignant." —Elizabeth Acevedo';
+    assertEqual(clean(shookTail), 'Shake will have to find a way back onto the court.');
+    const series = 'The Space Race was already well underway by 1969.<br /><br /><b>Ready to bust new myths? Check out more titles in the History Smashers series: The Titanic</b>';
+    assertEqual(clean(series), 'The Space Race was already well underway by 1969.');
+    const imprint = 'Neither side is ready for the fight.<br /><br />Scholastic Focus is the premier home of narrative nonfiction for young readers.';
+    assertEqual(clean(imprint), 'Neither side is ready for the fight.');
+  });
+  test('sentences about the author\'s awards are dropped, the rest of the paragraph stays', () => {
+    assertEqual(clean('Three boys skip school. Absent tells their stories in three voices. Printz Award Honoree Rex Ogle explores absenteeism in a compelling novel.'),
+      'Three boys skip school. Absent tells their stories in three voices.');
+  });
   test('ordinary summaries are left alone', () => {
     assertEqual(clean('Brian survives alone in the wilderness.'), 'Brian survives alone in the wilderness.');
     assertEqual(clean('Bestselling author? No. Just a story.'), 'Bestselling author? No. Just a story.', 'if every paragraph looks like sales text, keep it all');
