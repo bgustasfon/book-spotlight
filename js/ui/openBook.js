@@ -99,6 +99,22 @@ function buildPanel(book, recs = [], onPick = () => {}) {
     facts.append(m);
   }
   if (facts.childElementCount) text.append(facts);
+  // Teacher Picks (Phase 10): who recommended it, and their note in their own words.
+  if (book.teacherPick) {
+    const card = document.createElement('div');
+    card.className = 'ob-pick';
+    const who = document.createElement('p');
+    who.className = 'ob-pick-who';
+    who.textContent = STRINGS.openBook.teacherPick(book.teacherPick);
+    card.append(who);
+    if (book.teacherNote) {
+      const note = document.createElement('p');
+      note.className = 'ob-pick-note';
+      note.textContent = book.teacherNote;
+      card.append(note);
+    }
+    text.append(card);
+  }
   if (book.summary) {
     const summary = document.createElement('div');
     summary.className = 'ob-summary';

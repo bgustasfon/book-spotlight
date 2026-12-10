@@ -1,7 +1,7 @@
 // Which books go in which slot (SPEC 8.1 to 8.3, 8.10 sayings). Pure functions only.
 // Phase 2 picks at random; Phase 5 swaps in fairness weighting, surprise picks and refresh.
 
-import { GENRES } from './books.js';
+import { GENRES, TEACHER_PICKS } from './books.js';
 
 export const SLOT_COUNT = 9;
 export const SPOTLIGHT = 'Spotlight';
@@ -20,12 +20,13 @@ export function seededRandom(seed = 1) {
 
 /**
  * books: the visible books only (catalog.js applies the summary rule, SPEC 4.3).
- * Returns { S, O, G } where G maps each genre to its books (S and O).
+ * Returns { S, O, G } where G maps each genre, and Teacher Picks, to its books (S and O).
  */
 export function buildPools(books) {
   const S = books.filter((b) => b.status === 'Spotlight + Shelf');
   const O = books.filter((b) => b.status === 'Shelf Only');
   const G = new Map(GENRES.map((g) => [g, books.filter((b) => b.status !== 'Hidden' && b.genres.includes(g))]));
+  G.set(TEACHER_PICKS, books.filter((b) => b.status !== 'Hidden' && b.teacherPick));
   return { S, O, G };
 }
 
@@ -34,7 +35,7 @@ export function candidatesFor(shelf, pools) {
   return shelf === SPOTLIGHT ? pools.S : (pools.G.get(shelf) ?? []);
 }
 
-// Bottom bar order (7.3): Spotlight, then genres in Tab Order that have a visible book.
+// Bottom bar order (7.3): Spotlight, then genres (and Teacher Picks) in Tab Order that have a visible book.
 export function visibleTabs(tabOrder, pools) {
   return [SPOTLIGHT, ...tabOrder.filter((t) => t !== SPOTLIGHT && (pools.G.get(t)?.length ?? 0) > 0)];
 }

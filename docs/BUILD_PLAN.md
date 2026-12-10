@@ -201,6 +201,23 @@ Section numbers refer to `docs/SPEC.md`.
 
 ---
 
+## Phase 10: Teacher Picks
+
+**Goal:** teachers recommend books in the sheet, students find them on their own tab with a note.
+
+- [x] Two optional Books columns: Teacher Pick (a name) and Why I Recommend It (a note). Older sheets without them keep working (2026-12-10).
+- [x] A Teacher Picks tab on the bottom bar, after Spotlight by default, with an apple bookmark and the Spotlight scene. It only shows when a book is picked. Tab 1 to 16 in Settings.
+- [x] A "Recommended by" card on the open book, on every tab, with the teacher's note.
+- [x] A Check Teacher Note card for notes that are too long or have a web address or a word to check. Notes skip approval.
+- [x] Demo picks, tests, the master sheet (columns, notes, Tab 16, How To), SPEC, README and the manual.
+
+**Done when**
+
+- [x] `tests.html` passes, and the demo's Teacher Picks tab and card look right at 1920 x 1080.
+- [ ] Teachers add their first picks in the real sheet (Brad).
+
+---
+
 ## Phase 8: Seasonal scenes (after launch)
 
 **Goal:** the 13 seasonal Spotlight pages and the genre room touches.

@@ -21,6 +21,12 @@ export const GENRES = [
   'Non-Fiction',
 ];
 
+// Teacher Picks (Phase 10): not a genre. A book is on it when the Teacher Pick column has a name.
+// It has a tab of its own, which sits in Settings' Tab rows like a genre.
+export const TEACHER_PICKS = 'Teacher Picks';
+const TEACHER_PICKS_NAMES = ['teacher picks', 'teacher pick', 'teacher recommendations', 'teacher recommendation'];
+export const isTeacherPicksName = (text) => TEACHER_PICKS_NAMES.includes(String(text ?? '').trim().toLowerCase());
+
 // The first eight genres had three different names. Sheets that still use them keep working,
 // with no flag: the old name simply means the new genre.
 export const GENRE_ALIASES = {
@@ -40,6 +46,8 @@ const HEADER_KEYS = {
   'cover link': 'coverLink',
   summary: 'summary',
   'star rating': 'rating',
+  'teacher pick': 'teacherPick',
+  'why i recommend it': 'teacherNote',
 };
 export const BOOK_FIELDS = Object.values(HEADER_KEYS);
 
@@ -169,6 +177,9 @@ export function parseBooks(rows) {
       coverLink: raw.coverLink,
       summary: raw.summary,
       rating: parseRating(raw.rating),
+      // Typed by a teacher, so shown as written with no approval step. A note with no name is ignored.
+      teacherPick: raw.teacherPick,
+      teacherNote: raw.teacherPick ? raw.teacherNote : '',
       key: bookKey(raw.title, raw.author),
       state: 'ok',
       raw,

@@ -54,6 +54,7 @@ export const STRINGS = {
       noCoverFound: 'No Cover Found',
       summaryNeedsApproval: 'Summary Needs Approval',
       summaryRejected: 'Summary Rejected',
+      checkTeacherNote: 'Check Teacher Note',
     },
     middle: {
       missingTitleAuthor: 'Fill in both Title and Author.',
@@ -79,6 +80,9 @@ export const STRINGS = {
           : 'Approve them in Summaries to Review, or type your own summaries in the sheet.';
       },
       summaryRejected: 'Type a new summary in the Summary column.',
+      checkTeacherNote: ({ why }) => (why === 'long'
+        ? 'Shorten it to one or two sentences so it fits on the open book.'
+        : 'Read it, then change it if a student should not see it.'),
     },
     top: {
       missingTitleAuthor: ({ title, author, row }) => {
@@ -124,6 +128,9 @@ export const STRINGS = {
         return count === 1 ? '1 summary needs approval.' : `${count} summaries need approval.`;
       },
       summaryRejected: ({ title }) => `The summary for "${title}" was turned down, so it is off the shelves.`,
+      checkTeacherNote: ({ title, why }) => (why === 'long'
+        ? `The teacher note for "${title}" is too long to fit.`
+        : `The teacher note for "${title}" has a web address or a word to check. Students can see it now.`),
     },
     where: {
       cell: (cells, tab) => (cells.length === 1
@@ -164,6 +171,7 @@ export const STRINGS = {
     pages: (n) => `${n} pages`,
     published: (year) => `Published ${year}`,
     recommendations: 'If you like this, try...',
+    teacherPick: (name) => `Recommended by ${name}`,
   },
 
   // Teacher panel (SPEC 11). Adult-facing: plain and specific, and says where to fix things.

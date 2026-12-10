@@ -256,18 +256,18 @@ group('Settings rules (SPEC 4.2)', () => {
       Array.from({ length: 15 }, (_, i) => `F${34 + i}`),
       issues,
     );
-    assertEqual(order, ['Spotlight', 'Adventure & Fantasy', 'Sci-Fi', 'Mystery & Thrillers', 'Horror', 'Realistic Fiction',
+    assertEqual(order, ['Spotlight', 'Teacher Picks', 'Adventure & Fantasy', 'Sci-Fi', 'Mystery & Thrillers', 'Horror', 'Realistic Fiction',
       'Graphic Novels', 'Historical Fiction', 'Sports', 'Manga', 'Humor', 'Romance', 'Dystopian', 'Supernatural', 'Non-Fiction']);
     assertEqual(issues.map((i) => [i.type, i.cells[0], i.tabNumber]), [['duplicateTab', 'F37', 4]]);
-    assertEqual(new Set(order.slice(1)).size, GENRES.length);
+    assertEqual(new Set(order.slice(1)).size, GENRES.length + 1, 'every genre plus Teacher Picks');
   });
-  test('Tab Order: an older sheet with only Tab 1 to 9 and the old genre names still lists all 14 genres', () => {
+  test('Tab Order: an older sheet with only Tab 1 to 9 and the old genre names still lists all 14 genres, with Teacher Picks after Spotlight', () => {
     const issues = [];
     const order = resolveTabOrder(
       ['Spotlight', 'Sports', 'True Stories', 'Adventure & Fantasy', 'Sci-Fi', 'Mystery & Thrillers', 'Scary Stories', 'Real Life', 'Graphic Novels'],
       [], issues,
     );
-    assertEqual(order, ['Spotlight', 'Sports', 'Non-Fiction', 'Adventure & Fantasy', 'Sci-Fi', 'Mystery & Thrillers', 'Horror',
+    assertEqual(order, ['Spotlight', 'Teacher Picks', 'Sports', 'Non-Fiction', 'Adventure & Fantasy', 'Sci-Fi', 'Mystery & Thrillers', 'Horror',
       'Realistic Fiction', 'Graphic Novels', 'Romance', 'Historical Fiction', 'Humor', 'Manga', 'Dystopian', 'Supernatural']);
     assertEqual(issues.length, 0);
   });
@@ -302,7 +302,8 @@ group('Settings rules (SPEC 4.2)', () => {
     assertEqual(where('themeOverlap'), ['20+21']);
     assertEqual(where('themeOff'), ['F19']);
     assertEqual(where('duplicateTab'), ['F36']);
-    assertEqual(settings.tabOrder[6], 'Graphic Novels', 'blank Tab 7 filled');
+    // This older sheet doesn't name Teacher Picks, so it sits after Spotlight and Tab 7's genre is 8th.
+    assertEqual(settings.tabOrder[7], 'Graphic Novels', 'blank Tab 7 filled');
     assertEqual(themes.find((t) => t.name === "Valentine's Day").start, { month: 2, day: 10 });
     assert(!themes.find((t) => t.name === 'Lunar New Year').valid, 'Lunar New Year skipped');
   });
@@ -337,8 +338,8 @@ group('Flag cards (SPEC 10)', () => {
   test('the demo data raises every sheet-based flag type, each with a cell reference', async () => {
     const data = readSheet(parseCsv(await text('./demo/books.csv')), parseCsv(await text('./demo/settings-flags.csv')));
     const types = new Set(data.cards.map((c) => c.type));
-    // Cover and summary flags come from lookups (Phase 3), not the sheet alone.
-    const lookupFlags = ['noCoverFound', 'summaryNeedsApproval', 'summaryRejected'];
+    // Cover, summary and teacher note flags come from the catalog (Phase 3, 10), not the sheet alone.
+    const lookupFlags = ['noCoverFound', 'summaryNeedsApproval', 'summaryRejected', 'checkTeacherNote'];
     for (const type of Object.keys(STRINGS.flags.names).filter((t) => !lookupFlags.includes(t))) assert(types.has(type), `missing ${type}`);
     for (const c of data.cards) assert(/^Fix this in (cell|cells|rows) /.test(c.bottom), `bad bottom on ${c.id}`);
   });

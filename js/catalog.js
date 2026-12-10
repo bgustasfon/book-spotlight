@@ -1,7 +1,7 @@
 // Joins the sheet's books with lookups and approvals: what students may see, what each book
 // shows, and the cover and summary cards (SPEC 4.3, 6.2, 6.4, 10). Pure, for tests.
 
-import { summaryState, summaryVisible } from './summaries.js';
+import { summaryState, summaryVisible, needsCareful } from './summaries.js';
 import { coverLinkUrl } from './lookup.js';
 
 // Find Ratings (Phase 9.7): Common Sense Media has no data feed and its terms forbid copying
@@ -10,9 +10,12 @@ import { coverLinkUrl } from './lookup.js';
 export const RATING_SITE = 'commonsensemedia.org';
 export const ratingSearchUrl = (title) => `https://www.${RATING_SITE}/search/${encodeURIComponent(String(title).trim())}`;
 
+// A teacher note longer than this may not fit the open book's card (about three lines).
+export const TEACHER_NOTE_MAX = 220;
+
 // Books worth looking up: ones that could reach a shelf if their summary were approved.
 export const isCandidate = (book) => book.state === 'ok' && book.status !== 'Hidden'
-  && (book.genres.length > 0 || book.status === 'Spotlight + Shelf');
+  && (book.genres.length > 0 || book.status === 'Spotlight + Shelf' || Boolean(book.teacherPick));
 
 /**
  * books: parseBooks().books. getInfo(key): lookup result or undefined.
@@ -51,6 +54,13 @@ export function buildCatalog(books, { getInfo, linkStatus = () => undefined, sto
       cover = info.cover;
     } else if (info && !info.incomplete) {
       issues.push({ type: 'noCoverFound', why: 'notFound', tab: 'Books', cells: [book.cells?.coverLink].filter(Boolean), row: book.row, title: book.title });
+    }
+
+    // Teacher notes skip approval, but one with a web address, a word to check or too many words
+    // to fit is pointed out (Phase 10). The book stays on the shelves.
+    if (book.teacherNote && (needsCareful(book.teacherNote) || book.teacherNote.length > TEACHER_NOTE_MAX)) {
+      issues.push({ type: 'checkTeacherNote', tab: 'Books', cells: [book.cells?.teacherNote].filter(Boolean), row: book.row, title: book.title,
+        why: book.teacherNote.length > TEACHER_NOTE_MAX ? 'long' : 'careful' });
     }
 
     if (sum.state === 'pending') {

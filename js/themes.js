@@ -2,6 +2,7 @@
 // Art pieces are loaded by js/ui/scene.js; this file only says what each scene is made of.
 
 import { SPOTLIGHT } from './shelf.js';
+import { TEACHER_PICKS } from './books.js';
 import { dayOfYear, rangeDays } from './settings.js';
 import { COLUMNS_X, BOOK, SURFACE, ROW_BOTTOMS_Y } from './config.js';
 
@@ -21,6 +22,7 @@ const MOTIF = {
   smile: 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM8 13.5c1 2 2.4 3 4 3s3-1 4-3M9 9.5v1M15 9.5v1',
   blossom: blossomPath(),
   ruins: 'M3.5 20.5h17M5 20.5V11h4v9.5M9 20.5V7l2.5-1.5 1.5 2.5-1 1.5 1 1.5V20.5M14 20.5v-7l2-1 1 1.5 1.5-.5v7M6.5 13.5v1M6.5 16.5v1',
+  apple: 'M12 7.6c-1.5-1.2-3.6-1.6-5.2-.6C4.5 8.4 4.3 12 5.6 15c1.2 2.9 3.4 5.4 5.2 4.8.5-.2.8-.3 1.2-.3s.7.1 1.2.3c1.8.6 4-1.9 5.2-4.8 1.3-3 1.1-6.6-1.2-8.1-1.6-1-3.7-.6-5.2.6zM12 7.6c0-1.6.5-3 1.6-4.1M13.2 5.2c1.1-1.4 2.9-1.8 4.4-1.3-.6 1.5-2.4 2.3-4.4 1.3',
   moon: 'M14.5 4a8 8 0 1 0 5.5 13 6.5 6.5 0 0 1-5.5-13zM6 3.5v4M4 5.5h4M18 9v2.5M16.75 10.25h2.5',
 };
 
@@ -203,6 +205,8 @@ export const NO_THEME = BY_ID.get('no-theme');
  * preview: a scene id from ?scene=, shown on every page.
  */
 export function sceneForTab(tab, { theme = null, seasonHasArt = () => false, preview = null } = {}) {
+  // Teacher Picks has no room of its own: it uses the Spotlight page's scene with an apple bookmark.
+  if (tab === TEACHER_PICKS) return { ...sceneForTab(SPOTLIGHT, { theme, seasonHasArt, preview }), motif: 'apple' };
   if (preview && BY_ID.has(preview)) return BY_ID.get(preview);
   if (tab !== SPOTLIGHT && BY_TAB.has(tab)) return BY_TAB.get(tab);
   const season = theme && BY_THEME.get(theme);

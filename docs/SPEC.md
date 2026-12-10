@@ -68,6 +68,8 @@ Row 1 is the header row. Match columns by the header text **before the first ope
 | `Cover Link (auto-fills if left blank)` | `coverLink` | No | Any image URL, or a Google Drive share link |
 | `Summary (auto-fills if left blank)` | `summary` | No | Typed text counts as approved |
 | `Star Rating (auto-fills if left blank)` | `rating` | No | Number from 1 to 5, decimals allowed |
+| `Teacher Pick (optional)` | `teacherPick` | No | A teacher's name (Phase 10). Puts the book on the Teacher Picks tab |
+| `Why I Recommend It (optional)` | `teacherNote` | No | The teacher's note, shown as typed with no approval. Ignored when Teacher Pick is blank |
 
 Rows go down to row 1000. Track each book's **sheet row number** (header is row 1) and the **column letter** of each field, for flag cell references.
 
@@ -109,7 +111,7 @@ The Settings tab is a visual card layout. Some labels include a grey default hin
 | surprise pick animations | `surpriseAnimations` | bool | `TRUE` | TRUE or FALSE |
 | source 1 ... source 5 | `sources` | list | `Open Library`, `Wikipedia`, `Apple Books`, `Google Books`, blank | Dropdowns; see 6.1 |
 | google books key | `googleBooksKey` | text | blank | Optional. A browser key limited to the kiosk's address (6.1) |
-| tab 1 ... tab 15 | `tabOrder[0..14]` | text | Tab 1 = `Spotlight`, Tabs 2 to 15 = the genres in the order listed in 3.2 | Tab 1 is always Spotlight regardless of value. A sheet with only Tab 1 to 9 still works: genres it leaves out follow in default order. |
+| tab 1 ... tab 16 | `tabOrder[0..15]` | text | Tab 1 = `Spotlight`, Tab 2 = `Teacher Picks`, Tabs 3 to 16 = the genres in the order listed in 3.2 | Tab 1 is always Spotlight regardless of value. A sheet with only Tab 1 to 9 or 1 to 15 still works: genres it leaves out follow in default order, and Teacher Picks goes right after Spotlight when no row names it. |
 
 **Theme Calendar block:** find the cell whose text is `Theme` with `On`, `Start`, `End` in the three cells to its right. Each following row, until the Theme cell is blank, is one theme: name, On (`TRUE`/`FALSE`), Start and End written like `Aug 1` (month abbreviation, day, no year).
 
@@ -160,7 +162,7 @@ Apply in this order. Each rule that fires raises the flag named in brackets (sec
 - **Numbers outside their limit** [Out of Range]: too high uses the maximum, too low uses the minimum. Non-numbers use the default and also raise [Out of Range].
 - **Text too long** [Too Long]: Banner Title over 20 characters, or a saying over 25. Shorten to fit with an ellipsis.
 - **Passcode:** if Passcode Lock is TRUE and the passcode is not exactly 4 digits [Missing Passcode], the panel opens without a passcode.
-- **Tab Order:** Tab 1 is always Spotlight. For Tabs 2 to 15, if a genre repeats [Duplicate Tab], the repeat slot gets an unused genre (in the default order). Blank or invalid slots also get unused genres. Every genre appears exactly once.
+- **Tab Order:** Tab 1 is always Spotlight. For Tabs 2 to 16, if a genre or Teacher Picks repeats [Duplicate Tab], the repeat slot gets an unused genre (in the default order). Blank or invalid slots also get unused genres. Every genre and Teacher Picks appear exactly once; Teacher Picks goes right after Spotlight when no row names it.
 - **Theme Calendar dates:** parse `Mon D` (accept full month names and missing spaces as a kindness). Unreadable [Bad Date]: that theme is skipped.
 
 ### 4.3 When a book is visible on shelves
@@ -272,7 +274,7 @@ Setup has a **Check connections** button that tests the sheet, Open Library sear
 
 ### 7.3 Bottom bar (bookmarks)
 
-- Items, left to right: **Spotlight**, then each genre in Tab Order **that has at least one visible book**, then a gold **Surprise Me** button at the end.
+- Items, left to right: **Spotlight**, then each genre (and **Teacher Picks**, Phase 10) in Tab Order **that has at least one visible book**, then a gold **Surprise Me** button at the end. Teacher Picks has an apple motif.
 - A small, quiet **Art by** button (a palette icon) sits at the far right of the bar, after Surprise Me. It is only shown when `assets/credits.json` has at least one entry (7.5).
 - Bookmarks are dim but readable. On mouse hover, or the moment a finger presses down, a soft spotlight starts; the selected bookmark is brighter, slightly larger, and takes on its genre's style (colour and a small motif).
 - Touch targets at least 90 px tall.
@@ -283,6 +285,7 @@ Setup has a **Check connections** button that tests the sheet, Open Library sear
 
 - Tapping a book: it slides out of its slot and opens in a large centred panel (about 1300 x 780). The scene and bottom bar dim; only the open book is lit.
 - Contents: cover, title, author, star rating (if any), summary, page count and publish year (only if available), and a strip "If you like this, try..." with 2 or 3 tappable recommendations (8.9).
+- **Teacher Picks (Phase 10):** a picked book shows a note card above the summary on every tab: "Recommended by Ms. Patel" and, if typed, the teacher's note (at most 3 lines). The card never shrinks; the summary makes room.
 - A large X button (at least 90 px) and tapping outside the book both close it. It slides back into its slot.
 - Text Size scales only this view's text: Normal 1.0, Large 1.2, Extra Large 1.4.
 - Nothing scrolls. The whole summary fits the page: if it is long, the recommendation strip makes way first, then the summary text shrinks (to no less than 75% of its Text Size); a summary still too long ends with "...".
@@ -318,6 +321,7 @@ Claude draws a finished SVG version of every art piece. Students in the school's
 - **S**: visible books with status Spotlight + Shelf.
 - **O**: visible books with status Shelf Only.
 - **G(genre)**: visible books (S or O) that have that genre.
+- **G(Teacher Picks)** (Phase 10): visible books (S or O) with a name in Teacher Pick. A picked book with no genre still counts, even if it is Shelf Only. The Teacher Picks tab fills like a genre tab (8.3).
 
 Each shelf (the Spotlight page and each genre tab) keeps its own current assignment of up to 9 slots while the app runs.
 
@@ -396,6 +400,7 @@ A teacher panel switch. Freezes Shelf Refresh and surprise pick changes on all s
 ### 9.1 Which scene each page uses
 
 - **Spotlight page:** the active theme's seasonal scene, or the No Theme scene (polished wooden shelves).
+- **Teacher Picks (Phase 10):** the same scene as the Spotlight page.
 - **Genre tabs:** always their own room. When a theme is active and `seasonalTouches` is TRUE, add that theme's genre room touches (9.3).
 - **Until Phase 8:** seasonal scenes and touches are not drawn yet. While a seasonal scene's folder has no art at all, the Spotlight page uses the No Theme scene and genre rooms get no touches. Theme resolution, its flags and `?date=` still work fully, so adding a season's art later needs no code changes.
 
@@ -500,6 +505,7 @@ Each card has a stable id (flag type plus location) so the kiosk can remember wh
 | No Cover Found | No cover from any source, or Cover Link failed to load | Stand-in cover | Paste an image link in Cover Link, shared as Anyone with the link. |
 | Summary Needs Approval | Auto summary not yet approved, or no summary found | Book off shelves | Approve it in Summaries to Review, or type your own summary in the sheet. |
 | Summary Rejected | Adult tapped X on the summary | Book off shelves until a summary is typed | Type a new summary in the Summary column. |
+| Check Teacher Note | A teacher note over 220 characters, or with a web address or a word from the careful list (Phase 10) | Shown as typed (long notes are cut at 3 lines) | Shorten it, or change it if a student should not see it. |
 | Duplicate | Same title and author on two rows | First row shown | Set one of them to Hidden. |
 | Too Many Genres | More than 3 genres | First 3 used | Remove the extras. |
 | Spelling Error | Genre token did not exactly match | Fuzzy match used, or token dropped | Pick it from the dropdown. |

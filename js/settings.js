@@ -2,7 +2,7 @@
 // Pure functions: rows in, settings, cell references, themes and issues out.
 
 import { cellRef } from './csv.js';
-import { GENRES, genreFromName } from './books.js';
+import { GENRES, genreFromName, TEACHER_PICKS, isTeacherPicksName } from './books.js';
 
 export const THEMES = [
   { name: 'Back to School', type: 'Season' },
@@ -21,7 +21,7 @@ export const THEMES = [
 ];
 const THEME_NAMES = THEMES.map((t) => t.name);
 
-const DEFAULT_TABS = ['Spotlight', ...GENRES];
+const DEFAULT_TABS = ['Spotlight', TEACHER_PICKS, ...GENRES];
 
 // Lookup Sources card (Phase 9.7): the sources the kiosk searches for covers, summaries and stars,
 // tried top to bottom. Names match the adapters in lookup.js and the sheet's dropdown.
@@ -40,7 +40,7 @@ export function resolveSources(values) {
   }
   return out;
 }
-// Tab 1 (Spotlight) plus one Tab row per genre: Tab 1 to 15 since Phase 9.
+// Tab 1 (Spotlight) plus one Tab row per genre and Teacher Picks: Tab 1 to 16 since Phase 10.
 const TAB_NUMBERS = DEFAULT_TABS.map((_, i) => i + 1);
 
 // label (normalised) -> definition. Order matches SPEC 3.3.
@@ -208,15 +208,15 @@ function readValue(def, raw, cell, issues) {
   }
 }
 
-// Tab 1 is always Spotlight; every genre appears exactly once in Tabs 2 to 15 (SPEC 4.2).
-// Blank or unknown slots take the next unused genre in default order. Older sheets with only
-// Tab 1 to 9 still list every genre: the genres they leave out follow in default order.
+// Tab 1 is always Spotlight; every genre and Teacher Picks appear exactly once in Tabs 2 to 16
+// (SPEC 4.2). Blank or unknown slots take the next unused tab in default order. Older sheets with
+// only Tab 1 to 9 or 1 to 15 still list every genre, and Teacher Picks goes right after Spotlight.
 export function resolveTabOrder(tabValues, tabCells, issues) {
   const order = ['Spotlight'];
   const used = new Set();
   const slots = [];
   for (let i = 1; i < DEFAULT_TABS.length; i += 1) {
-    const genre = genreFromName(tabValues[i]);
+    const genre = isTeacherPicksName(tabValues[i]) ? TEACHER_PICKS : genreFromName(tabValues[i]);
     if (genre && used.has(genre)) {
       issues.push({ type: 'duplicateTab', tab: 'Settings', cells: [tabCells[i]].filter(Boolean), tabNumber: i + 1, genre });
       slots.push(null);
@@ -227,8 +227,13 @@ export function resolveTabOrder(tabValues, tabCells, issues) {
       slots.push(null);
     }
   }
+  // Blank slots take genres only. Teacher Picks, when no row names it, goes right after Spotlight.
   const unused = GENRES.filter((g) => !used.has(g));
-  for (const s of slots) order.push(s ?? unused.shift());
+  for (const s of slots) {
+    const tab = s ?? unused.shift();
+    if (tab) order.push(tab);
+  }
+  if (!used.has(TEACHER_PICKS)) order.splice(1, 0, TEACHER_PICKS);
   return order;
 }
 
