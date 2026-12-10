@@ -85,6 +85,29 @@ const plank = (p) => {
   return el;
 };
 
+// behind: a rectangle of the background (scene px) that the moving art passes behind, like petals
+// falling behind a poster frame. It is cut out of the clip box with a mask, keeping any fade.
+const FADE_MASK = 'linear-gradient(180deg, transparent 0%, #000 18%, #000 78%, transparent 100%)';
+export function behindMaskUrl(x) {
+  const hx = x.behind.x - x.x;
+  const hy = x.behind.y - x.y;
+  const { width: hw, height: hh } = x.behind;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${x.width}' height='${x.height}'>`
+    + `<path fill-rule='evenodd' d='M0 0H${x.width}V${x.height}H0Z M${hx} ${hy}h${hw}v${hh}h-${hw}Z'/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+function behindMask(wrap, x) {
+  const hole = behindMaskUrl(x);
+  const image = x.fade ? `${FADE_MASK}, ${hole}` : hole;
+  for (const prefix of ['', '-webkit-']) {
+    wrap.style.setProperty(`${prefix}mask-image`, image);
+    wrap.style.setProperty(`${prefix}mask-size`, '100% 100%');
+    wrap.style.setProperty(`${prefix}mask-repeat`, 'no-repeat');
+  }
+  wrap.style.setProperty('mask-composite', 'intersect');
+  wrap.style.setProperty('-webkit-mask-composite', 'source-in');
+}
+
 function buildLayer(scene, pieces, signEl, touches) {
   const p = scene.palette;
   const layer = document.createElement('div');
@@ -114,6 +137,7 @@ function buildLayer(scene, pieces, signEl, touches) {
     const wrap = document.createElement('div');
     wrap.className = x.fade ? 'piece-clip piece-fade' : 'piece-clip';
     Object.assign(wrap.style, box);
+    if (x.behind) behindMask(wrap, x);
     Object.assign(el.style, { left: '0px', top: '0px', width: '100%', height: '100%' });
     wrap.append(el);
     return wrap;

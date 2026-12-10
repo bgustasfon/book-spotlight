@@ -23,6 +23,8 @@
 .motion-pop + .motion-pop { animation-delay: -4.5s; }
 .motion-glow { animation: amb-glow 10s ease-in-out infinite alternate; }
 .motion-bob { animation: amb-bob 5s ease-in-out infinite alternate; }
+/* Balloons tied to a table: they sway from the knot at the bottom (Humor). */
+.motion-sway-tied { transform-origin: 52% 100%; animation: amb-sway 6s ease-in-out infinite alternate; }
 /* Snow: the art is 120 px taller than its window and repeats every 120 px, so the loop is seamless. */
 .piece-clip > .motion-snowfall { top: -120px !important; height: calc(100% + 120px) !important; animation: amb-snowfall 9s linear infinite; }
 

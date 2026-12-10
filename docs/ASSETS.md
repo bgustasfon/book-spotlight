@@ -101,4 +101,5 @@ Code-drawn or simple SVG: the tiny owl (`assets/icons/owl.svg`), the New and Sur
 
 - `assets/sounds/page-flip.mp3`: plays when a book opens.
 - `assets/sounds/whoosh.mp3`: plays when a book closes.
+- Both came from Brad's `Sound Effects` folder (Page Turn 1 and woosh; the folder itself is gitignored). The page flip also plays when a recommended book turns the page. The whoosh is 1.9 seconds, longer than the 1-second guideline; it is kept as supplied.
 - Keep each under 1 second and gentle; the library should stay calm. Sound starts off on every kiosk until switched on in the teacher panel.

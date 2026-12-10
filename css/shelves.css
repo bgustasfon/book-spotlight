@@ -351,7 +351,10 @@
 }
 
 /* The cover board. Its hinge turns on the spine (the left edge); the back face is the left page. */
+/* The board only shows the cover; it must not catch taps meant for the page under it
+   (the recommendation covers sit there). Its faces still take taps on the left page. */
 .ob-board {
+  pointer-events: none;
   position: absolute;
   z-index: 52;
   transform-origin: 0 0;
@@ -365,6 +368,7 @@
   transform-style: preserve-3d;
 }
 .ob-face {
+  pointer-events: auto;
   position: absolute;
   inset: 0;
   -webkit-backface-visibility: hidden;
@@ -586,4 +590,34 @@
   opacity: 0.55;
   -webkit-mask: var(--card-url) center / contain no-repeat;
   mask: var(--card-url) center / contain no-repeat;
+}
+
+/* A recommendation turns the page (8.9): the old right page on the front, blank paper on the back. */
+.ob-leaf {
+  position: absolute;
+  z-index: 53;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+}
+.ob-leaf > .ob-leaf-front, .ob-leaf-back {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.ob-leaf-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  border-radius: 14px 0 0 14px;
+  background:
+    linear-gradient(270deg, rgba(60, 40, 20, 0.22) 0, rgba(60, 40, 20, 0.06) 22px, rgba(60, 40, 20, 0) 60px),
+    #f8f3e9;
+}
+.ob-leaf-shade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.5));
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }

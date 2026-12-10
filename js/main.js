@@ -8,7 +8,7 @@ import { load, save, remove } from './storage.js';
 import { createSheetSync, liveLoader, loadDemoTabs, extractKey } from './sheet.js';
 import { defaultSettings } from './settings.js';
 import {
-  SPOTLIGHT, buildPools, visibleTabs, sayingsFor, barPages, pageOf, BAR_PAGE_SIZE,
+  SPOTLIGHT, buildPools, visibleTabs, sayingsFor, barPages, pageOf,
 } from './shelf.js';
 import {
   composeSpotlight, composeGenre, surpriseFor, canRefresh, refreshDue, refreshCount, planRefresh,
@@ -397,7 +397,7 @@ function tick() {
 async function resetToSpotlight() {
   // Idle Reset and Auto-Close share a default of 2 minutes, so this often fires while a book
   // is still sliding shut. Wait for the view to settle, then finish the reset.
-  for (let tries = 0; tries < 20 && (bookView.state === 'opening' || bookView.state === 'closing'); tries += 1) {
+  for (let tries = 0; tries < 20 && ['opening', 'closing', 'swapping'].includes(bookView.state); tries += 1) {
     await new Promise((r) => setTimeout(r, 100));
   }
   if (bookView.state === 'open') await bookView.close();
@@ -427,7 +427,9 @@ function renderBar(current = state.current) {
     tabs: [SPOTLIGHT, ...pages[barState.page]], current, sceneForTab, motifPath, onSelect: selectTab, onSurprise: surpriseMe,
     onArtBy: credits.length ? () => creditsScreen.open() : null,
     paging: pages.length > 1
-      ? { page: barState.page, count: pages.length, size: BAR_PAGE_SIZE, onNext: () => turnBarPage(pages.length) }
+      // Pages are balanced (15 tabs make 5 + 5 + 5), so size the slots to the fullest page, not the
+      // 7-tab maximum; otherwise empty slots push the tabs left of centre.
+      ? { page: barState.page, count: pages.length, size: Math.max(...pages.map((p) => p.length)), onNext: () => turnBarPage(pages.length) }
       : null,
   });
 }

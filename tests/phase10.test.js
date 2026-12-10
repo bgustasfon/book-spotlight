@@ -79,3 +79,34 @@ group('Phase 10: Teacher Picks', () => {
     assertEqual(books.filter((b) => b.teacherPick).length, 4);
   });
 });
+
+group('Phase 10: Brad\'s fixes (2026-12-10)', () => {
+  test('a page turn blocks closing until it lands, then the book is open again', async () => {
+    const { createViewState } = await import('../js/ui/openBook.js');
+    const v = createViewState();
+    v.tryOpen(); v.opened();
+    assert(v.trySwap(), 'an open book can turn the page');
+    assertEqual([v.state, v.tryClose(), v.trySwap()], ['swapping', false, false]);
+    v.swapped();
+    assertEqual(v.state, 'open');
+  });
+  test('the Manga petals have a hole where the poster is, so they fall behind it', async () => {
+    const { behindMaskUrl } = await import('../js/ui/scene.js');
+    const { sceneById } = await import('../js/themes.js');
+    const petals = sceneById('room-manga').extras.find((x) => x.name === 'petals');
+    const svg = decodeURIComponent(behindMaskUrl(petals));
+    assert(svg.includes("M36 6h338v338h-338Z"), svg);
+  });
+  test('the Humor balloons sway from their knot on the table instead of bobbing', async () => {
+    const { sceneById } = await import('../js/themes.js');
+    const b = sceneById('room-humor').extras.find((x) => x.name === 'balloons');
+    assertEqual([b.motion, b.y + b.height], ['sway-tied', 700], 'the box ends at the table top');
+  });
+  test('the sound files Brad supplied are in place', async () => {
+    const { SOUNDS } = await import('../js/sound.js');
+    for (const url of Object.values(SOUNDS)) {
+      const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+      assert(res.ok, `${url} is missing`);
+    }
+  });
+});

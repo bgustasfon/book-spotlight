@@ -27,6 +27,9 @@ export function createViewState() {
     tryOpen() { if (state !== 'closed') return false; state = 'opening'; return true; },
     opened() { if (state === 'opening') state = 'open'; },
     tryClose() { if (state !== 'open') return false; state = 'closing'; return true; },
+    // A recommendation turning the page (8.9): no close or second swap until it lands.
+    trySwap() { if (state !== 'open') return false; state = 'swapping'; return true; },
+    swapped() { if (state === 'swapping') state = 'open'; },
     closed() { state = 'closed'; },
   };
 }
@@ -276,25 +279,68 @@ export function createBookView({
     summary.textContent = `${words.slice(0, lo).join(' ').replace(/[,;:.!?]+$/, '')}...`;
   }
 
-  // A recommendation was tapped: the new book replaces the open one in place (8.9).
-  async function swap(book) {
-    if (view.state !== 'open' || !current) return false;
+  // A recommendation was tapped (8.9): the right page turns over like a real page, from the spine
+  // to the left, and the new book is underneath. The turning leaf carries the old page on its
+  // front and blank paper on its back, which lands over the old cover before fading away.
+  const TURN = 760;
+  let turning = null; // the page turn in progress, so a close tap can wait for it
+  function swap(book) {
+    if (!current || !view.trySwap()) return Promise.resolve(false);
+    turning = turnPage(book).finally(() => { turning = null; });
+    return turning;
+  }
+  async function turnPage(book) {
     const old = current;
     const { panel, board, hinge, text } = buildBook(book);
-    old.panel.after(panel);
-    old.board.after(board);
+    old.panel.before(panel); // underneath the old page
+    old.board.before(board);
     fitText(panel);
     getSlotEl(old.book.key)?.classList.remove('is-lifted');
     getSlotEl(book.key)?.classList.add('is-lifted');
     current = { ...old, book, panel, board, hinge, text };
-    onChange(true);
-    await Promise.all([fade(panel, 0, 1, 240), fade(board, 0, 1, 240), fade(old.panel, 1, 0, 200), fade(old.board, 1, 0, 200)]);
-    old.panel.remove();
+    onChange(true); // the page-flip sound
+
+    if (isReducedMotion()) {
+      await Promise.all([fade(old.panel, 1, 0, 200), fade(old.board, 1, 0, 200)]);
+      old.panel.remove();
+    } else {
+      const leaf = document.createElement('div');
+      leaf.className = 'ob-leaf';
+      Object.assign(leaf.style, {
+        left: `${PANEL.x}px`, top: `${PANEL.y}px`, width: `${PANEL.width}px`, height: `${PANEL.height}px`,
+      });
+      const front = old.panel;
+      front.classList.add('ob-leaf-front');
+      Object.assign(front.style, { left: '0px', top: '0px' });
+      const back = document.createElement('div');
+      back.className = 'ob-leaf-back';
+      const shade = document.createElement('div');
+      shade.className = 'ob-leaf-shade';
+      leaf.append(front, back, shade);
+      stage.append(leaf);
+      const ease = 'cubic-bezier(.42,.04,.3,1)';
+      await Promise.all([
+        done(leaf.animate([
+          { transform: 'perspective(2600px) rotateY(0deg)' },
+          { transform: 'perspective(2600px) rotateY(-180deg)' },
+        ], { duration: TURN, easing: ease, fill: 'forwards' })),
+        // A little shadow as the page lifts, gone as it lands.
+        done(shade.animate([{ opacity: 0 }, { opacity: 0.35, offset: 0.5 }, { opacity: 0 }], { duration: TURN, easing: ease, fill: 'forwards' })),
+        // The old cover is hidden once the turned page covers it.
+        done(old.board.animate([{ opacity: 1 }, { opacity: 1, offset: 0.62 }, { opacity: 0, offset: 0.7 }, { opacity: 0 }],
+          { duration: TURN, fill: 'forwards' })),
+      ]);
+      await fade(leaf, 1, 0, 160);
+      leaf.remove();
+    }
     old.board.remove();
+    view.swapped();
     return true;
   }
 
   async function closeBook({ instant = false } = {}) {
+    // A close tap during a page turn closes the book as soon as the page lands.
+    if (turning) await turning;
     if (!view.tryClose()) return false;
     const { book, backdrop, panel, board, hinge, text } = current;
     const slotEl = getSlotEl(book.key);

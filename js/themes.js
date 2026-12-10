@@ -132,14 +132,15 @@ export const SCENES = [
     palette: { wallTop: '#e9f7d4', wallBottom: '#a9dc6a', plank: '#f08a3c', plankEdge: '#b05a1c', sign: '#6a2f8f', signText: '#fff6e0', spot: '#c8ec8f', accent: '#9ccc3c' },
     drawn: true, surfaces: 'rows', stand: S0,
     extras: [
-      { name: 'balloons', x: 1500, y: 130, width: 360, height: 430, motion: 'bob' },
+      { name: 'balloons', x: 1500, y: 130, width: 360, height: 570, motion: 'sway-tied' },
       { name: 'jack', x: 160, y: 545, width: 140, height: 200, motion: 'pop' },
     ] },
   { id: 'room-manga', kind: 'room', tab: 'Manga', name: 'Manga', motif: 'blossom',
     palette: { wallTop: '#fbf4ee', wallBottom: '#e7d3cf', plank: '#a8835e', plankEdge: '#6e5238', sign: '#22223a', signText: '#ffffff', spot: '#f6c6d3', accent: '#5c6bc0' },
     drawn: true, surfaces: 'rows', stand: S0,
     extras: [
-      { name: 'petals', x: 1480, y: 140, width: 420, height: 400, motion: 'snowfall', clip: true, fade: true },
+      // behind: the poster frame (scene x 1516 to 1854, y 146 to 484), so petals fall behind it.
+      { name: 'petals', x: 1480, y: 140, width: 420, height: 400, motion: 'snowfall', clip: true, fade: true, behind: { x: 1516, y: 146, width: 338, height: 338 } },
       { name: 'lantern', x: 470, y: 30, width: 80, height: 200, motion: 'sway' },
     ] },
   { id: 'room-dystopian', kind: 'room', tab: 'Dystopian', name: 'Dystopian', motif: 'ruins',
