@@ -274,9 +274,7 @@
 
 .surprise-me { --accent: #f2c14e; flex: 1.35 1 0; }
 
-/* Paged bar (Phase 9): blank spaces keep bookmarks the same width on a short last page. */
-.bm-gap { flex: 1 1 0; min-width: 0; }
-
+/* Paged bar (Phase 9): no blank spaces; a page with fewer genres has wider bookmarks that fill the bar. */
 .next-page { --accent: #d9c7a3; }
 .next-page .bm-ribbon {
   background:

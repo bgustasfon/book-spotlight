@@ -69,9 +69,9 @@ const BACK_ICON = 'M20 12H6M11 6.5L5.5 12l5.5 5.5';
 /**
  * Bottom bar (SPEC 7.3). tabs: ['Spotlight', ...this page's genres]. sceneForTab gives each tab's
  * colour and motif. Rebuilds only when the tabs or the page change; otherwise just moves the
- * highlight. paging: null on one page, else { page, count, size, onNext } (Phase 9): the genres
- * are followed by blank spaces up to size, so bookmarks keep the same width on every page, then
- * a Next page bookmark with one dot per page.
+ * highlight. paging: null on one page, else { page, count, onNext } (Phase 9): the genres are
+ * followed by a Next page bookmark with one dot per page. There are no blank spaces: the
+ * bookmarks on each page stretch to fill the bar, so a short page never leaves a gap (Brad 2026-12-10).
  */
 export function renderBottomBar(bar, {
   tabs, current, sceneForTab, motifPath, onSelect, onSurprise, onArtBy = null, paging = null,
@@ -103,12 +103,6 @@ export function renderBottomBar(bar, {
       bar.append(b);
     }
     if (paging) {
-      for (let i = tabs.length - 1; i < paging.size; i += 1) {
-        const gap = document.createElement('span');
-        gap.className = 'bm-gap';
-        gap.setAttribute('aria-hidden', 'true');
-        bar.append(gap);
-      }
       const next = document.createElement('button');
       next.type = 'button';
       next.className = 'bookmark next-page';

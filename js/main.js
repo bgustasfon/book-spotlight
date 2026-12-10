@@ -427,9 +427,7 @@ function renderBar(current = state.current) {
     tabs: [SPOTLIGHT, ...pages[barState.page]], current, sceneForTab, motifPath, onSelect: selectTab, onSurprise: surpriseMe,
     onArtBy: credits.length ? () => creditsScreen.open() : null,
     paging: pages.length > 1
-      // Pages are balanced (15 tabs make 5 + 5 + 5), so size the slots to the fullest page, not the
-      // 7-tab maximum; otherwise empty slots push the tabs left of centre.
-      ? { page: barState.page, count: pages.length, size: Math.max(...pages.map((p) => p.length)), onNext: () => turnBarPage(pages.length) }
+      ? { page: barState.page, count: pages.length, onNext: () => turnBarPage(pages.length) }
       : null,
   });
 }
