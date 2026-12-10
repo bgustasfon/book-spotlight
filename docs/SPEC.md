@@ -63,7 +63,7 @@ Row 1 is the header row. Match columns by the header text **before the first ope
 | --- | --- | --- | --- |
 | `Title (required)` | `title` | Yes | |
 | `Author (required)` | `author` | Yes | |
-| `Genres (required, up to 3)` | `genres` | Yes | Multi-select dropdown. CSV gives a comma-separated string, e.g. `Adventure & Fantasy, Real Life`. |
+| `Genres (required, up to 3)` | `genres` | Yes | Multi-select dropdown. CSV gives a comma-separated string, e.g. `Adventure & Fantasy, Realistic Fiction`. |
 | `Status (required)` | `status` | Yes | `Spotlight + Shelf`, `Shelf Only`, `Hidden` |
 | `Cover Link (auto-fills if left blank)` | `coverLink` | No | Any image URL, or a Google Drive share link |
 | `Summary (auto-fills if left blank)` | `summary` | No | Typed text counts as approved |
@@ -71,7 +71,9 @@ Row 1 is the header row. Match columns by the header text **before the first ope
 
 Rows go down to row 1000. Track each book's **sheet row number** (header is row 1) and the **column letter** of each field, for flag cell references.
 
-**The eight genres** (exact spelling): `Adventure & Fantasy`, `Sci-Fi`, `Mystery & Thrillers`, `Scary Stories`, `Real Life`, `Graphic Novels`, `True Stories`, `Sports`.
+**The fourteen genres** (exact spelling, in default Tab Order): `Adventure & Fantasy`, `Sci-Fi`, `Mystery & Thrillers`, `Horror`, `Realistic Fiction`, `Graphic Novels`, `Romance`, `Sports`, `Historical Fiction`, `Humor`, `Manga`, `Dystopian`, `Supernatural`, `Non-Fiction`.
+
+**Old names (Phase 9 rename):** `Scary Stories` reads as `Horror`, `Real Life` as `Realistic Fiction`, and `True Stories` as `Non-Fiction`, with no flag, so older sheets keep working. The renamed rooms keep their old art folders.
 
 ### 3.3 Settings tab
 
@@ -105,7 +107,9 @@ The Settings tab is a visual card layout. Some labels include a grey default hin
 | surprise pick changes every | `surpriseEveryMin` | int minutes | `60` | 10 to 240 (sheet label: `Surprise Pick Changes Every (minutes) · default 60`, in the Surprise Picks card) |
 | surprise pick chance | `surpriseChance` | int percent | `100` | 0 to 100 |
 | surprise pick animations | `surpriseAnimations` | bool | `TRUE` | TRUE or FALSE |
-| tab 1 ... tab 9 | `tabOrder[0..8]` | text | Tab 1 = `Spotlight`, Tabs 2 to 9 = the genres in the order listed in 3.2 | Tab 1 is always Spotlight regardless of value |
+| source 1 ... source 5 | `sources` | list | `Open Library`, `Wikipedia`, `Apple Books`, `Google Books`, blank | Dropdowns; see 6.1 |
+| google books key | `googleBooksKey` | text | blank | Optional. A browser key limited to the kiosk's address (6.1) |
+| tab 1 ... tab 15 | `tabOrder[0..14]` | text | Tab 1 = `Spotlight`, Tabs 2 to 15 = the genres in the order listed in 3.2 | Tab 1 is always Spotlight regardless of value. A sheet with only Tab 1 to 9 still works: genres it leaves out follow in default order. |
 
 **Theme Calendar block:** find the cell whose text is `Theme` with `On`, `Start`, `End` in the three cells to its right. Each following row, until the Theme cell is blank, is one theme: name, On (`TRUE`/`FALSE`), Start and End written like `Aug 1` (month abbreviation, day, no year).
 
@@ -143,7 +147,7 @@ Apply in this order. Each rule that fires raises the flag named in brackets (sec
 
 1. **Fully blank rows** (all seven fields empty) are ignored, with no flag.
 2. **Missing Title or Author** [Missing Title or Author]: the book stays off all shelves.
-3. **Genres:** split on commas, trim, then match each token to the eight genres by a normalised comparison (lowercase, remove spaces, punctuation and `&`/`and`). Unmatched tokens: try a fuzzy match (edit distance up to 2 on the normalised form). If it matches, use it and raise [Spelling Error]. If not, drop the token and raise [Spelling Error]. Remove duplicate genres.
+3. **Genres:** split on commas, trim, then match each token to the fourteen genres (or an old name, 3.2) by a normalised comparison (lowercase, remove spaces, punctuation and `&`/`and`). Unmatched tokens: try a fuzzy match (edit distance up to 2 on the normalised form). If it matches, use it and raise [Spelling Error]. If not, drop the token and raise [Spelling Error]. Remove duplicate genres.
 4. **More than 3 genres** [Too Many Genres]: keep the first 3.
 5. **No valid genre** [Missing Genre]: a Shelf Only book stays off all shelves; a Spotlight + Shelf book may still appear on the Spotlight page.
 6. **Status:** match case-insensitively. Blank or unrecognised [Blank Status]: treat as Shelf Only.
@@ -156,7 +160,7 @@ Apply in this order. Each rule that fires raises the flag named in brackets (sec
 - **Numbers outside their limit** [Out of Range]: too high uses the maximum, too low uses the minimum. Non-numbers use the default and also raise [Out of Range].
 - **Text too long** [Too Long]: Banner Title over 20 characters, or a saying over 25. Shorten to fit with an ellipsis.
 - **Passcode:** if Passcode Lock is TRUE and the passcode is not exactly 4 digits [Missing Passcode], the panel opens without a passcode.
-- **Tab Order:** Tab 1 is always Spotlight. For Tabs 2 to 9, if a genre repeats [Duplicate Tab], the repeat slot gets an unused genre (in the default order). Blank or invalid slots also get unused genres. Every genre appears exactly once.
+- **Tab Order:** Tab 1 is always Spotlight. For Tabs 2 to 15, if a genre repeats [Duplicate Tab], the repeat slot gets an unused genre (in the default order). Blank or invalid slots also get unused genres. Every genre appears exactly once.
 - **Theme Calendar dates:** parse `Mon D` (accept full month names and missing spaces as a kindness). Unreadable [Bad Date]: that theme is skipped.
 
 ### 4.3 When a book is visible on shelves
@@ -196,7 +200,9 @@ Store the key in localStorage. Connecting happens **once per kiosk** unless the 
 
 ### 6.1 Sources
 
-Look up each visible-candidate book once, cache the result, and only re-look-up when its title or author changes. Run at most 3 lookups at a time, and spread them out so a first sync of many books does not hammer the APIs.
+Look up each visible-candidate book once, cache the result, and only re-look-up when its title or author changes, or when the Lookup Sources card changes.
+
+**Lookup Sources card (Phase 9.7).** The Settings tab lists the sources in order: `Source 1` to `Source 5` (dropdowns of `Open Library`, `Wikipedia`, `Apple Books`, `Google Books`; defaults in that order, Source 5 blank) and `Google Books Key · optional`. Sources are tried top to bottom, and each fills only what the ones above it left empty (cover, summary, rating, pages, year). Blanks, repeats and unknown names are skipped with no flag. All five blank means nothing is looked up. A sheet without the card uses the default order. Found summaries still wait for approval (6.4); a typed rating or summary always wins (6.2). Found descriptions lose their sales paragraphs first (bestseller lines, quoted blurbs, "this edition features", "For fans of", and a leading "From the award-winning author X comes"), keeping at least one paragraph. A book still missing stars or a summary is asked again every 7 days, keeping whatever was already found, so an approved summary never changes. A new source can only be added in code, with an adapter in `lookup.js`, and only if it answers a browser directly with no secret key. Common Sense Media, Goodreads and similar sites can't be sources: they have no open data feed, the browser blocks reading their pages, and their terms forbid copying. Teacher panel → **Find Ratings** lists shown books with no stars and tells an adult what to search on Common Sense Media from their own computer (11.3). Run at most 3 lookups at a time, and spread them out so a first sync of many books does not hammer the APIs.
 
 **Primary: Open Library** (no key).
 
@@ -211,9 +217,9 @@ Look up each visible-candidate book once, cache the result, and only re-look-up 
 **Backup cover sources** (used in order only if Open Library has no cover, or its cover image turns out to be a placeholder: under 100 px wide, or not taller than it is wide. Open Library's cover server has been seen returning a 79 x 79 grey square with a success status):
 
 1. **Wikipedia** (no key): `https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=<title> <author> novel&gsrlimit=1&prop=pageimages&piprop=original`. Use the image only if the page title closely matches the book title.
-2. **Apple iTunes Search** (no key): `https://itunes.apple.com/search?term=<title> <author>&media=ebook&limit=5`. Use `artworkUrl100` with `100x100` replaced by `600x600`, only if `trackName` closely matches the title. Also asked when Open Library has no rating: use `averageUserRating`, rounded to one decimal, if `userRatingCount` is at least 3.
+2. **Apple iTunes Search** (no key, "Apple Books" on the card): `https://itunes.apple.com/search?term=<title> <author>&media=ebook&limit=5`. Use `artworkUrl100` with `100x100` replaced by `600x600`, only if `trackName` closely matches the title. Also gives a rating (`averageUserRating`, rounded to one decimal, if `userRatingCount` is at least 3) and, since Phase 9.7, a summary from `description`.
 
-**Optional: Google Books** (no key): `https://www.googleapis.com/books/v1/volumes?q=intitle:<title>+inauthor:<author>`. It is known to be blocked at Brad's school. Try it once per session; if it fails, disable it silently for the session. When reachable, it may supply a summary, rating or cover that Open Library lacked.
+**Optional: Google Books**: `https://www.googleapis.com/books/v1/volumes?q=intitle:<title>+inauthor:<author>`, plus `&key=<key>` when the Settings tab has a Google Books Key. Without a key it often answers "too many requests". It is known to be blocked at Brad's school. Try it once per session; if it fails, disable it silently for the session (a new key turns it back on). When reachable, it may supply a summary, rating or cover that Open Library lacked.
 
 Phase 0 must test every source from GitHub Pages and report which ones work.
 
@@ -270,6 +276,8 @@ Setup has a **Check connections** button that tests the sheet, Open Library sear
 - A small, quiet **Art by** button (a palette icon) sits at the far right of the bar, after Surprise Me. It is only shown when `assets/credits.json` has at least one entry (7.5).
 - Bookmarks are dim but readable. On mouse hover, or the moment a finger presses down, a soft spotlight starts; the selected bookmark is brighter, slightly larger, and takes on its genre's style (colour and a small motif).
 - Touch targets at least 90 px tall.
+- **Pages (Phase 9):** with 8 genres or fewer showing, they all fit on one bar. With more, the genres are split into balanced pages of at most 7 (14 genres make 7 + 7). A **Next Page** button sits just before Surprise Me, with a dot for each page under its label. On the last page it becomes **Previous Page** (two pages) or **First Page** (three or more), with a back arrow. The bar turns to the page holding the current shelf when the pages change, and Idle Reset returns it to page 1.
+- Labels that do not fit on 2 lines shrink, to no less than 14 px.
 
 ### 7.4 Open book view
 
@@ -412,7 +420,7 @@ Each theme has three small decorations, one per row, each a separate art piece (
 
 Build a registry in `themes.js`: one entry per scene with `id`, `kind` (`room`, `noTheme`, `season`), its art folder, its palette (placeholder colours, the empty spot tint and the sign text colour), sign placement tweaks, per-surface stand lines (9.5), the list of optional extras with how each moves, and (for seasons) the three genre room touches. Every scene uses the **same** slot positions.
 
-Scene ids (also the art folder names): `no-theme`; `room-adventure-fantasy`, `room-sci-fi`, `room-mystery-thrillers`, `room-scary-stories`, `room-real-life`, `room-graphic-novels`, `room-true-stories`, `room-sports`; `season-back-to-school`, `season-fall`, `season-thanksgiving`, `season-halloween`, `season-christmas`, `season-winter`, `season-lunar-new-year`, `season-valentines-day`, `season-presidents-day`, `season-st-patricks-day`, `season-spring`, `season-earth-day`, `season-summer`.
+Scene ids (also the art folder names): `no-theme`; `room-adventure-fantasy`, `room-sci-fi`, `room-mystery-thrillers`, `room-scary-stories` (Horror), `room-real-life` (Realistic Fiction), `room-graphic-novels`, `room-true-stories` (Non-Fiction), `room-sports`, `room-romance`, `room-historical-fiction`, `room-humor`, `room-manga`, `room-dystopian`, `room-supernatural`; `season-back-to-school`, `season-fall`, `season-thanksgiving`, `season-halloween`, `season-christmas`, `season-winter`, `season-lunar-new-year`, `season-valentines-day`, `season-presidents-day`, `season-st-patricks-day`, `season-spring`, `season-earth-day`, `season-summer`.
 
 Scene content (from the manual's appendix). These describe each art piece. Claude draws each one as SVG with the `draw-scene-art` skill; students who replace a piece may interpret it freely. If a piece has neither student art nor Claude's SVG, render a placeholder for that piece only (see `ASSETS.md`). The empty spot is the shared tent card in every scene (8.10).
 
@@ -424,11 +432,17 @@ Scene content (from the manual's appendix). These describe each art piece. Claud
 | Adventure & Fantasy | Castle wall with a banner and torch-lit stone ledge | Wooden table with a map, candle and treasure chest | Stone steps | Lanterns, sparkles, a dragon's tail past a window |
 | Sci-Fi | Spaceship window and neon-edged metal ledge | Control console with blinking buttons | Storage pods with glass fronts | Drifting stars, a little robot rolling by |
 | Mystery & Thrillers | Corkboard of clues and a ledge | Detective's desk with a lamp and typewriter | Filing cabinet with an open drawer | Dim light, rain, a sweeping spotlight |
-| Scary Stories | Peeling wallpaper and an old mantel with candles | Dusty table with a candelabra | Old trunk with the lid open | Flickering candles, cobwebs, a peeking ghost |
-| Real Life | Bedroom wall with posters and a floating shelf | Desk with a lamp and headphones | Cubby organiser | Bright daylight, a moving curtain |
+| Horror (was Scary Stories) | Peeling wallpaper and an old mantel with candles | Dusty table with a candelabra | Old trunk with the lid open | Flickering candles, cobwebs, a peeking ghost |
+| Realistic Fiction (was Real Life) | Bedroom wall with posters and a floating shelf | Desk with a lamp and headphones | Cubby organiser | Bright daylight, a moving curtain |
 | Graphic Novels | Wall of comic panels and a ledge | Drawing desk with inks and pens | Comic shop spinner rack | Pop colours, ZAP! and BOOM! effects |
-| True Stories | Marble gallery wall with display boxes | Display case with a fossil and compass | Pedestals with brass plaques | Gallery light, portraits, a velvet rope |
+| Non-Fiction (was True Stories) | Marble gallery wall with display boxes | Display case with a fossil and compass | Pedestals with brass plaques | Gallery light, portraits, a velvet rope |
 | Sports | Open lockers with gold trophy stands | Open lockers with gold trophy stands | Open lockers with gold trophy stands, bench below | Locker room wall |
+| Romance | Window-box ledge under a striped awning | Café table with a gingham cloth and teacups | Cushioned bench | Flower-shop café: heart wreath, flower cart, twinkling string lights, a swaying heart garland |
+| Historical Fiction | Carved mantel | Leather-topped writing desk with a quill | Brass-banded trunk | Old study: grandfather clock with a swinging pendulum, glowing oil lamps, a treasure map, a globe |
+| Humor | Shelf with scalloped trim and dangling yo-yos | Polka-dot counter with a rubber chicken | Gag crate | Joke shop: bunting, a fun-house mirror, a popping jack-in-the-box, bobbing balloons, a gag table |
+| Manga | Wooden shelf with paper cranes | Café counter with a wave-pattern curtain | Tatami-edged platform | Manga café: shoji screen, a swaying paper lantern, a comic-panel poster, drifting cherry petals, a bookcase. Original shapes only, no characters. |
+| Dystopian | Riveted steel girder | Concrete ledge with moss | Supply crates | Overgrown bunker, hopeful not grim: a boarded window on a dusty skyline, a vault door, a flickering lamp, swaying vines |
+| Supernatural | Shelf inlaid with crescent moons | Fortune table with a fringed cloth | Chest with glowing shapes | Calm moonlit parlour (never the orange Horror room): a huge moon, friendly spirit lights, floating candles, a crystal ball, a sleeping cat |
 
 **Seasonal Spotlight scenes (Phase 8)**
 
@@ -529,11 +543,13 @@ Each card has a stable id (flag type plus location) so the kiosk can remember wh
   - **Refresh Now**: sync immediately.
   - **Pause Rotation**: see 8.7. Shows the remaining time while active.
   - **Clear New Ribbons**: see 8.11. Ask "Are you sure?" first.
+  - **Find Ratings (n)** (Phase 9.7), a fourth big button: a carousel of shown books with no stars, each with what to search on commonsensemedia.org and the Star Rating cell to type into. Nothing opens on the kiosk. It never raises the owl or a badge.
+  - **Full Screen** (Phase 9): enters or leaves the browser's full screen. Reloading leaves full screen, so it is tapped again after the kiosk restarts. If the browser refuses or does not answer within 1.5 seconds, show "The browser said no. Press F11 instead."
 - **Close panel**.
 
 ### 11.4 Setup page
 
-- **Template link / Create a Template:** opens the template's "make a copy" URL (`config.js` constant `TEMPLATE_COPY_URL`, placeholder until Brad creates the template) in a new tab.
+- **Template link / Create a Template:** opens the template's "make a copy" URL (`config.js` constant `TEMPLATE_COPY_URL`; it copies the master sheet itself, so the master is the template) in a new tab.
 - Short publishing steps: File → Share → Publish to web → Entire Document → tick Automatically republish → Publish → copy the link.
 - **Paste box** for the published link, a **Connect** button, and the result ("Connected. Found 42 books." or a plain error).
 - **Check connections** (6.5).

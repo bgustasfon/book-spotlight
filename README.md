@@ -20,7 +20,7 @@ Opening `index.html` by double-clicking won't work; the kiosk needs the web serv
 
 ## Setting up the kiosk computer
 
-1. Open the live kiosk link in Chrome and make it full screen (F11 on Windows).
+1. Open the live kiosk link in Chrome and make it full screen: tap **Full Screen** in the teacher panel, or press F11 on Windows. Reloading the page leaves full screen, so tap it again after a restart.
 2. **Open the teacher panel:** press and hold the top right corner of the screen for 5 seconds. If Passcode Lock is TRUE in the sheet, enter the passcode.
 3. Go to **Setup**. Tap **Create a Template** to make your own copy of the blank master sheet, add your books to the copy, publish it, then paste its **Publish to web** link and tap **Connect**. The steps are shown on that page. Keep the master sheet itself blank: every template is a copy of it.
 4. Tap **Check connections** to see that the school network lets the kiosk reach the sheet and the book lookup sites.
@@ -29,11 +29,11 @@ The kiosk remembers the sheet. It checks the sheet for changes every 5 minutes. 
 
 ## Day to day
 
-Everything happens in the Google Sheet: add books, pick genres, change settings and theme dates. The teacher panel has:
+Everything happens in the Google Sheet: add books, pick genres, change settings and theme dates. The Lookup Sources card on the Settings tab sets where the kiosk looks for covers, summaries and star ratings, in order, and holds an optional Google Books key. There are 14 genres, each with its own room: Adventure & Fantasy, Sci-Fi, Mystery & Thrillers, Horror, Realistic Fiction, Graphic Novels, Romance, Sports, Historical Fiction, Humor, Manga, Dystopian, Supernatural and Non-Fiction. Tab 1 to 15 in Settings set their order on the bottom bar, which shows 7 at a time with a Next Page button. Sheets that still use the old names (Scary Stories, Real Life, True Stories) keep working. The teacher panel has:
 
 - **Things to Check:** problems found in the sheet, each saying which cell to fix. A card disappears on the next sync after you fix it.
 - **Summaries to Review:** summaries the kiosk found online. A book only goes on the shelves once you approve its summary, or type your own summary in the sheet.
-- **Switches** (saved on this kiosk only): Sound and volume, **Pause Rotation** (stops the shelves changing for Pause Length minutes) and **Clear New Ribbons**.
+- **Switches** (saved on this kiosk only): Sound and volume, **Pause Rotation** (stops the shelves changing for Pause Length minutes), **Clear New Ribbons** and **Full Screen**.
 
 The tiny owl in the top right corner means there's something new to look at in the panel. Turn it off with Owl Alert in the sheet.
 

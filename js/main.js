@@ -125,6 +125,7 @@ const lookups = createLookups({
   cache: { load: () => load('lookupCache', {}), save: (v) => save('lookupCache', v) },
   fetchJson,
   imageSize,
+  getSources: () => ({ sources: settings().sources, googleKey: settings().googleBooksKey }),
   // Lookups finish one by one; gather them up so the shelf redraws at most every half second.
   onResult: () => {
     if (recomputeTimer) return;
@@ -589,7 +590,7 @@ const panelActions = {
     panel.update();
   },
   refreshNow: () => sync?.refreshNow(),
-  checkConnections: (onResult) => checkConnections({ fetchRaw: browserFetchRaw, imageSize, key: load('sheetKey'), onResult }),
+  checkConnections: (onResult) => checkConnections({ fetchRaw: browserFetchRaw, imageSize, key: load('sheetKey'), googleKey: settings().googleBooksKey, onResult }),
   setSwitches(next) {
     const was = kiosk.switches;
     kiosk.switches = readSwitches(next);
@@ -621,6 +622,7 @@ function panelModel() {
     settings: settings(),
     cards: allCards(),
     review: state.catalog?.review ?? [],
+    unrated: state.catalog?.unrated ?? [],
     seen: kiosk.seen,
     connected: !!state.data || !!sync,
     demo: flags.demo,

@@ -63,6 +63,8 @@ export const SOURCES = {
     `&gsrsearch=${encodeURIComponent(`${title} ${author} novel`)}&gsrlimit=1&prop=pageimages&piprop=original`,
   itunes: (title, author) =>
     `https://itunes.apple.com/search?term=${encodeURIComponent(`${title} ${author}`)}&media=ebook&limit=5`,
-  googleBooks: (title, author) =>
-    `https://www.googleapis.com/books/v1/volumes?q=intitle:${encodeURIComponent(title)}+inauthor:${encodeURIComponent(author)}`,
+  // key: the optional Google Books key from the Settings tab (Phase 9.7). Limit it to the kiosk's address.
+  googleBooks: (title, author, key = '') =>
+    `https://www.googleapis.com/books/v1/volumes?q=intitle:${encodeURIComponent(title)}+inauthor:${encodeURIComponent(author)}`
+    + (key ? `&key=${encodeURIComponent(key)}` : ''),
 };

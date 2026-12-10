@@ -181,6 +181,26 @@ Section numbers refer to `docs/SPEC.md`.
 
 ---
 
+## Phase 9: Six more genres
+
+**Goal:** 14 genres with a room each, a paged bottom bar, and a Full Screen switch.
+
+- [x] 9.1: the 14 genres, old-name aliases, Tab 1 to 15, demo books, master sheet dropdowns and Tab rows (2026-12-09).
+- [x] 9.2: the paged bottom bar (7 per page, dots, Next and Previous Page), label fitting, and the Full Screen switch (2026-12-09).
+- [x] 9.3 to 9.5: Romance, Historical Fiction, Humor, Manga, Dystopian and Supernatural rooms drawn and checked with `?grid=1` (2026-12-09).
+- [x] 9.6: SPEC, ASSETS, README, manual, and the master sheet's How To text and notes (2026-12-09).
+- [x] 9.7: a Lookup Sources card on the Settings tab (order, on or off, Google Books Key), Apple Books summaries, and the Find Ratings panel page (2026-12-09).
+- [ ] Brad: create a free Google Books key limited to the kiosk's address, and paste it into the Settings tab.
+
+**Done when**
+
+- [x] A sheet with only the old 8 genres and Tab 1 to 9 still reads with no new flags.
+- [x] Every genre fits on the bar at 1920 x 1080 and 1366 x 768, with no label cut off.
+- [x] `tests.html` passes.
+- [ ] Full Screen tried on the kiosk's own Chrome (Brad).
+
+---
+
 ## Phase 8: Seasonal scenes (after launch)
 
 **Goal:** the 13 seasonal Spotlight pages and the genre room touches.

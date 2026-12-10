@@ -15,6 +15,29 @@ const CAREFUL_RE = new RegExp(`\\b(${CAREFUL_WORDS.join('|')})\\b`, 'i');
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" };
 
+// Publisher descriptions (Apple Books especially) open with sales lines: "An instant New York
+// Times bestseller!", quoted blurbs, "This edition features sprayed edges". Students want the story.
+const HYPE_RE = /best-?sell|award finalist|finalist!|edition features|supplies last|beautifully designed|starred review|praise for|^\s*["“][^"”]{1,200}["”]\s*[—–-]/i;
+const PARAGRAPH_RE = /(?:<br\s*\/?>\s*(?:<\/?(?:b|i|em|strong)>\s*)*){2,}|<\/?p[^>]*>|\n\s*\n/i;
+const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+
+/**
+ * Drops sales paragraphs, "For fans of..." lines and a leading "From the award-winning author X
+ * comes..." clause, keeping the story. Never returns less than the first real paragraph.
+ * raw: a string, or Open Library's { type, value } object. Run before cleanSummary.
+ */
+export function trimPromo(raw) {
+  let t = typeof raw === 'object' && raw !== null ? raw.value : raw;
+  t = String(t ?? '');
+  const paras = t.split(PARAGRAPH_RE).filter((p) => p && plain(p));
+  const story = paras.filter((p) => !HYPE_RE.test(plain(p)));
+  if (!story.length) return t;
+  let out = story.join('\n\n').replace(/\s*For fans of [^.!?]*[.!?]/gi, '');
+  out = out.replace(/^(\s*(?:<[^>]+>\s*)*)From\b[^<]{0,120}?\b(?:author|illustrator|creator)s?\b[^<]{0,80}?(?:,\s+|\s+comes\s+)([a-z])/i,
+    (m, tags, first) => tags + first.toUpperCase());
+  return out;
+}
+
 /**
  * Turns a looked-up description into plain text a student can read.
  * raw: a string, or Open Library's { type, value } object.

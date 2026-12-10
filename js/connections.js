@@ -12,9 +12,9 @@ export const SAMPLE = { title: 'A Wrinkle in Time', author: "Madeleine L'Engle" 
  * Results, in order: [{ id, status }] where status is
  *   working | busy (reachable but said "too many requests") | placeholder (sent a fake image)
  *   | blocked (blocked or offline) | skipped (no sheet connected, or nothing to test)
- * deps: { fetchRaw(url) -> { ok, status, text() , json() }, imageSize(url), key, onResult(list) }
+ * deps: { fetchRaw(url) -> { ok, status, text() , json() }, imageSize(url), key, googleKey, onResult(list) }
  */
-export async function checkConnections({ fetchRaw, imageSize, key, onResult = () => {} }) {
+export async function checkConnections({ fetchRaw, imageSize, key, googleKey = '', onResult = () => {} }) {
   const results = [];
   const set = (id, status) => {
     const item = results.find((r) => r.id === id);
@@ -79,7 +79,7 @@ export async function checkConnections({ fetchRaw, imageSize, key, onResult = ()
       return img === 'skipped' ? 'working' : img;
     }),
     run('googleBooks', async () => {
-      const r = await json(SOURCES.googleBooks(SAMPLE.title, SAMPLE.author));
+      const r = await json(SOURCES.googleBooks(SAMPLE.title, SAMPLE.author, googleKey));
       return r.busy ? 'busy' : 'working';
     }),
   ]);

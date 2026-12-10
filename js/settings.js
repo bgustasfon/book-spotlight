@@ -22,6 +22,24 @@ export const THEMES = [
 const THEME_NAMES = THEMES.map((t) => t.name);
 
 const DEFAULT_TABS = ['Spotlight', ...GENRES];
+
+// Lookup Sources card (Phase 9.7): the sources the kiosk searches for covers, summaries and stars,
+// tried top to bottom. Names match the adapters in lookup.js and the sheet's dropdown.
+export const LOOKUP_SOURCES = ['Open Library', 'Wikipedia', 'Apple Books', 'Google Books'];
+const SOURCE_ALIASES = { itunes: 'Apple Books', 'apple books readers': 'Apple Books' };
+const SOURCE_NUMBERS = [1, 2, 3, 4, 5];
+
+/** Source 1 to 5 cells -> the sources to use, in order. Blanks, repeats and unknown names are skipped. */
+export function resolveSources(values) {
+  const out = [];
+  for (const raw of values) {
+    const t = String(raw ?? '').trim().toLowerCase();
+    if (!t || t === 'off') continue;
+    const name = LOOKUP_SOURCES.find((s) => s.toLowerCase() === t) ?? SOURCE_ALIASES[t];
+    if (name && !out.includes(name)) out.push(name);
+  }
+  return out;
+}
 // Tab 1 (Spotlight) plus one Tab row per genre: Tab 1 to 15 since Phase 9.
 const TAB_NUMBERS = DEFAULT_TABS.map((_, i) => i + 1);
 
@@ -52,15 +70,19 @@ const DEFS = [
   ['surprise pick chance', 'surpriseChance', { type: 'int', def: 100, min: 0, max: 100, percent: true }],
   ['surprise pick animations', 'surpriseAnimations', { type: 'bool', def: true }],
   ...TAB_NUMBERS.map((n) => [`tab ${n}`, `tab${n}`, { type: 'tab' }]),
+  ...SOURCE_NUMBERS.map((n) => [`source ${n}`, `source${n}`, { type: 'source' }]),
+  // Browser keys are public by design; the librarian limits it to the kiosk's address in Google Cloud.
+  ['google books key', 'googleBooksKey', { type: 'key', def: '' }],
 ].map(([label, key, def]) => ({ label, key, ...def }));
 
 const BY_LABEL = new Map(DEFS.map((d) => [d.label, d]));
 
 export function defaultSettings() {
   const s = {};
-  for (const d of DEFS) if (d.type !== 'tab' && !/^saying\d$/.test(d.key)) s[d.key] = d.def;
+  for (const d of DEFS) if (d.type !== 'tab' && d.type !== 'source' && !/^saying\d$/.test(d.key)) s[d.key] = d.def;
   s.sayings = ['', '', '', '', ''];
   s.tabOrder = [...DEFAULT_TABS];
+  s.sources = [...LOOKUP_SOURCES];
   return s;
 }
 
@@ -284,7 +306,7 @@ export function parseSettings(rows) {
   });
 
   for (const def of DEFS) {
-    if (def.type === 'tab' || found[def.key] === undefined) continue; // missing labels: silent default
+    if (def.type === 'tab' || def.type === 'source' || found[def.key] === undefined) continue; // missing labels: silent default
     const value = readValue(def, found[def.key], cells[def.key], issues);
     const saying = def.key.match(/^saying(\d)$/);
     if (saying) settings.sayings[Number(saying[1]) - 1] = value;
@@ -298,6 +320,11 @@ export function parseSettings(rows) {
   const tabValues = TAB_NUMBERS.map((n) => found[`tab${n}`] ?? '');
   const tabCells = TAB_NUMBERS.map((n) => cells[`tab${n}`]);
   settings.tabOrder = resolveTabOrder(tabValues, tabCells, issues);
+
+  // A sheet from before Phase 9.7 has no Lookup Sources card: keep every source, in the usual order.
+  // With the card, all five blank means "look nothing up".
+  const sourceValues = SOURCE_NUMBERS.map((n) => found[`source${n}`]);
+  if (sourceValues.some((v) => v !== undefined)) settings.sources = resolveSources(sourceValues);
 
   const themes = parseThemeCalendar(rows, issues);
   for (const [a, b] of findThemeOverlaps(themes)) {

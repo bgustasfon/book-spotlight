@@ -1,16 +1,20 @@
 // Book lookup (SPEC 6.1, 6.2): covers, summaries, ratings, pages and year.
-// Open Library first, then Wikipedia and iTunes for covers, then Google Books if it answers.
+// The sources and their order come from the Settings tab (Phase 9.7); by default Open Library,
+// then Wikipedia and Apple Books, then Google Books if it answers.
 // The network and image checks are passed in, so tests run without the internet.
 
 import { SOURCES } from './config.js';
 import { normaliseName, editDistance } from './books.js';
-import { cleanSummary } from './summaries.js';
+import { cleanSummary, trimPromo } from './summaries.js';
+import { LOOKUP_SOURCES } from './settings.js';
 
 // Bump when the shape of a result changes, so old cached results are looked up again.
-export const LOOKUP_VERSION = 2;
+export const LOOKUP_VERSION = 3;
 export const MAX_AT_ONCE = 3;
 export const PACE_MS = 400; // gap between lookup starts, so a first sync doesn't hammer the APIs
 export const RETRY_MS = 30 * 60 * 1000; // a lookup that couldn't reach a source tries again after this
+// New books often have no stars or summary anywhere yet. Ask again weekly, so they fill in once readers rate them.
+export const RECHECK_MS = 7 * 24 * 60 * 60 * 1000;
 export const MIN_RATINGS = 3;
 
 // ---------- Matching ----------
@@ -83,22 +87,133 @@ export function coverLinkUrl(link) {
 
 // ---------- One book ----------
 
+// ---------- Sources (Phase 9.7) ----------
+
+/**
+ * The sources the librarian can list on the Settings tab, in the order they are tried. Each one
+ * fills only what is still missing. To add a source: give it an adapter here, add its name to
+ * LOOKUP_SOURCES in settings.js, the sheet's dropdown, and Check connections. It must answer a
+ * browser directly (CORS) with no secret key, because the kiosk is public static files.
+ */
+const ADAPTERS = {
+  'Open Library': {
+    gives: ['cover', 'summary', 'rating', 'pages', 'year'],
+    async run({ title, author, r, fetchJson, tryCover }) {
+      try {
+        const found = await fetchJson(SOURCES.openLibrarySearch(title, author));
+        const doc = pickOpenLibrary(found?.docs, title, author);
+        if (!doc) return;
+        r.pages ??= doc.number_of_pages_median || null;
+        r.year ??= doc.first_publish_year || null;
+        if (r.rating === null) r.rating = roundRating(doc.ratings_average, doc.ratings_count);
+        if (doc.cover_i) await tryCover(SOURCES.openLibraryCover(doc.cover_i), 'Open Library');
+        if (doc.key && !r.summary) {
+          try {
+            const work = await fetchJson(SOURCES.openLibraryWork(doc.key));
+            setSummary(r, work?.description, 'Open Library');
+          } catch {
+            r.incomplete = true;
+          }
+        }
+      } catch {
+        r.incomplete = true; // the main source: try the whole book again later
+      }
+    },
+  },
+  Wikipedia: {
+    gives: ['cover'],
+    async run({ title, author, fetchJson, tryCover }) {
+      try {
+        const data = await fetchJson(SOURCES.wikipedia(title, author));
+        const page = Object.values(data?.query?.pages ?? {})[0];
+        if (page && titleMatches(title, page.title)) await tryCover(page.original?.source, 'Wikipedia');
+      } catch {
+        // A backup source; the next one in the list may still have it.
+      }
+    },
+  },
+  'Apple Books': {
+    gives: ['cover', 'summary', 'rating'],
+    async run({ title, author, r, fetchJson, tryCover }) {
+      try {
+        const data = await fetchJson(SOURCES.itunes(title, author));
+        const hits = (data?.results ?? []).filter((x) => titleMatches(title, x.trackName));
+        const hit = hits.find((x) => authorMatches(author, x.artistName)) ?? hits[0];
+        if (!hit) return;
+        if (r.rating === null) r.rating = roundRating(Number(hit.averageUserRating), Number(hit.userRatingCount));
+        setSummary(r, hit.description, 'Apple Books');
+        if (hit.artworkUrl100) await tryCover(hit.artworkUrl100.replace('100x100', '600x600'), 'iTunes');
+      } catch {
+        // A backup source.
+      }
+    },
+  },
+  'Google Books': {
+    gives: ['cover', 'summary', 'rating', 'pages', 'year'],
+    async run({ title, author, r, fetchJson, tryCover, googleBooks }) {
+      // Without a key it is often refused ("too many requests"), so one failure turns it off for the session.
+      if (googleBooks.disabled) return;
+      try {
+        const data = await fetchJson(SOURCES.googleBooks(title, author, googleBooks.key));
+        const item = (data?.items ?? []).map((x) => x.volumeInfo ?? {}).find((v) => titleMatches(title, v.title));
+        if (!item) return;
+        setSummary(r, item.description, 'Google Books');
+        if (r.rating === null) r.rating = roundRating(item.averageRating, item.ratingsCount);
+        r.pages ??= item.pageCount || null;
+        r.year ??= Number(String(item.publishedDate ?? '').slice(0, 4)) || null;
+        const thumb = item.imageLinks?.thumbnail ?? item.imageLinks?.smallThumbnail;
+        if (thumb) await tryCover(thumb.replace(/^http:/, 'https:').replace('&edge=curl', ''), 'Google Books');
+      } catch {
+        googleBooks.disabled = true;
+      }
+    },
+  },
+};
+
+export const DEFAULT_SOURCE_LIST = LOOKUP_SOURCES;
+
+function setSummary(r, raw, source) {
+  if (r.summary) return;
+  const summary = cleanSummary(trimPromo(raw));
+  if (summary) {
+    r.summary = summary;
+    r.summarySource = source;
+  }
+}
+
+const missing = (r, field) => (field === 'cover' || field === 'summary' ? !r[field] : r[field] === null);
+
+/** A short fingerprint of the source list, so cached results are looked up again when it changes. */
+export const sourcesSignature = (sources = DEFAULT_SOURCE_LIST, googleKey = '') =>
+  `${sources.join('|')}${googleKey ? '+key' : ''}`;
+
+// ---------- One book ----------
+
 /**
  * Looks one book up. deps:
  *   fetchJson(url) -> parsed JSON; throws if the source can't be reached or says no.
  *   imageSize(url) -> { width, height }, or null if the image didn't load.
- *   googleBooks: { disabled } shared for the session; set to disabled after one failure.
+ *   sources: names from the Settings tab's Lookup Sources card, tried in that order.
+ *   googleBooks: { disabled, key } shared for the session; set to disabled after one failure.
  *   now(): time stamp.
  * Never throws. A source that couldn't be reached marks the result incomplete, so it is
  * tried again later (RETRY_MS) instead of being remembered as "nothing found".
  */
-export async function lookupBook(book, { fetchJson, imageSize, googleBooks = { disabled: true }, now = Date.now }) {
+export async function lookupBook(book, {
+  fetchJson, imageSize, sources = DEFAULT_SOURCE_LIST, googleBooks = { disabled: true }, now = Date.now, keep = null,
+}) {
   const { title } = book;
   const author = firstAuthor(book.author) || book.author;
   const r = {
-    v: LOOKUP_VERSION, cover: '', coverSource: '', summary: '', summarySource: '',
+    v: LOOKUP_VERSION, src: sourcesSignature(sources, googleBooks.key), cover: '', coverSource: '', summary: '', summarySource: '',
     rating: null, pages: null, year: null, incomplete: false, at: now(),
   };
+  // A weekly re-check keeps what was already found, so an approved summary never changes under the
+  // librarian; only the gaps are asked for again.
+  if (keep) {
+    for (const f of ['cover', 'coverSource', 'summary', 'summarySource']) r[f] = keep[f] ?? r[f];
+    for (const f of ['rating', 'pages', 'year']) r[f] = keep[f] ?? null;
+  }
   const tryCover = async (url, source) => {
     if (r.cover || !url) return;
     if (goodCoverSize(await imageSize(url))) {
@@ -106,77 +221,11 @@ export async function lookupBook(book, { fetchJson, imageSize, googleBooks = { d
       r.coverSource = source;
     }
   };
-
-  // Open Library: details, cover and summary.
-  try {
-    const found = await fetchJson(SOURCES.openLibrarySearch(title, author));
-    const doc = pickOpenLibrary(found?.docs, title, author);
-    if (doc) {
-      r.pages = doc.number_of_pages_median || null;
-      r.year = doc.first_publish_year || null;
-      r.rating = roundRating(doc.ratings_average, doc.ratings_count);
-      if (doc.cover_i) await tryCover(SOURCES.openLibraryCover(doc.cover_i), 'Open Library');
-      if (doc.key) {
-        try {
-          const work = await fetchJson(SOURCES.openLibraryWork(doc.key));
-          const summary = cleanSummary(work?.description);
-          if (summary) {
-            r.summary = summary;
-            r.summarySource = 'Open Library';
-          }
-        } catch {
-          r.incomplete = true;
-        }
-      }
-    }
-  } catch {
-    r.incomplete = true;
+  for (const name of sources) {
+    const adapter = ADAPTERS[name];
+    if (!adapter || !adapter.gives.some((f) => missing(r, f))) continue;
+    await adapter.run({ title, author, r, fetchJson, tryCover, googleBooks });
   }
-
-  // Backup covers, in order.
-  if (!r.cover) {
-    try {
-      const data = await fetchJson(SOURCES.wikipedia(title, author));
-      const page = Object.values(data?.query?.pages ?? {})[0];
-      if (page && titleMatches(title, page.title)) await tryCover(page.original?.source, 'Wikipedia');
-    } catch {
-      // Wikipedia is a backup; if it's unreachable, iTunes may still have the cover.
-    }
-  }
-  // Apple Books: a backup cover, and reader ratings when Open Library has too few.
-  if (!r.cover || r.rating === null) {
-    try {
-      const data = await fetchJson(SOURCES.itunes(title, author));
-      const hits = (data?.results ?? []).filter((x) => titleMatches(title, x.trackName));
-      const hit = hits.find((x) => authorMatches(author, x.artistName)) ?? hits[0];
-      if (r.rating === null && hit) r.rating = roundRating(hit.averageUserRating, hit.userRatingCount);
-      if (hit?.artworkUrl100) await tryCover(hit.artworkUrl100.replace('100x100', '600x600'), 'iTunes');
-    } catch {
-      // Both backups failed. If Open Library worked, "no cover" is still a real answer.
-    }
-  }
-
-  // Google Books: optional, often blocked at school. One failure turns it off for the session.
-  if (!googleBooks.disabled && (!r.cover || !r.summary || r.rating === null)) {
-    try {
-      const data = await fetchJson(SOURCES.googleBooks(title, author));
-      const item = (data?.items ?? []).map((x) => x.volumeInfo ?? {}).find((v) => titleMatches(title, v.title));
-      if (item) {
-        if (!r.summary && item.description) {
-          r.summary = cleanSummary(item.description);
-          if (r.summary) r.summarySource = 'Google Books';
-        }
-        if (r.rating === null) r.rating = roundRating(item.averageRating, item.ratingsCount);
-        r.pages ??= item.pageCount || null;
-        r.year ??= Number(String(item.publishedDate ?? '').slice(0, 4)) || null;
-        const thumb = item.imageLinks?.thumbnail ?? item.imageLinks?.smallThumbnail;
-        if (thumb) await tryCover(thumb.replace(/^http:/, 'https:').replace('&edge=curl', ''), 'Google Books');
-      }
-    } catch {
-      googleBooks.disabled = true;
-    }
-  }
-
   return r;
 }
 
@@ -188,10 +237,17 @@ export async function lookupBook(book, { fetchJson, imageSize, googleBooks = { d
  */
 export function createLookups({
   cache, fetchJson, imageSize, onResult = () => {}, now = Date.now,
+  getSources = () => ({ sources: DEFAULT_SOURCE_LIST, googleKey: '' }),
   wait = (ms) => new Promise((r) => setTimeout(r, ms)), pace = PACE_MS, maxAtOnce = MAX_AT_ONCE,
 }) {
   const results = cache.load() ?? {};
-  const googleBooks = { disabled: false };
+  const googleBooks = { disabled: false, key: '' };
+  // The Settings tab can change the source list or the Google key at any sync.
+  const current = () => {
+    const { sources = DEFAULT_SOURCE_LIST, googleKey = '' } = getSources() ?? {};
+    if (googleKey !== googleBooks.key) Object.assign(googleBooks, { key: googleKey, disabled: false });
+    return { sources, sig: sourcesSignature(sources, googleKey) };
+  };
   const queue = [];
   const queued = new Set();
   const failedAt = new Map(); // in memory: a lookup that crashed outright backs off too
@@ -200,13 +256,19 @@ export function createLookups({
   let lastStart = -Infinity;
   let pumping = false;
 
-  const fresh = (res) => res && res.v === LOOKUP_VERSION && (!res.incomplete || now() - res.at < RETRY_MS);
+  const gaps = (res) => res.rating === null || !res.summary;
+  const fresh = (res) => res && res.v === LOOKUP_VERSION && res.src === current().sig
+    && (!res.incomplete || now() - res.at < RETRY_MS)
+    && (!gaps(res) || now() - res.at < RECHECK_MS);
   const needs = (key) => !fresh(results[key]) && !queued.has(key) && !(now() - (failedAt.get(key) ?? -Infinity) < RETRY_MS);
 
   async function runOne(book) {
     running += 1;
     try {
-      const res = await lookupBook(book, { fetchJson, imageSize, googleBooks, now });
+      const { sources, sig } = current();
+      const prev = results[book.key];
+      const keep = prev && prev.v === LOOKUP_VERSION && prev.src === sig ? prev : null;
+      const res = await lookupBook(book, { fetchJson, imageSize, sources, googleBooks, now, keep });
       results[book.key] = res;
       cache.save(results);
       onResult(book.key, res);

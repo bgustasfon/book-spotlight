@@ -188,7 +188,7 @@
   font-weight: 800;
 }
 
-.pm-bigs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.pm-bigs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .pm-big {
   position: relative;
   height: 180px;
@@ -408,3 +408,22 @@
 }
 .kp-key.is-small { font-size: 24px; }
 .kp-key:active { transform: translateY(2px); box-shadow: none; }
+
+/* Find Ratings (Phase 9.7): what to search, big enough to read from across the desk. */
+.rating-card { border-left-color: var(--gold, #d8a531); }
+.rt-lead { margin: 24px 0 0; font-weight: 600; }
+.rt-steps { margin: 14px 0 0; padding-left: 36px; display: grid; gap: 12px; }
+.rt-search {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 8px;
+  padding: 6px 18px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font: 700 32px/1.25 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+.rt-link { margin-top: 10px; }
+.rt-url { overflow-wrap: anywhere; user-select: all; }

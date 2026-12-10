@@ -4,6 +4,12 @@
 import { summaryState, summaryVisible } from './summaries.js';
 import { coverLinkUrl } from './lookup.js';
 
+// Find Ratings (Phase 9.7): Common Sense Media has no data feed and its terms forbid copying
+// reviews, so the kiosk never fetches it. It only shows an adult what to search on their own
+// computer, and which cell to type the stars into.
+export const RATING_SITE = 'commonsensemedia.org';
+export const ratingSearchUrl = (title) => `https://www.${RATING_SITE}/search/${encodeURIComponent(String(title).trim())}`;
+
 // Books worth looking up: ones that could reach a shelf if their summary were approved.
 export const isCandidate = (book) => book.state === 'ok' && book.status !== 'Hidden'
   && (book.genres.length > 0 || book.status === 'Spotlight + Shelf');
@@ -15,6 +21,7 @@ export const isCandidate = (book) => book.state === 'ok' && book.status !== 'Hid
  * Returns {
  *   visible: books students may see, each with summary, rating, pages, year and cover filled in,
  *   review:  auto summaries waiting for an adult, in sheet order (for Summaries to Review),
+ *   unrated: visible books with no stars once their lookup has finished (for Find Ratings),
  *   issues:  No Cover Found, Summary Needs Approval and Summary Rejected, for flags.js,
  *   states:  Map of book key -> summary state (for the debug page),
  * }
@@ -22,6 +29,7 @@ export const isCandidate = (book) => book.state === 'ok' && book.status !== 'Hid
 export function buildCatalog(books, { getInfo, linkStatus = () => undefined, store }) {
   const visible = [];
   const review = [];
+  const unrated = [];
   const issues = [];
   const states = new Map();
   let pendingCount = 0;
@@ -55,18 +63,23 @@ export function buildCatalog(books, { getInfo, linkStatus = () => undefined, sto
     }
 
     if (!summaryVisible(sum)) continue;
+    const rating = book.rating ?? info?.rating ?? null; // a typed rating always wins
     visible.push({
       ...book,
       summary: sum.text,
-      rating: book.rating ?? info?.rating ?? null, // a typed rating always wins
+      rating,
       pages: info?.pages ?? null,
       year: info?.year ?? null,
       cover,
     });
+    // Wait for the lookup to finish, so a book isn't listed while its stars may still arrive.
+    if (rating === null && info && !info.incomplete) {
+      unrated.push({ book, id: book.key, cell: book.cells?.rating ?? '', cover, url: ratingSearchUrl(book.title) });
+    }
   }
 
   // One card for every summary waiting, not one per book (SPEC 10).
   if (pendingCount) issues.unshift({ type: 'summaryNeedsApproval', why: 'pending', tab: 'Books', cells: [], count: pendingCount });
 
-  return { visible, review, issues, states };
+  return { visible, review, unrated, issues, states };
 }

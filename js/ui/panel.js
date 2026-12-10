@@ -7,6 +7,7 @@ import {
   createHold, needsPasscode, createKeypad, panelStatus, reviewSeenId, pauseLeft, formatLeft, shortKey,
 } from '../panelState.js';
 import { needsCareful } from '../summaries.js';
+import { RATING_SITE } from '../catalog.js';
 import { bookCover } from './covers.js';
 import { isReducedMotion, done, fade } from './animations.js';
 
@@ -127,7 +128,7 @@ function createCarousel({ renderItem, keyOf, emptyText, onShow = () => {} }) {
 
 /**
  * stage: the stage element.
- * getModel(): { settings, cards, review, seen, connected, demo, sync, sheetKey, switches, pauseUntil, bookCount }
+ * getModel(): { settings, cards, review, unrated, seen, connected, demo, sync, sheetKey, switches, pauseUntil, bookCount }
  * actions: { markSeen(ids), approve(id), reject(id), connect(link), disconnect(), refreshNow(),
  *            checkConnections(onResult), setSwitches(s), togglePause(), clearRibbons(), onOpenChange(open) }
  */
@@ -207,6 +208,8 @@ export function createPanel({ stage, getModel, actions }) {
     const setup = big('setup', () => showPage('setup'));
     const check = big('check', () => showPage('check'));
     const review = big('review', () => showPage('review'));
+    const ratings = big('ratings', () => showPage('ratings'));
+    ratings.badge.hidden = true; // finding stars is optional, so it never raises the owl or a badge
 
     const sw = h('section', 'pm-switches');
     sw.append(h('h3', null, P.switches), h('p', 'pp-hint', P.switchesHint));
@@ -298,6 +301,7 @@ export function createPanel({ stage, getModel, actions }) {
       check.badge.hidden = !st.checkUnseen;
       review.label.textContent = P.review(st.reviewCount);
       review.badge.hidden = !st.reviewUnseen;
+      ratings.label.textContent = P.ratings(m.unrated?.length ?? 0);
 
       soundBtn.textContent = m.switches.sound ? P.on : P.off;
       soundBtn.classList.toggle('is-on', m.switches.sound);
@@ -472,6 +476,36 @@ export function createPanel({ stage, getModel, actions }) {
     return { name: 'review', el, refresh: () => carousel.set(getModel().review) };
   }
 
+  // Find Ratings (Phase 9.7): nothing here opens a website on the kiosk. The adult reads what to
+  // search and does it on their own computer, so the kiosk stays full screen and off the web.
+  function ratingsPage() {
+    const R = P.ratingsPage;
+    const el = h('div', 'pp-carousel-page');
+    const carousel = createCarousel({
+      keyOf: (r) => r.id,
+      emptyText: R.none,
+      renderItem: (r) => {
+        const card = h('article', 'review-card rating-card');
+        const cover = bookCover({ ...r.book, cover: r.cover });
+        cover.classList.add('rc-cover');
+        const text = h('div', 'rc-text');
+        text.append(h('h3', 'rc-title', r.book.title), h('p', 'rc-author', STRINGS.openBook.by(r.book.author)));
+        const steps = h('ol', 'rt-steps');
+        const s1 = h('li', null, R.step1(RATING_SITE));
+        s1.append(h('span', 'rt-search', r.book.title));
+        steps.append(s1, h('li', null, R.step2), h('li', null, R.step3(r.cell)));
+        text.append(h('p', 'rt-lead', R.lead), steps, h('p', 'pp-hint', R.after));
+        const link = h('p', 'pp-hint rt-link', `${R.link} `);
+        link.append(h('span', 'rt-url', r.url));
+        text.append(link);
+        card.append(cover, text);
+        return card;
+      },
+    });
+    el.append(carousel.el);
+    return { name: 'ratings', el, refresh: () => carousel.set(getModel().unrated ?? []) };
+  }
+
   function keypadPage(code, onOk) {
     const el = h('div', 'pp-keypad');
     // One keypad per passcode, kept between opens, so closing the panel can't skip the lockout.
@@ -517,7 +551,7 @@ export function createPanel({ stage, getModel, actions }) {
     host.append(box);
   }
 
-  const PAGES = { main: mainPage, setup: setupPage, check: checkPage, review: reviewPage };
+  const PAGES = { main: mainPage, setup: setupPage, check: checkPage, review: reviewPage, ratings: ratingsPage };
 
   function showPage(name, built) {
     page?.leave?.();
@@ -525,7 +559,7 @@ export function createPanel({ stage, getModel, actions }) {
     body.replaceChildren(page.el);
     body.scrollTop = 0;
     backBtn.hidden = page.name === 'main' || page.name === 'keypad';
-    title.textContent = { main: P.title, setup: P.setup, check: P.checkPage.title, review: P.reviewPage.title, keypad: P.title }[page.name];
+    title.textContent = { main: P.title, setup: P.setup, check: P.checkPage.title, review: P.reviewPage.title, ratings: P.ratingsPage.title, keypad: P.title }[page.name];
     page.refresh();
   }
 

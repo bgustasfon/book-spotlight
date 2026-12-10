@@ -50,7 +50,7 @@ assets/
     page-flip.mp3  whoosh.mp3
 ```
 
-**Scene folder names:** `no-theme`, `room-adventure-fantasy`, `room-sci-fi`, `room-mystery-thrillers`, `room-scary-stories`, `room-real-life`, `room-graphic-novels`, `room-true-stories`, `room-sports`, and for Phase 8: `season-back-to-school`, `season-fall`, `season-thanksgiving`, `season-halloween`, `season-christmas`, `season-winter`, `season-lunar-new-year`, `season-valentines-day`, `season-presidents-day`, `season-st-patricks-day`, `season-spring`, `season-earth-day`, `season-summer`.
+**Scene folder names:** `no-theme`, `room-adventure-fantasy`, `room-sci-fi`, `room-mystery-thrillers`, `room-scary-stories` (Horror), `room-real-life` (Realistic Fiction), `room-graphic-novels`, `room-true-stories` (Non-Fiction), `room-sports`, the Phase 9 rooms `room-romance`, `room-historical-fiction`, `room-humor`, `room-manga`, `room-dystopian`, `room-supernatural`, and for Phase 8: `season-back-to-school`, `season-fall`, `season-thanksgiving`, `season-halloween`, `season-christmas`, `season-winter`, `season-lunar-new-year`, `season-valentines-day`, `season-presidents-day`, `season-st-patricks-day`, `season-spring`, `season-earth-day`, `season-summer`.
 
 **Decoration folder names** (`assets/touches/`, Phase 8): `back-to-school`, `fall`, `thanksgiving`, `halloween`, `christmas`, `winter`, `lunar-new-year`, `valentines-day`, `presidents-day`, `st-patricks-day`, `spring`, `earth-day`, `summer`. Each holds `top`, `middle` and `bottom`, about 240 x 240, transparent, shown at up to 110 x 110.
 
@@ -60,7 +60,8 @@ Claude draws the art in this order. The kiosk must look finished at every stage.
 
 1. **Phase 2:** the shared tent card.
 2. **Phase 6:** `no-theme`, then the eight `room-*` scenes.
-3. **Phase 8 (after launch):** the 13 `season-*` scenes and the 13 `touches/*` sets.
+3. **Phase 9:** the six new `room-*` scenes, two at a time.
+4. **Phase 8 (after launch):** the 13 `season-*` scenes and the 13 `touches/*` sets.
 
 Student pieces can arrive at any time and replace Claude's pieces one at a time (the `add-scene-art` skill).
 
