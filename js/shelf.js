@@ -83,18 +83,17 @@ export function hashString(text) {
 }
 
 // Paged bottom bar (Phase 9, SPEC 7.3). Up to 8 genres share one row, as before. With more,
-// the genres are split into pages of at most 7, balanced so no page is nearly empty
-// (9 genres: 5 + 4, not 7 + 2), and a Next page bookmark turns between them.
+// pages fill in Tab Order, 7 genres each, and only the last page can be short (9 genres: 7 + 2).
+// Genres with no books are already left out, so the ones after them move up (Brad 2026-12-10).
+// A Next page bookmark turns between pages; the bar centres a short last page.
 export const BAR_SINGLE_ROW_MAX = 8;
 export const BAR_PAGE_SIZE = 7;
 
 /** genres: the genre tabs in bar order (Spotlight left out). Returns an array of pages. */
 export function barPages(genres, size = BAR_PAGE_SIZE, singleMax = BAR_SINGLE_ROW_MAX) {
   if (genres.length <= singleMax) return [genres.slice()];
-  const count = Math.ceil(genres.length / size);
-  const per = Math.ceil(genres.length / count);
   const pages = [];
-  for (let i = 0; i < genres.length; i += per) pages.push(genres.slice(i, i + per));
+  for (let i = 0; i < genres.length; i += size) pages.push(genres.slice(i, i + size));
   return pages;
 }
 

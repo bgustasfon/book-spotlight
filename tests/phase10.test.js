@@ -110,3 +110,57 @@ group('Phase 10: Brad\'s fixes (2026-12-10)', () => {
     }
   });
 });
+
+group('Phase 10: covers for titles with a subtitle or a series name (2026-12-11)', () => {
+  test('a spaced dash starts a subtitle, like a colon', async () => {
+    const { titleMatches } = await import('../js/lookup.js');
+    assert(titleMatches('THE NEVERFEAR - IMPOSSIBLE CREATURES BOOK 3', 'The Neverfear'));
+    assert(!titleMatches('Spider-Man', 'Spider'), 'a dash inside a word is not a subtitle');
+  });
+  test('in a series, the exact whole title wins over another book of the series', async () => {
+    const { lookupBook } = await import('../js/lookup.js');
+    const results = [
+      { trackName: 'History Smashers: The Great Chicago Fire', artistName: 'Kate Messner', artworkUrl100: 'https://x/fire/100x100bb.jpg' },
+      { trackName: 'History Smashers: The Space Race', artistName: 'Kate Messner', artworkUrl100: 'https://x/space/100x100bb.jpg' },
+    ];
+    const r = await lookupBook({ title: 'HISTORY SMASHERS - THE SPACE RACE', author: 'Kate Messner' }, {
+      sources: ['Apple Books'], fetchJson: async () => ({ results }), imageSize: async () => ({ width: 400, height: 600 }),
+    });
+    assertEqual(r.cover, 'https://x/space/600x600bb.jpg');
+  });
+  test('a series name finds its books by number', async () => {
+    const { seriesNumber } = await import('../js/lookup.js');
+    assertEqual([
+      seriesNumber('RIVAL HIGH', "Avery's Story: A NEXT Novel (Rival High #1)"),
+      seriesNumber('RIVAL HIGH', "Madison's Story: A NEXT Novel (Rival High #2)"),
+      seriesNumber('RIVAL HIGH', 'Rival'),
+      seriesNumber('Wings of Fire', 'The Dragonet Prophecy (Wings of Fire, Book 1)'),
+    ], [1, 2, null, 1]);
+  });
+  test('Apple Books picks book 1 of the series by the right author', async () => {
+    const { lookupBook } = await import('../js/lookup.js');
+    const results = [
+      { trackName: "Madison's Story: A NEXT Novel (Rival High #2)", artistName: 'Candace Buford', artworkUrl100: 'https://x/2/100x100bb.jpg' },
+      { trackName: "Avery's Story: A NEXT Novel (Rival High #1)", artistName: 'Candace Buford', artworkUrl100: 'https://x/1/100x100bb.jpg' },
+      { trackName: 'Rival', artistName: 'Sara Bennett Wealer', artworkUrl100: 'https://x/3/100x100bb.jpg' },
+    ];
+    const r = await lookupBook({ title: 'RIVAL HIGH', author: 'Candace Buford' }, {
+      sources: ['Apple Books'], fetchJson: async () => ({ results }), imageSize: async () => ({ width: 400, height: 600 }),
+    });
+    assertEqual(r.cover, 'https://x/1/600x600bb.jpg');
+  });
+});
+
+group('Phase 10: ": A Novel" (2026-12-11)', () => {
+  test('"Soundtrack: A Novel" counts as the exact title SOUNDTRACK, and keeps the store order', async () => {
+    const { lookupBook } = await import('../js/lookup.js');
+    const results = [
+      { trackName: 'Soundtrack: A Novel', artistName: 'Jason Reynolds', artworkUrl100: 'https://x/en/100x100bb.jpg' },
+      { trackName: 'Soundtrack', artistName: 'Jason Reynolds', artworkUrl100: 'https://x/nl/100x100bb.jpg' },
+    ];
+    const r = await lookupBook({ title: 'SOUNDTRACK', author: 'Jason Reynolds' }, {
+      sources: ['Apple Books'], fetchJson: async () => ({ results }), imageSize: async () => ({ width: 400, height: 600 }),
+    });
+    assertEqual(r.cover, 'https://x/en/600x600bb.jpg');
+  });
+});

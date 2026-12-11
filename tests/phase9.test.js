@@ -19,10 +19,10 @@ group('Phase 9: paged bottom bar (7.3)', () => {
     assertEqual(pages.map((p) => p.length), [7, 7]);
     assertEqual(pages.flat(), GENRES);
   });
-  test('pages are balanced: 9 genres are 5 + 4, never 7 + 2', () => {
-    assertEqual(barPages(GENRES.slice(0, 9)).map((p) => p.length), [5, 4]);
+  test('pages fill 7 at a time in Tab Order: 9 genres are 7 + 2 (Brad 2026-12-10)', () => {
+    assertEqual(barPages(GENRES.slice(0, 9)).map((p) => p.length), [7, 2]);
     assertEqual(barPages(GENRES.slice(0, 13)).map((p) => p.length), [7, 6]);
-    assertEqual(barPages(GENRES.slice(0, 15).concat(['A', 'B'])).map((p) => p.length), [6, 6, 4]);
+    assertEqual(barPages(GENRES.slice(0, 15).concat(['A', 'B'])).map((p) => p.length), [7, 7, 2]);
   });
   test('pageOf finds the page holding a shelf; Spotlight is on none', () => {
     const pages = barPages(GENRES);

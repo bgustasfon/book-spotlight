@@ -69,10 +69,29 @@ const BACK_ICON = 'M20 12H6M11 6.5L5.5 12l5.5 5.5';
 /**
  * Bottom bar (SPEC 7.3). tabs: ['Spotlight', ...this page's genres]. sceneForTab gives each tab's
  * colour and motif. Rebuilds only when the tabs or the page change; otherwise just moves the
- * highlight. paging: null on one page, else { page, count, onNext } (Phase 9): the genres are
- * followed by a Next page bookmark with one dot per page. There are no blank spaces: the
- * bookmarks on each page stretch to fill the bar, so a short page never leaves a gap (Brad 2026-12-10).
+ * highlight. paging: null on one page, else { page, count, size, onNext } (Phase 9): the genres are
+ * followed by a Next page bookmark with one dot per page. Bookmarks are the same width on every
+ * page; a short last page is centred, with the empty space split between the two ends (Brad 2026-12-10).
  */
+// A short page leaves room for `missing` bookmarks. Two spacers take that room, half at each end,
+// so the row is centred and every bookmark keeps its width. A bookmark is flex 1 with a 12 px gap
+// after it, so each spacer grows missing / 2 and adds (12 x missing - 24) / 2 px (its own two gaps
+// are already there).
+const BAR_GAP = 12;
+function shortPageSpacers(missing) {
+  if (missing <= 0) return null;
+  const extra = (BAR_GAP * missing - 2 * BAR_GAP) / 2;
+  const spacer = () => {
+    const s = document.createElement('span');
+    s.className = 'bm-gap';
+    s.setAttribute('aria-hidden', 'true');
+    s.style.flex = `${missing / 2} 1 0`;
+    s.style.marginRight = `${extra}px`;
+    return s;
+  };
+  return [spacer(), spacer()];
+}
+
 export function renderBottomBar(bar, {
   tabs, current, sceneForTab, motifPath, onSelect, onSurprise, onArtBy = null, paging = null,
 }) {
@@ -84,6 +103,8 @@ export function renderBottomBar(bar, {
     if (paging) bar.dataset.page = String(paging.page);
     else delete bar.dataset.page;
     bar.replaceChildren();
+    const spacers = paging ? shortPageSpacers(paging.size - (tabs.length - 1)) : null;
+    if (spacers) bar.append(spacers[0]);
     for (const tab of tabs) {
       const scene = sceneForTab(tab);
       const b = document.createElement('button');
@@ -144,6 +165,7 @@ export function renderBottomBar(bar, {
     surprise.addEventListener('click', () => onSurprise());
     pressable(surprise);
     bar.append(surprise);
+    if (spacers) bar.append(spacers[1]);
     // Art by (7.3, 7.5): small and quiet, only when there are student credits.
     if (onArtBy) {
       const art = document.createElement('button');

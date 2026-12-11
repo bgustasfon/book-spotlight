@@ -274,7 +274,8 @@
 
 .surprise-me { --accent: #f2c14e; flex: 1.35 1 0; }
 
-/* Paged bar (Phase 9): no blank spaces; a page with fewer genres has wider bookmarks that fill the bar. */
+/* Paged bar (Phase 9): a short last page is centred between two spacers (stage.js). */
+.bm-gap { min-width: 0; }
 .next-page { --accent: #d9c7a3; }
 .next-page .bm-ribbon {
   background:

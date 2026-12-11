@@ -9,7 +9,7 @@ import { cleanSummary, trimPromo } from './summaries.js';
 import { LOOKUP_SOURCES } from './settings.js';
 
 // Bump when the shape of a result changes, so old cached results are looked up again.
-export const LOOKUP_VERSION = 4;
+export const LOOKUP_VERSION = 5;
 export const MAX_AT_ONCE = 3;
 export const PACE_MS = 400; // gap between lookup starts, so a first sync doesn't hammer the APIs
 export const RETRY_MS = 30 * 60 * 1000; // a lookup that couldn't reach a source tries again after this
@@ -19,9 +19,24 @@ export const MIN_RATINGS = 3;
 
 // ---------- Matching ----------
 
-// Title core: no leading article, no "(novel)" or "(Book 1)", nothing after a colon.
+// A subtitle can follow a colon or a spaced dash: "THE NEVERFEAR - IMPOSSIBLE CREATURES BOOK 3".
+// Searches still use the whole title, because in a series like "HISTORY SMASHERS - THE SPACE RACE"
+// the part after the dash names the book; an exact whole-title match is always preferred.
+const SUBTITLE = /:|\s[-\u2013\u2014]\s/;
+// ": A Novel" is not part of the name: "SOUNDTRACK" is exactly "Soundtrack: A Novel" (the store also
+// lists a Dutch "Soundtrack", which must not win just for having no subtitle).
+const plainTitle = (t) => String(t ?? '').replace(/\s*(?::|\(|\s[-\u2013\u2014]\s)\s*an?\s+novel\)?\s*$/i, '');
+const exactTitle = (wanted, found) => !!found && normaliseName(plainTitle(wanted)) === normaliseName(plainTitle(found));
+
+/** Best match first: the exact whole title, then the right author, then the list's own order. */
+function rankHits(hits, title, author, titleOf, authorOf) {
+  const score = (x) => (exactTitle(title, titleOf(x)) ? 2 : 0) + (authorMatches(author, authorOf(x)) ? 1 : 0);
+  return hits.map((x, i) => ({ x, i, s: score(x) })).sort((a, b) => b.s - a.s || a.i - b.i).map(({ x }) => x);
+}
+
+// Title core: no leading article, no "(novel)" or "(Book 1)", nothing after a colon or spaced dash.
 function core(title) {
-  const t = String(title ?? '').replace(/\([^)]*\)/g, '').split(':')[0];
+  const t = String(title ?? '').replace(/\([^)]*\)/g, '').split(SUBTITLE)[0];
   return normaliseName(t.replace(/^\s*(the|a|an)\s+/i, ''));
 }
 
@@ -33,6 +48,15 @@ export function titleMatches(wanted, found) {
   if (!a || !b) return false;
   if (a === b) return true;
   return Math.min(a.length, b.length) >= 6 && editDistance(a, b) <= 2;
+}
+
+/**
+ * When the sheet names a series rather than a book ("RIVAL HIGH"), stores list the books as
+ * "Avery's Story: A NEXT Novel (Rival High #1)". Returns the book's number in that series, or null.
+ */
+export function seriesNumber(wanted, found) {
+  const m = String(found ?? '').match(/\(([^()#]+?),?\s*(?:#|book\s+)(\d+(?:\.\d+)?)\)/i);
+  return m && core(m[1]) && core(m[1]) === core(wanted) ? Number(m[2]) : null;
 }
 
 /**
@@ -60,7 +84,7 @@ export function pickOpenLibrary(docs = [], title, author) {
   let best = null;
   docs.forEach((doc, i) => {
     if (!titleMatches(title, doc.title)) return;
-    const score = (core(doc.title) === core(title) ? 4 : 0)
+    const score = (exactTitle(title, doc.title) ? 8 : 0) + (core(doc.title) === core(title) ? 4 : 0)
       + (authorMatches(author, doc.author_name) ? 2 : 0)
       + (doc.cover_i ? 1 : 0);
     if (!best || score > best.score || (score === best.score && i < best.i)) best = { doc, score, i };
@@ -137,8 +161,15 @@ const ADAPTERS = {
     async run({ title, author, r, fetchJson, tryCover }) {
       try {
         const data = await fetchJson(SOURCES.itunes(title, author));
-        const hits = (data?.results ?? []).filter((x) => titleMatches(title, x.trackName));
-        const hit = hits.find((x) => authorMatches(author, x.artistName)) ?? hits[0];
+        const results = data?.results ?? [];
+        const hits = results.filter((x) => titleMatches(title, x.trackName));
+        // A series name in the sheet: the first book of that series by this author.
+        const series = results
+          .map((x) => ({ x, n: seriesNumber(title, x.trackName) }))
+          .filter(({ x, n }) => n !== null && authorMatches(author, x.artistName))
+          .sort((a, b) => a.n - b.n)
+          .map(({ x }) => x);
+        const hit = rankHits(hits, title, author, (x) => x.trackName, (x) => x.artistName)[0] ?? series[0];
         if (!hit) return;
         if (r.rating === null) r.rating = roundRating(Number(hit.averageUserRating), Number(hit.userRatingCount));
         setSummary(r, hit.description, 'Apple Books');
@@ -155,7 +186,9 @@ const ADAPTERS = {
       if (googleBooks.disabled) return;
       try {
         const data = await fetchJson(SOURCES.googleBooks(title, author, googleBooks.key));
-        const item = (data?.items ?? []).map((x) => x.volumeInfo ?? {}).find((v) => titleMatches(title, v.title));
+        const items = (data?.items ?? []).map((x) => x.volumeInfo ?? {}).filter((v) => titleMatches(title, v.title));
+        const fullTitle = (v) => (v.subtitle ? `${v.title}: ${v.subtitle}` : v.title);
+        const item = rankHits(items, title, author, fullTitle, (v) => v.authors)[0];
         if (!item) return;
         setSummary(r, item.description, 'Google Books');
         if (r.rating === null) r.rating = roundRating(item.averageRating, item.ratingsCount);

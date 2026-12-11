@@ -8,7 +8,7 @@ import { load, save, remove } from './storage.js';
 import { createSheetSync, liveLoader, loadDemoTabs, extractKey } from './sheet.js';
 import { defaultSettings } from './settings.js';
 import {
-  SPOTLIGHT, buildPools, visibleTabs, sayingsFor, barPages, pageOf,
+  SPOTLIGHT, buildPools, visibleTabs, sayingsFor, barPages, pageOf, BAR_PAGE_SIZE,
 } from './shelf.js';
 import {
   composeSpotlight, composeGenre, surpriseFor, canRefresh, refreshDue, refreshCount, planRefresh,
@@ -427,7 +427,7 @@ function renderBar(current = state.current) {
     tabs: [SPOTLIGHT, ...pages[barState.page]], current, sceneForTab, motifPath, onSelect: selectTab, onSurprise: surpriseMe,
     onArtBy: credits.length ? () => creditsScreen.open() : null,
     paging: pages.length > 1
-      ? { page: barState.page, count: pages.length, onNext: () => turnBarPage(pages.length) }
+      ? { page: barState.page, count: pages.length, size: BAR_PAGE_SIZE, onNext: () => turnBarPage(pages.length) }
       : null,
   });
 }
