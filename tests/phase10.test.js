@@ -44,7 +44,7 @@ group('Phase 10: Teacher Picks', () => {
     const issues = [];
     const order = resolveTabOrder(['Spotlight', ...GENRES.slice(0, 4), 'teacher picks'], [], issues);
     assertEqual(order.slice(0, 7), ['Spotlight', ...GENRES.slice(0, 4), TEACHER_PICKS, GENRES[4]]);
-    assertEqual([order.length, issues.length], [GENRES.length + 2, 0]);
+    assertEqual([order.length, issues.length], [GENRES.length + 5, 0]);
     resolveTabOrder(['Spotlight', 'Teacher Picks', 'Teacher Picks'], ['F34', 'F35', 'F36'], issues);
     assertEqual(issues.map((i) => [i.type, i.cells[0]]), [['duplicateTab', 'F36']]);
   });

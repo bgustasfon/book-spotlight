@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2000 280" aria-hidden="true">
+  <!-- room-monthly-read middle surface: a display table with a teal cloth. Palette: mint wall #e2f0ee to #9ccac4, teal #1f6f6a/#14504c, gold #f0b63c, coral #e8735a, cream #fffaf0, outline #1f2a2c. Standing edge is y = 0. -->
+  <defs><style>.o{stroke:#1f2a2c;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.l{fill:none;stroke:#1f2a2c;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <path d="M4 108H1996" stroke="#f0b63c" stroke-width="8"/>
+  <rect x="4" y="38" width="1992" height="90" fill="#1f6f6a" class="o"/>
+  <rect x="4" y="4" width="1992" height="38" rx="6" fill="#b98a5e"/>
+  <rect x="8" y="6" width="1984" height="10" fill="#fffaf0" opacity="0.4"/>
+  <rect x="4" y="4" width="1992" height="38" rx="6" fill="none" class="o"/>
+</svg>

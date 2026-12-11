@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 130" aria-hidden="true">
+  <!-- Author Spotlight extra: camera flashes above the signing table. CSS twinkles them. Palette: warm wall #f3e4d8 to #caa694, velvet red #9e2b3a/#6e1c28, navy #26324f, gold #e7b84f, cream #fff4e4, outline #24161c. -->
+  <path d="M40 18L44.7 35.3L62 40L44.7 44.7L40 62L35.3 44.7L18 40L35.3 35.3Z" fill="#fff4e4"/><circle cx="40" cy="40" r="20" fill="#e7b84f" opacity="0.25"/><path d="M180 74L183.4 86.6L196 90L183.4 93.4L180 106L176.6 93.4L164 90L176.6 86.6Z" fill="#fff4e4"/><circle cx="180" cy="90" r="14" fill="#e7b84f" opacity="0.25"/><path d="M320 10L324.2 25.8L340 30L324.2 34.2L320 50L315.8 34.2L300 30L315.8 25.8Z" fill="#fff4e4"/><circle cx="320" cy="30" r="18" fill="#e7b84f" opacity="0.25"/>
+</svg>

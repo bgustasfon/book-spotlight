@@ -267,6 +267,6 @@ group('Stand-in covers and scenes (SPEC 6.3, 9.4)', () => {
   test('every tab has a scene, and unknown tabs fall back to Spotlight', () => {
     for (const tab of DEFAULT_ORDER) assertEqual(sceneForTab(tab).tab, tab);
     assertEqual(sceneForTab('Poetry').id, 'no-theme');
-    assertEqual(SCENES.filter((s) => s.kind !== 'season').length, 15);
+    assertEqual(SCENES.filter((s) => s.kind !== 'season').length, 19);
   });
 });

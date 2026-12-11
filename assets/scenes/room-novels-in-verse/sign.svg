@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 220" aria-hidden="true">
+  <!-- Novels in Verse sign: a cafe sign with a feather quill at each end. Palette: latte wall #f4e6d4 to #d9b99a, wood #a8714a/#6e4630, teal #3f7f7a, mug coral #e9876a, cream #fff6ea, outline #3b2a22. Blank: the kiosk writes the title in #fff6ea. The middle 80% is flat #5a3a2a. -->
+  <path d="M200 0V26M1400 0V26" stroke="#3b2a22" stroke-width="8" stroke-linecap="round"/>
+  <g fill="#fff6ea" stroke="#3b2a22" stroke-width="6"><circle cx="200" cy="28" r="10"/><circle cx="1400" cy="28" r="10"/></g>
+  <path d="M66 46H1534Q1572 46 1572 84V170Q1572 206 1534 206H66Q28 206 28 170V84Q28 46 66 46Z" fill="#3b2a22" opacity="0.22" transform="translate(6 8)"/>
+  <path d="M66 38H1534Q1572 38 1572 76V166Q1572 204 1534 204H66Q28 204 28 166V76Q28 38 66 38Z" fill="#5a3a2a" stroke="#3b2a22" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M74 58H1526Q1552 58 1552 84V158Q1552 184 1526 184H74Q48 184 48 158V84Q48 58 74 58Z" fill="none" stroke="#fff6ea" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
+  <g fill="#fff6ea" stroke="#3b2a22" stroke-width="5"><path d="M86 140q20-60 70-80q-10 50-50 90z"/><path d="M1514 140q-20-60-70-80q10 50 50 90z"/></g><path d="M106 150l-18 30M1494 150l18 30" stroke="#3b2a22" stroke-width="5" stroke-linecap="round"/>
+</svg>

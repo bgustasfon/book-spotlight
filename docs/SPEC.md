@@ -70,6 +70,7 @@ Row 1 is the header row. Match columns by the header text **before the first ope
 | `Star Rating (auto-fills if left blank)` | `rating` | No | Number from 1 to 5, decimals allowed |
 | `Teacher Pick (optional)` | `teacherPick` | No | A teacher's name (Phase 10). Puts the book on the Teacher Picks tab |
 | `Why I Recommend It (optional)` | `teacherNote` | No | The teacher's note, shown as typed with no approval. Ignored when Teacher Pick is blank |
+| `Monthly Read (optional)` | `monthlyRead` | No | `Yes` dropdown (Phase 11). `Yes`, `Y`, `TRUE`, `X` or a tick puts the book on the Monthly Read tab |
 
 Rows go down to row 1000. Track each book's **sheet row number** (header is row 1) and the **column letter** of each field, for flag cell references.
 
@@ -111,7 +112,8 @@ The Settings tab is a visual card layout. Some labels include a grey default hin
 | surprise pick animations | `surpriseAnimations` | bool | `TRUE` | TRUE or FALSE |
 | source 1 ... source 5 | `sources` | list | `Open Library`, `Wikipedia`, `Apple Books`, `Google Books`, blank | Dropdowns; see 6.1 |
 | google books key | `googleBooksKey` | text | blank | Optional. A browser key limited to the kiosk's address (6.1) |
-| tab 1 ... tab 16 | `tabOrder[0..15]` | text | Tab 1 = `Spotlight`, Tab 2 = `Teacher Picks`, Tabs 3 to 16 = the genres in the order listed in 3.2 | Tab 1 is always Spotlight regardless of value. A sheet with only Tab 1 to 9 or 1 to 15 still works: genres it leaves out follow in default order, and Teacher Picks goes right after Spotlight when no row names it. |
+| tab 1 ... tab 20 | `tabOrder[0..19]` | text | Tab 1 = `Spotlight`, Tab 2 = `Teacher Picks`, Tabs 3 to 17 = the genres in the order listed in 3.2, then `New to SGMS`, `Author Spotlight`, `Monthly Read` | Tab 1 is always Spotlight regardless of value. A sheet with fewer Tab rows still works: genres it leaves out follow in default order, Teacher Picks goes right after Spotlight, and the three Phase 11 tabs go at the end, when no row names them. |
+| featured author | `authorSpotlight` | text | blank | Phase 11. Books by this author fill the Author Spotlight tab, and the name shows on the room's easel. Blank: the tab is empty, so it is hidden. Not labelled "Author Spotlight", which is a Tab row value. |
 
 **Theme Calendar block:** find the cell whose text is `Theme` with `On`, `Start`, `End` in the three cells to its right. Each following row, until the Theme cell is blank, is one theme: name, On (`TRUE`/`FALSE`), Start and End written like `Aug 1` (month abbreviation, day, no year).
 
@@ -322,6 +324,9 @@ Claude draws a finished SVG version of every art piece. Students in the school's
 - **O**: visible books with status Shelf Only.
 - **G(genre)**: visible books (S or O) that have that genre.
 - **G(Teacher Picks)** (Phase 10): visible books (S or O) with a name in Teacher Pick. A picked book with no genre still counts, even if it is Shelf Only. The Teacher Picks tab fills like a genre tab (8.3).
+- **G(New to SGMS)** (Phase 11): the 18 visible books lowest in the Books tab, newest (lowest row) first. The 6 newest are pinned: they are always on the shelf and Shelf Refresh never swaps them; the other 3 slots rotate through books 7 to 18.
+- **G(Author Spotlight)** (Phase 11): visible books whose Author cell names the Featured Author. Names are compared whole, ignoring case, accents and spacing; a single typed word matches a surname; a cell with several authors (split on `&`, `,`, `;`, `and`) matches any of them.
+- **G(Monthly Read)** (Phase 11): visible books marked in Monthly Read.
 
 Each shelf (the Spotlight page and each genre tab) keeps its own current assignment of up to 9 slots while the app runs.
 
@@ -401,6 +406,7 @@ A teacher panel switch. Freezes Shelf Refresh and surprise pick changes on all s
 
 - **Spotlight page:** the active theme's seasonal scene, or the No Theme scene (polished wooden shelves).
 - **Teacher Picks (Phase 10):** the same scene as the Spotlight page.
+- **Phase 11 tabs:** each has its own room: Novels in Verse (a café with a writer's nook), New to SGMS (a Wildcats welcome hall in purple and black with the school logo), Author Spotlight (a book signing, with the Featured Author's name on an easel under "Meet the Author"), Monthly Read (a fixed display room with a calendar).
 - **Genre tabs:** always their own room. When a theme is active and `seasonalTouches` is TRUE, add that theme's genre room touches (9.3).
 - **Until Phase 8:** seasonal scenes and touches are not drawn yet. While a seasonal scene's folder has no art at all, the Spotlight page uses the No Theme scene and genre rooms get no touches. Theme resolution, its flags and `?date=` still work fully, so adding a season's art later needs no code changes.
 

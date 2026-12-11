@@ -1,7 +1,9 @@
 // Which books go in which slot (SPEC 8.1 to 8.3, 8.10 sayings). Pure functions only.
 // Phase 2 picks at random; Phase 5 swaps in fairness weighting, surprise picks and refresh.
 
-import { GENRES, TEACHER_PICKS } from './books.js';
+import {
+  GENRES, TEACHER_PICKS, NEW_TO_SGMS, AUTHOR_SPOTLIGHT, MONTHLY_READ, normaliseName,
+} from './books.js';
 
 export const SLOT_COUNT = 9;
 export const SPOTLIGHT = 'Spotlight';
@@ -18,16 +20,47 @@ export function seededRandom(seed = 1) {
   };
 }
 
+// New to SGMS (Phase 11): the 18 newest books. The 6 newest always stay on the shelf; the other
+// 3 spots rotate through the next 12, so the newest books never leave (Brad 2026-12-11).
+export const NEW_POOL = 18;
+export const NEW_PINNED = 6;
+
 /**
- * books: the visible books only (catalog.js applies the summary rule, SPEC 4.3).
- * Returns { S, O, G } where G maps each genre, and Teacher Picks, to its books (S and O).
+ * Author Spotlight (Phase 11): does this Author cell list the author typed in Settings?
+ * Whole names are compared without spaces, case or accents; a single typed word matches a surname.
+ * Several authors in one cell ("A & B", "A, B", "A and B") are checked one by one.
  */
-export function buildPools(books) {
+export function byAuthor(wanted, authorCell) {
+  const want = normaliseName(wanted);
+  if (!want) return false;
+  const oneWord = !/\s/.test(String(wanted).trim());
+  return String(authorCell ?? '').split(/&|,|;|\band\b/i).some((name) => {
+    const n = normaliseName(name);
+    if (!n) return false;
+    if (n === want) return true;
+    return oneWord && normaliseName(name.trim().split(/\s+/).pop()) === want;
+  });
+}
+
+/**
+ * books: the visible books only (catalog.js applies the summary rule, SPEC 4.3), in sheet row order.
+ * options.authorSpotlight: the name typed in Settings (blank = no Author Spotlight tab).
+ * Returns { S, O, G, pinned } where G maps each genre and special tab to its books (S and O),
+ * and pinned maps a tab to the keys that must always be on its shelf (New to SGMS).
+ */
+export function buildPools(books, { authorSpotlight = '' } = {}) {
   const S = books.filter((b) => b.status === 'Spotlight + Shelf');
   const O = books.filter((b) => b.status === 'Shelf Only');
-  const G = new Map(GENRES.map((g) => [g, books.filter((b) => b.status !== 'Hidden' && b.genres.includes(g))]));
-  G.set(TEACHER_PICKS, books.filter((b) => b.status !== 'Hidden' && b.teacherPick));
-  return { S, O, G };
+  const shown = books.filter((b) => b.status !== 'Hidden');
+  const G = new Map(GENRES.map((g) => [g, shown.filter((b) => b.genres.includes(g))]));
+  G.set(TEACHER_PICKS, shown.filter((b) => b.teacherPick));
+  // The lowest rows on the Books tab are the newest.
+  const newest = shown.slice().sort((a, b) => (b.row ?? 0) - (a.row ?? 0)).slice(0, NEW_POOL);
+  G.set(NEW_TO_SGMS, newest);
+  G.set(AUTHOR_SPOTLIGHT, shown.filter((b) => byAuthor(authorSpotlight, b.author)));
+  G.set(MONTHLY_READ, shown.filter((b) => b.monthlyRead));
+  const pinned = new Map([[NEW_TO_SGMS, new Set(newest.slice(0, NEW_PINNED).map((b) => b.key))]]);
+  return { S, O, G, pinned };
 }
 
 // The books a shelf may draw from (8.2, 8.3). Shelf Only books never fill the Spotlight page here.

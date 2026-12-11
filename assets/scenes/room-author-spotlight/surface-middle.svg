@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2000 280" aria-hidden="true">
+  <!-- room-author-spotlight middle surface: a signing table with a red velvet cloth. Palette: warm wall #f3e4d8 to #caa694, velvet red #9e2b3a/#6e1c28, navy #26324f, gold #e7b84f, cream #fff4e4, outline #24161c. Standing edge is y = 0. -->
+  <defs><style>.o{stroke:#24161c;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.l{fill:none;stroke:#24161c;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <path d="M4 158H1996" stroke="#e7b84f" stroke-width="8"/>
+  <rect x="4" y="38" width="1992" height="120" fill="#9e2b3a" class="o"/>
+  <rect x="4" y="4" width="1992" height="38" rx="6" fill="#8a5a3a"/>
+  <rect x="8" y="6" width="1984" height="10" fill="#fff4e4" opacity="0.4"/>
+  <rect x="4" y="4" width="1992" height="38" rx="6" fill="none" class="o"/>
+</svg>

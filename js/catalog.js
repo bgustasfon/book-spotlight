@@ -15,7 +15,7 @@ export const TEACHER_NOTE_MAX = 220;
 
 // Books worth looking up: ones that could reach a shelf if their summary were approved.
 export const isCandidate = (book) => book.state === 'ok' && book.status !== 'Hidden'
-  && (book.genres.length > 0 || book.status === 'Spotlight + Shelf' || Boolean(book.teacherPick));
+  && (book.genres.length > 0 || book.status === 'Spotlight + Shelf' || Boolean(book.teacherPick) || Boolean(book.monthlyRead));
 
 /**
  * books: parseBooks().books. getInfo(key): lookup result or undefined.

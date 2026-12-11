@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 390 140" aria-hidden="true">
+  <!-- Novels in Verse extra: warm light under the two pendant lamps. CSS makes it breathe. Palette: latte wall #f4e6d4 to #d9b99a, wood #a8714a/#6e4630, teal #3f7f7a, mug coral #e9876a, cream #fff6ea, outline #3b2a22. -->
+  <defs><radialGradient id="g"><stop offset="0" stop-color="#f2c46d" stop-opacity="0.7"/><stop offset="1" stop-color="#f2c46d" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="90" cy="70" rx="90" ry="70" fill="url(#g)"/><ellipse cx="300" cy="70" rx="90" ry="70" fill="url(#g)"/>
+</svg>

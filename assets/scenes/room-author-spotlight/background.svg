@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1080" aria-hidden="true">
+  <!-- Author Spotlight background: a book signing, with a "Meet the Author" easel under a spotlight (the kiosk writes the heading and the author's name on its board, x 96-404, y 316-584), a velvet rope, and a signing table with stacks of books and a pen. Palette: warm wall #f3e4d8 to #caa694, velvet red #9e2b3a/#6e1c28, navy #26324f, gold #e7b84f, cream #fff4e4, outline #24161c. Busy detail stays outside x 460-1460; the middle is a soft wash. -->
+  <defs>
+  <style>.o{stroke:#24161c;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}.l{fill:none;stroke:#24161c;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}</style>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e4d8"/><stop offset="1" stop-color="#caa694"/></linearGradient>
+  <pattern id="paper" width="110" height="110" patternUnits="userSpaceOnUse"><path d="M0 0H110" stroke="#caa694" stroke-width="2" opacity="0.4"/><path d="M55 30l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#caa694" opacity="0.5"/></pattern>
+  <pattern id="carpet" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#6e1c28"/><path d="M0 40L40 0L80 40L40 80Z" fill="#9e2b3a" opacity="0.6"/></pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#wall)"/>
+  <rect width="1920" height="870" fill="url(#paper)"/>
+  <rect width="1920" height="20" fill="#fff4e4"/><path d="M0 20H1920" class="l"/>
+  <ellipse cx="960" cy="520" rx="560" ry="420" fill="#fff4e4" opacity="0.3"/>
+  <rect y="866" width="1920" height="34" fill="#fff4e4"/><path d="M0 866H1920" class="l"/>
+  <rect y="900" width="1920" height="180" fill="url(#carpet)"/><path d="M0 900H1920" class="l"/>
+  <path d="M150 860L210 620M350 860L290 620M250 610V870" class="l" style="stroke:#5a3a24;stroke-width:14"/>
+  <path d="M130 640H370" class="l" style="stroke:#8a5a3a;stroke-width:12"/>
+  <rect x="80" y="300" width="340" height="300" rx="10" fill="#e7b84f" class="o"/>
+  <rect x="96" y="316" width="308" height="268" rx="6" fill="#26324f"/>
+  <rect x="108" y="328" width="284" height="244" rx="4" fill="none" stroke="#e7b84f" stroke-width="3" stroke-dasharray="3 9"/>
+  <path d="M210 300l40-34 40 34" class="l" style="stroke:#5a3a24;stroke-width:10"/>
+  <path d="M210 40h80l-10 40h-60z" fill="#26324f" class="o"/>
+  <path d="M220 80L60 600H440L280 80Z" fill="#fff4e4" opacity="0.18"/>
+  <path d="M90 766q160 70 320 0" fill="none" stroke="#9e2b3a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M90 760V866M410 760V866" class="l" style="stroke:#e7b84f;stroke-width:14"/>
+  <g fill="#e7b84f" class="o"><circle cx="90" cy="754" r="14"/><circle cx="410" cy="754" r="14"/><ellipse cx="90" cy="866" rx="30" ry="8"/><ellipse cx="410" cy="866" rx="30" ry="8"/></g>
+  <rect x="1500" y="640" width="390" height="30" rx="6" fill="#8a5a3a" class="o"/>
+  <path d="M1500 670H1890V866H1500Z" fill="#9e2b3a" class="o"/>
+  <path d="M1500 700H1890" stroke="#e7b84f" stroke-width="8"/>
+  <path d="M1540 700v166M1640 700v166M1750 700v166M1850 700v166" stroke="#6e1c28" stroke-width="4" opacity="0.6"/>
+  <rect x="1520" y="620" width="70" height="20" rx="3" fill="#26324f" stroke="#24161c" stroke-width="3"/>
+  <rect x="1516" y="598" width="70" height="20" rx="3" fill="#e7b84f" stroke="#24161c" stroke-width="3"/>
+  <rect x="1520" y="576" width="70" height="20" rx="3" fill="#fff4e4" stroke="#24161c" stroke-width="3"/>
+  <rect x="1516" y="554" width="70" height="20" rx="3" fill="#9e2b3a" stroke="#24161c" stroke-width="3"/>
+  <rect x="1520" y="532" width="70" height="20" rx="3" fill="#26324f" stroke="#24161c" stroke-width="3"/>
+  <rect x="1600" y="620" width="70" height="20" rx="3" fill="#26324f" stroke="#24161c" stroke-width="3"/>
+  <rect x="1596" y="598" width="70" height="20" rx="3" fill="#e7b84f" stroke="#24161c" stroke-width="3"/>
+  <rect x="1600" y="576" width="70" height="20" rx="3" fill="#fff4e4" stroke="#24161c" stroke-width="3"/>
+  <rect x="1596" y="554" width="70" height="20" rx="3" fill="#9e2b3a" stroke="#24161c" stroke-width="3"/>
+  <path d="M1690 632q40-14 80 0q40-14 80 0v-30q-40-14-80 0q-40-14-80 0z" fill="#fbf3e6" class="o"/>
+  <path d="M1770 602v30" class="l" style="stroke-width:3"/>
+  <path d="M1790 616q14-8 28 2t26-4" fill="none" stroke="#26324f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M1800 560l40 48" class="l" style="stroke:#e7b84f;stroke-width:8"/>
+  <rect x="1836" y="600" width="30" height="40" rx="5" fill="#26324f" class="o"/>
+  <path d="M1844 600l-6-30M1856 600l8-28" class="l" style="stroke-width:5"/>
+  <rect x="1520" y="200" width="150" height="210" fill="#e7b84f" class="o"/><rect x="1534" y="214" width="122" height="182" fill="#26324f"/>
+  <path d="M1595 270L1602.9 289.1L1623.5 290.7L1607.8 304.2L1612.6 324.3L1595 313.5L1577.4 324.3L1582.2 304.2L1566.5 290.7L1587.1 289.1Z" fill="#e7b84f"/>
+  <rect x="1700" y="240" width="150" height="210" fill="#e7b84f" class="o"/><rect x="1714" y="254" width="122" height="182" fill="#9e2b3a"/>
+  <path d="M1740 300h70M1740 330h50M1740 360h60" stroke="#fff4e4" stroke-width="6" stroke-linecap="round"/>
+  <path d="M1860 640h30l-4-40h-22z" fill="#fff4e4" class="o"/>
+  <g stroke="#24161c" stroke-width="3"><circle cx="1866" cy="584" r="10" fill="#9e2b3a"/><circle cx="1884" cy="578" r="9" fill="#e7b84f"/></g>
+</svg>

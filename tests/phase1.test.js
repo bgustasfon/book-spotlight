@@ -193,7 +193,8 @@ group('Settings labels (SPEC 3.3)', () => {
   test('the clean demo sheet reads every setting with no flags, and records value cells', async () => {
     const { settings, cells, issues } = await demoSettings();
     assertEqual(issues, []);
-    assertEqual(settings, { ...defaultSettings() });
+    // The demo names a Featured Author (Phase 11); every other setting is the default.
+    assertEqual(settings, { ...defaultSettings(), authorSpotlight: 'Kwame Alexander' });
     assertEqual([cells.bannerTitle, cells.idleResetMin, cells.seasonalTouches, cells.surpriseChance], ['C6', 'F6', 'C18', 'C35']);
   });
   test('a setting can be anywhere on the card layout', () => {
@@ -257,18 +258,20 @@ group('Settings rules (SPEC 4.2)', () => {
       issues,
     );
     assertEqual(order, ['Spotlight', 'Teacher Picks', 'Adventure & Fantasy', 'Sci-Fi', 'Mystery & Thrillers', 'Horror', 'Realistic Fiction',
-      'Graphic Novels', 'Historical Fiction', 'Sports', 'Manga', 'Humor', 'Romance', 'Dystopian', 'Supernatural', 'Non-Fiction']);
+      'Graphic Novels', 'Historical Fiction', 'Sports', 'Manga', 'Humor', 'Romance', 'Dystopian', 'Supernatural', 'Non-Fiction',
+      'Novels in Verse', 'New to SGMS', 'Author Spotlight', 'Monthly Read']);
     assertEqual(issues.map((i) => [i.type, i.cells[0], i.tabNumber]), [['duplicateTab', 'F37', 4]]);
-    assertEqual(new Set(order.slice(1)).size, GENRES.length + 1, 'every genre plus Teacher Picks');
+    assertEqual(new Set(order.slice(1)).size, GENRES.length + 4, 'every genre plus Teacher Picks and the 3 Phase 11 tabs');
   });
-  test('Tab Order: an older sheet with only Tab 1 to 9 and the old genre names still lists all 14 genres, with Teacher Picks after Spotlight', () => {
+  test('Tab Order: an older sheet with only Tab 1 to 9 and the old genre names still lists all 15 genres, with Teacher Picks after Spotlight and the Phase 11 tabs at the end', () => {
     const issues = [];
     const order = resolveTabOrder(
       ['Spotlight', 'Sports', 'True Stories', 'Adventure & Fantasy', 'Sci-Fi', 'Mystery & Thrillers', 'Scary Stories', 'Real Life', 'Graphic Novels'],
       [], issues,
     );
     assertEqual(order, ['Spotlight', 'Teacher Picks', 'Sports', 'Non-Fiction', 'Adventure & Fantasy', 'Sci-Fi', 'Mystery & Thrillers', 'Horror',
-      'Realistic Fiction', 'Graphic Novels', 'Romance', 'Historical Fiction', 'Humor', 'Manga', 'Dystopian', 'Supernatural']);
+      'Realistic Fiction', 'Graphic Novels', 'Romance', 'Historical Fiction', 'Humor', 'Manga', 'Dystopian', 'Supernatural',
+      'Novels in Verse', 'New to SGMS', 'Author Spotlight', 'Monthly Read']);
     assertEqual(issues.length, 0);
   });
   test('Theme Calendar dates read "Mon D", full names, missing spaces and date cells', () => {

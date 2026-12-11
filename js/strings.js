@@ -9,6 +9,10 @@ export function listJoin(items) {
 }
 
 export const STRINGS = {
+  // Phase 11: the heading on the Author Spotlight easel, above the author's name.
+  scene: {
+    meetTheAuthor: 'Meet the Author',
+  },
   credits: {
     button: 'Art by',
     title: 'Art by',

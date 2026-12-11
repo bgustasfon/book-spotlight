@@ -108,7 +108,7 @@ function behindMask(wrap, x) {
   wrap.style.setProperty('-webkit-mask-composite', 'source-in');
 }
 
-function buildLayer(scene, pieces, signEl, touches) {
+function buildLayer(scene, pieces, signEl, touches, nameplate = '') {
   const p = scene.palette;
   const layer = document.createElement('div');
   layer.className = 'scene';
@@ -177,6 +177,25 @@ function buildLayer(scene, pieces, signEl, touches) {
 
   for (const x of pieces.extras.filter((e) => e.front)) layer.append(extra(x));
 
+  // Author Spotlight (Phase 11): "Meet the Author" and the name from Settings, on the easel's board.
+  if (scene.nameplate && nameplate) {
+    const box = document.createElement('div');
+    box.className = 'scene-nameplate';
+    Object.assign(box.style, {
+      left: `${scene.nameplate.x}px`, top: `${scene.nameplate.y}px`,
+      width: `${scene.nameplate.width}px`, height: `${scene.nameplate.height}px`,
+    });
+    const head = document.createElement('span');
+    head.className = 'np-head';
+    head.textContent = STRINGS.scene.meetTheAuthor;
+    const name = document.createElement('span');
+    name.className = 'np-name';
+    name.textContent = nameplate;
+    box.append(head, name);
+    layer.append(box);
+    requestAnimationFrame(() => fitNameplate(name, scene.nameplate));
+  }
+
   // Decorations: in front of the surfaces, behind the books (9.5 layer 5).
   for (const t of touches) {
     const el = img('piece-touch', t.url);
@@ -185,6 +204,16 @@ function buildLayer(scene, pieces, signEl, touches) {
     layer.append(el);
   }
   return layer;
+}
+
+// The author's name shrinks until it fits under the heading, never below 26 px.
+function fitNameplate(el, box) {
+  let size = 52;
+  el.style.fontSize = `${size}px`;
+  while (size > 26 && (el.scrollWidth > box.width - 24 || el.offsetTop + el.offsetHeight > box.height - 12)) {
+    size -= 2;
+    el.style.fontSize = `${size}px`;
+  }
 }
 
 // Fits the Banner Title inside the middle 80% of the sign (9.5).
@@ -204,8 +233,8 @@ export function fitSignText(textEl) {
  * touches: [{ row, x, y, size, url }] genre room decorations (9.3), or none.
  * The crossfade cleans up older layers when it ends.
  */
-export async function showScene(host, sign, scene, touches = []) {
-  const id = `${scene.id}#${studentVersion}#${touches.map((t) => `${t.url}@${t.x}`).join(',')}`;
+export async function showScene(host, sign, scene, touches = [], { nameplate = '' } = {}) {
+  const id = `${scene.id}#${studentVersion}#${touches.map((t) => `${t.url}@${t.x}`).join(',')}#${scene.nameplate ? nameplate : ''}`;
   if (host.lastElementChild?.dataset.layer === id) return;
   const pieces = resolvePieces(scene);
 
@@ -213,7 +242,7 @@ export async function showScene(host, sign, scene, touches = []) {
   sign.style.setProperty('--sign-text', scene.palette.signText);
   sign.classList.toggle('has-art', Boolean(pieces.sign));
 
-  const layer = buildLayer(scene, pieces, sign, touches);
+  const layer = buildLayer(scene, pieces, sign, touches, nameplate);
   layer.dataset.layer = id;
   host.append(layer);
   const clearOlder = () => {

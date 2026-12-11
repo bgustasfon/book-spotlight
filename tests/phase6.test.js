@@ -72,8 +72,8 @@ group('Phase 6: theme resolution (9.2)', () => {
 });
 
 group('Phase 6: scenes registry (9.4)', () => {
-  test('all 28 scene ids, each with a palette', () => {
-    assertEqual(SCENES.length, 28);
+  test('all 32 scene ids, each with a palette', () => {
+    assertEqual(SCENES.length, 32);
     const ids = SCENES.map((s) => s.id);
     for (const id of ['no-theme', 'room-scary-stories', 'season-st-patricks-day', 'season-valentines-day', 'season-presidents-day', 'season-lunar-new-year']) {
       assert(ids.includes(id), id);

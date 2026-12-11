@@ -218,6 +218,24 @@ Section numbers refer to `docs/SPEC.md`.
 
 ---
 
+## Phase 11: Four more tabs
+
+**Goal:** Novels in Verse, New to SGMS, Author Spotlight and Monthly Read, each with its own room, at the end of the tab order (Brad 2026-12-11).
+
+- [x] Novels in Verse is a 15th genre, picked in the Genres column.
+- [x] New to SGMS: the 18 lowest rows; the 6 newest are pinned, 3 spots rotate.
+- [x] Author Spotlight: a Featured Author setting; the name shows on an easel; blank hides the tab.
+- [x] Monthly Read: a Books column with a Yes dropdown.
+- [x] Tab 1 to 20, four drawn rooms, demo data, tests, the master sheet (column J, dropdowns, Tab 17 to 20, the Author Spotlight card, How To), SPEC, ASSETS, README.
+- [x] The manual.
+
+**Done when**
+
+- [x] `tests.html` passes, and the four rooms look right in the demo at 1920 x 1080.
+- [ ] Brad types a Featured Author and marks Monthly Reads in the real sheet.
+
+---
+
 ## Phase 8: Seasonal scenes (after launch)
 
 **Goal:** the 13 seasonal Spotlight pages and the genre room touches.

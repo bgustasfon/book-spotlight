@@ -91,9 +91,22 @@ export function composeSpotlight({ previous, pools, surprise, drop = [], lastSho
   return slots;
 }
 
-/** A genre tab (8.3). */
-export function composeGenre({ previous, books, lastShown, now, rng }) {
-  return fillShelf({ previous, keepable: new Set(books.map((b) => b.key)), fillFrom: books, lastShown, now, rng });
+/**
+ * A genre tab (8.3). pinned: keys that must always be on the shelf (New to SGMS, Phase 11). A pinned
+ * book missing from the shelf takes an empty spot, or else the spot of a book that is not pinned.
+ */
+export function composeGenre({ previous, books, pinned = null, lastShown, now, rng }) {
+  const keepable = new Set(books.map((b) => b.key));
+  if (!pinned?.size) return fillShelf({ previous, keepable, fillFrom: books, lastShown, now, rng });
+  const prev = Array.from({ length: SLOT_COUNT }, (_, i) => (keepable.has(previous?.[i]) ? previous[i] : null));
+  const missing = books.filter((b) => pinned.has(b.key) && !prev.includes(b.key));
+  for (const book of missing) {
+    let slot = prev.indexOf(null);
+    if (slot < 0) slot = prev.findIndex((k) => !pinned.has(k));
+    if (slot < 0) break;
+    prev[slot] = book.key;
+  }
+  return fillShelf({ previous: prev, keepable, fillFrom: books, lastShown, now, rng });
 }
 
 // ---------- Surprise picks (8.4) ----------
@@ -161,9 +174,10 @@ export function planRefresh(shelf, {
   slots, pools, count, surpriseKey = null, lastClosedKey = null, lastShown, now, rng = Math.random,
 }) {
   const onScreen = new Set(slots.filter(Boolean));
+  const pinned = pools.pinned?.get(shelf) ?? new Set(); // New to SGMS: the 6 newest never leave
   const leaving = slots
     .map((key, slot) => ({ key, slot }))
-    .filter((x) => x.key && x.key !== surpriseKey && x.key !== lastClosedKey);
+    .filter((x) => x.key && x.key !== surpriseKey && x.key !== lastClosedKey && !pinned.has(x.key));
   const fresh = (list) => list.filter((b) => !onScreen.has(b.key) && b.key !== surpriseKey);
   let S = fresh(shelf === SPOTLIGHT ? pools.S : (pools.G.get(shelf) ?? []));
   let O = shelf === SPOTLIGHT ? fresh(pools.O) : [];

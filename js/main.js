@@ -148,7 +148,7 @@ const activeSurprise = () => (rot.surprise?.key && state.byKey.has(rot.surprise.
 function composeShelf(shelf, previous, drop = []) {
   const common = { previous, lastShown: rot.lastShown, now: Date.now() };
   if (shelf === SPOTLIGHT) return composeSpotlight({ ...common, pools: state.pools, surprise: activeSurprise(), drop });
-  return composeGenre({ ...common, books: state.pools.G.get(shelf) ?? [] });
+  return composeGenre({ ...common, books: state.pools.G.get(shelf) ?? [], pinned: state.pools.pinned?.get(shelf) });
 }
 
 function slotsFor(shelf) {
@@ -219,7 +219,7 @@ async function renderShelf({ arrive: arrivals = [] } = {}) {
   const shelf = state.current;
   const scene = sceneForTab(shelf);
   const s = settings();
-  showScene(el.scene, el.sign, scene, touchesFor(shelf, scene));
+  showScene(el.scene, el.sign, scene, touchesFor(shelf, scene), { nameplate: s.authorSpotlight });
   renderBar(shelf);
 
   const slots = slotsFor(shelf);
@@ -452,7 +452,7 @@ function updateTheme() {
 
 function redrawScene() {
   const scene = sceneForTab(state.current);
-  showScene(el.scene, el.sign, scene, touchesFor(state.current, scene));
+  showScene(el.scene, el.sign, scene, touchesFor(state.current, scene), { nameplate: settings().authorSpotlight });
   if (scene.id !== NO_THEME.id) preloadScene(scene);
 }
 
@@ -476,7 +476,7 @@ function recompute() {
     getInfo: lookups.get, linkStatus: lookups.linkStatus, store: approvals,
   });
   const books = state.catalog.visible;
-  state.pools = buildPools(books);
+  state.pools = buildPools(books, { authorSpotlight: s.authorSpotlight });
   state.byKey = new Map(books.map((b) => [b.key, b]));
   // Shelves already seen keep their books in place; only removed books leave gaps.
   const { oldKey } = updateSurprise();

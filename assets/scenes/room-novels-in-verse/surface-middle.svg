@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2000 280" aria-hidden="true">
+  <!-- room-novels-in-verse middle surface: a counter with a cream runner. Palette: latte wall #f4e6d4 to #d9b99a, wood #a8714a/#6e4630, teal #3f7f7a, mug coral #e9876a, cream #fff6ea, outline #3b2a22. Standing edge is y = 0. -->
+  <defs><style>.o{stroke:#3b2a22;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.l{fill:none;stroke:#3b2a22;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}</style></defs>
+  <path d="M80 98V262" class="l" style="stroke:#6e4630;stroke-width:14"/><path d="M1920 98V262" class="l" style="stroke:#6e4630;stroke-width:14"/>
+  <rect x="4" y="38" width="1992" height="60" fill="#fff6ea" class="o"/>
+  <rect x="4" y="4" width="1992" height="38" rx="6" fill="#a8714a"/>
+  <rect x="8" y="6" width="1984" height="10" fill="#fff6ea" opacity="0.4"/>
+  <rect x="4" y="4" width="1992" height="38" rx="6" fill="none" class="o"/>
+</svg>

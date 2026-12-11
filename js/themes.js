@@ -2,7 +2,7 @@
 // Art pieces are loaded by js/ui/scene.js; this file only says what each scene is made of.
 
 import { SPOTLIGHT } from './shelf.js';
-import { TEACHER_PICKS } from './books.js';
+import { TEACHER_PICKS, NEW_TO_SGMS, AUTHOR_SPOTLIGHT, MONTHLY_READ } from './books.js';
 import { dayOfYear, rangeDays } from './settings.js';
 import { COLUMNS_X, BOOK, SURFACE, ROW_BOTTOMS_Y } from './config.js';
 
@@ -24,6 +24,11 @@ const MOTIF = {
   ruins: 'M3.5 20.5h17M5 20.5V11h4v9.5M9 20.5V7l2.5-1.5 1.5 2.5-1 1.5 1 1.5V20.5M14 20.5v-7l2-1 1 1.5 1.5-.5v7M6.5 13.5v1M6.5 16.5v1',
   apple: 'M12 7.6c-1.5-1.2-3.6-1.6-5.2-.6C4.5 8.4 4.3 12 5.6 15c1.2 2.9 3.4 5.4 5.2 4.8.5-.2.8-.3 1.2-.3s.7.1 1.2.3c1.8.6 4-1.9 5.2-4.8 1.3-3 1.1-6.6-1.2-8.1-1.6-1-3.7-.6-5.2.6zM12 7.6c0-1.6.5-3 1.6-4.1M13.2 5.2c1.1-1.4 2.9-1.8 4.4-1.3-.6 1.5-2.4 2.3-4.4 1.3',
   moon: 'M14.5 4a8 8 0 1 0 5.5 13 6.5 6.5 0 0 1-5.5-13zM6 3.5v4M4 5.5h4M18 9v2.5M16.75 10.25h2.5',
+  // Phase 11 tabs.
+  quill: 'M19.5 3.5C13 4.5 8.5 9 7 16.5l-2.5 4M19.5 3.5c-1 5.5-4.5 9.5-10 11.5M19.5 3.5l-6 2.5M16.5 9l-5 1.5',
+  paw: 'M12 12.5c-3 0-5.5 2.6-5.5 5S9 20.5 12 20.5s5.5-.8 5.5-3-2.5-5-5.5-5zM4.3 10a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0M8 5.8a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0M12.4 5.8a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0M16.1 10a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0',
+  pen: 'M12 3l5 6-3 8.5h-4L7 9zM12 3v7.5M11 11.5a1 1 0 1 0 2 0 1 1 0 1 0-2 0M10 17.5v3h4v-3',
+  calendar: 'M4 6h16v14.5H4zM4 10.5h16M8 3.5v4.5M16 3.5v4.5M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2',
 };
 
 // Five rounded petals around the centre, for the Manga bookmark.
@@ -156,6 +161,38 @@ export const SCENES = [
     extras: [
       { name: 'candles', x: 1530, y: 170, width: 340, height: 200, motion: 'bob' },
       { name: 'spirits', x: 70, y: 260, width: 360, height: 500, motion: 'drift-across' },
+    ] },
+  // Phase 11 rooms (Brad 2026-12-11): a cafe with a writer's nook, the Wildcats welcome hall,
+  // a book signing and a featured display.
+  { id: 'room-novels-in-verse', kind: 'room', tab: 'Novels in Verse', name: 'Novels in Verse', motif: 'quill',
+    palette: { wallTop: '#f4e6d4', wallBottom: '#d9b99a', plank: '#a8714a', plankEdge: '#6e4630', sign: '#5a3a2a', signText: '#fff6ea', spot: '#f2c46d', accent: '#3f7f7a' },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [
+      { name: 'glow', x: 60, y: 100, width: 390, height: 140, motion: 'glow' },
+      { name: 'steam', x: 253, y: 462, width: 70, height: 120, motion: 'flicker' },
+    ] },
+  { id: 'room-new-to-sgms', kind: 'room', tab: NEW_TO_SGMS, name: 'New to SGMS', motif: 'paw',
+    palette: { wallTop: '#e9e1f4', wallBottom: '#b9a6d6', plank: '#5b2a9d', plankEdge: '#17121c', sign: '#17121c', signText: '#fbf8ff', spot: '#c9b3ee', accent: '#6c3fb4' },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [
+      { name: 'pennants', x: 1490, y: 250, width: 400, height: 62, motion: 'sway' },
+      { name: 'sparkles', x: 1560, y: 600, width: 230, height: 170, motion: 'twinkle' },
+    ] },
+  // nameplate: the easel's board, where the kiosk writes "Meet the Author" and the Author Spotlight name.
+  { id: 'room-author-spotlight', kind: 'room', tab: AUTHOR_SPOTLIGHT, name: 'Author Spotlight', motif: 'pen',
+    palette: { wallTop: '#f3e4d8', wallBottom: '#caa694', plank: '#8a5a3a', plankEdge: '#5a3a24', sign: '#26324f', signText: '#fff4e4', spot: '#e7b84f', accent: '#9e2b3a' },
+    drawn: true, surfaces: 'rows', stand: S0,
+    nameplate: { x: 108, y: 328, width: 284, height: 244 },
+    extras: [
+      { name: 'beam', x: 60, y: 80, width: 380, height: 520, motion: 'glow' },
+      { name: 'flashes', x: 1520, y: 60, width: 360, height: 130, motion: 'twinkle' },
+    ] },
+  { id: 'room-monthly-read', kind: 'room', tab: MONTHLY_READ, name: 'Monthly Read', motif: 'calendar',
+    palette: { wallTop: '#e2f0ee', wallBottom: '#9ccac4', plank: '#b98a5e', plankEdge: '#7c5636', sign: '#14504c', signText: '#fffaf0', spot: '#f0b63c', accent: '#1f6f6a' },
+    drawn: true, surfaces: 'rows', stand: S0,
+    extras: [
+      { name: 'page', x: 80, y: 262, width: 340, height: 96, motion: 'sway' },
+      { name: 'sparkles', x: 1565, y: 215, width: 250, height: 170, motion: 'twinkle' },
     ] },
   ...[
     ['Back to School', ['Red apple', 'Ruler', 'Welcome Back! sticky note'], ['#f3ead2', '#c9b98e', '#8a5a35', '#5e3b21', '#2f4a3a', '#f6f1df', '#f2d98a']],

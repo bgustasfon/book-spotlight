@@ -3,7 +3,8 @@
 
 import { cellRef } from './csv.js';
 
-// The librarian's 14 genres (Phase 9), in her dropdown order, which is also the default tab order.
+// The librarian's 15 genres (Phase 9, Novels in Verse added in Phase 11), in her dropdown order,
+// which is also the default tab order.
 export const GENRES = [
   'Adventure & Fantasy',
   'Sci-Fi',
@@ -19,6 +20,7 @@ export const GENRES = [
   'Dystopian',
   'Supernatural',
   'Non-Fiction',
+  'Novels in Verse',
 ];
 
 // Teacher Picks (Phase 10): not a genre. A book is on it when the Teacher Pick column has a name.
@@ -26,6 +28,27 @@ export const GENRES = [
 export const TEACHER_PICKS = 'Teacher Picks';
 const TEACHER_PICKS_NAMES = ['teacher picks', 'teacher pick', 'teacher recommendations', 'teacher recommendation'];
 export const isTeacherPicksName = (text) => TEACHER_PICKS_NAMES.includes(String(text ?? '').trim().toLowerCase());
+
+// Phase 11: three more tabs that are not genres (Brad 2026-12-11).
+//   New to SGMS: the 18 newest books (lowest rows on the Books tab are newest); the 6 newest always show.
+//   Author Spotlight: every book by the author typed in Settings; no name, no tab.
+//   Monthly Read: books marked in the Monthly Read column.
+export const NEW_TO_SGMS = 'New to SGMS';
+export const AUTHOR_SPOTLIGHT = 'Author Spotlight';
+export const MONTHLY_READ = 'Monthly Read';
+/** Tabs that are not genres, in their default order after the genres (Teacher Picks sits after Spotlight). */
+export const SPECIAL_TABS = [TEACHER_PICKS, NEW_TO_SGMS, AUTHOR_SPOTLIGHT, MONTHLY_READ];
+const SPECIAL_NAMES = new Map([
+  ...TEACHER_PICKS_NAMES.map((n) => [n, TEACHER_PICKS]),
+  ['new to sgms', NEW_TO_SGMS], ['new books', NEW_TO_SGMS], ['new arrivals', NEW_TO_SGMS],
+  ['author spotlight', AUTHOR_SPOTLIGHT],
+  ['monthly read', MONTHLY_READ], ['monthly reads', MONTHLY_READ], ['monthly special', MONTHLY_READ],
+]);
+/** A Tab row's text -> one of SPECIAL_TABS, or null. */
+export const specialTabFromName = (text) => SPECIAL_NAMES.get(String(text ?? '').trim().toLowerCase()) ?? null;
+
+/** Monthly Read column: Yes (or a tick, X or TRUE) puts the book on the Monthly Read tab. */
+export const isMarked = (text) => ['yes', 'y', 'true', 'x', '\u2713', '\u2714'].includes(String(text ?? '').trim().toLowerCase());
 
 // The first eight genres had three different names. Sheets that still use them keep working,
 // with no flag: the old name simply means the new genre.
@@ -48,6 +71,7 @@ const HEADER_KEYS = {
   'star rating': 'rating',
   'teacher pick': 'teacherPick',
   'why i recommend it': 'teacherNote',
+  'monthly read': 'monthlyRead',
 };
 export const BOOK_FIELDS = Object.values(HEADER_KEYS);
 
@@ -180,6 +204,7 @@ export function parseBooks(rows) {
       // Typed by a teacher, so shown as written with no approval step. A note with no name is ignored.
       teacherPick: raw.teacherPick,
       teacherNote: raw.teacherPick ? raw.teacherNote : '',
+      monthlyRead: isMarked(raw.monthlyRead),
       key: bookKey(raw.title, raw.author),
       state: 'ok',
       raw,

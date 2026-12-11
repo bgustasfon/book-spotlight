@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 220" aria-hidden="true">
+  <!-- Monthly Read sign: a teal sign with a little calendar page at each end. Palette: mint wall #e2f0ee to #9ccac4, teal #1f6f6a/#14504c, gold #f0b63c, coral #e8735a, cream #fffaf0, outline #1f2a2c. Blank: the kiosk writes the title in #fffaf0. The middle 80% is flat #14504c. -->
+  <path d="M200 0V26M1400 0V26" stroke="#1f2a2c" stroke-width="8" stroke-linecap="round"/>
+  <g fill="#f0b63c" stroke="#1f2a2c" stroke-width="6"><circle cx="200" cy="28" r="10"/><circle cx="1400" cy="28" r="10"/></g>
+  <path d="M66 46H1534Q1572 46 1572 84V170Q1572 206 1534 206H66Q28 206 28 170V84Q28 46 66 46Z" fill="#1f2a2c" opacity="0.22" transform="translate(6 8)"/>
+  <path d="M66 38H1534Q1572 38 1572 76V166Q1572 204 1534 204H66Q28 204 28 166V76Q28 38 66 38Z" fill="#14504c" stroke="#1f2a2c" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M74 58H1526Q1552 58 1552 84V158Q1552 184 1526 184H74Q48 184 48 158V84Q48 58 74 58Z" fill="none" stroke="#f0b63c" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
+  <g stroke="#1f2a2c" stroke-width="5"><rect x="80" y="92" width="62" height="64" rx="8" fill="#fffaf0"/><rect x="80" y="92" width="62" height="20" rx="8" fill="#e8735a"/><rect x="1458" y="92" width="62" height="64" rx="8" fill="#fffaf0"/><rect x="1458" y="92" width="62" height="20" rx="8" fill="#e8735a"/></g><path d="M111 124L114.2 131.6L122.4 132.3L116.1 137.7L118.1 145.7L111 141.4L103.9 145.7L105.9 137.7L99.6 132.3L107.8 131.6Z" fill="#f0b63c"/><path d="M1489 124L1492.2 131.6L1500.4 132.3L1494.1 137.7L1496.1 145.7L1489 141.4L1481.9 145.7L1483.9 137.7L1477.6 132.3L1485.8 131.6Z" fill="#f0b63c"/>
+</svg>

@@ -2,7 +2,9 @@
 // Pure functions: rows in, settings, cell references, themes and issues out.
 
 import { cellRef } from './csv.js';
-import { GENRES, genreFromName, TEACHER_PICKS, isTeacherPicksName } from './books.js';
+import {
+  GENRES, genreFromName, TEACHER_PICKS, SPECIAL_TABS, specialTabFromName,
+} from './books.js';
 
 export const THEMES = [
   { name: 'Back to School', type: 'Season' },
@@ -21,7 +23,9 @@ export const THEMES = [
 ];
 const THEME_NAMES = THEMES.map((t) => t.name);
 
-const DEFAULT_TABS = ['Spotlight', TEACHER_PICKS, ...GENRES];
+// Teacher Picks sits after Spotlight; the Phase 11 tabs go at the end, after the genres.
+const LATER_TABS = SPECIAL_TABS.filter((t) => t !== TEACHER_PICKS);
+const DEFAULT_TABS = ['Spotlight', TEACHER_PICKS, ...GENRES, ...LATER_TABS];
 
 // Lookup Sources card (Phase 9.7): the sources the kiosk searches for covers, summaries and stars,
 // tried top to bottom. Names match the adapters in lookup.js and the sheet's dropdown.
@@ -40,7 +44,7 @@ export function resolveSources(values) {
   }
   return out;
 }
-// Tab 1 (Spotlight) plus one Tab row per genre and Teacher Picks: Tab 1 to 16 since Phase 10.
+// Tab 1 (Spotlight) plus one Tab row per genre and special tab: Tab 1 to 20 since Phase 11.
 const TAB_NUMBERS = DEFAULT_TABS.map((_, i) => i + 1);
 
 // label (normalised) -> definition. Order matches SPEC 3.3.
@@ -73,6 +77,9 @@ const DEFS = [
   ...SOURCE_NUMBERS.map((n) => [`source ${n}`, `source${n}`, { type: 'source' }]),
   // Browser keys are public by design; the librarian limits it to the kiosk's address in Google Cloud.
   ['google books key', 'googleBooksKey', { type: 'key', def: '' }],
+  // Phase 11: the author whose books fill the Author Spotlight tab. Blank: no Author Spotlight tab.
+  // Not labelled "Author Spotlight", which is also a Tab row value and would be found first.
+  ['featured author', 'authorSpotlight', { type: 'text', def: '', max: 60, allowBlank: true }],
 ].map(([label, key, def]) => ({ label, key, ...def }));
 
 const BY_LABEL = new Map(DEFS.map((d) => [d.label, d]));
@@ -208,7 +215,7 @@ function readValue(def, raw, cell, issues) {
   }
 }
 
-// Tab 1 is always Spotlight; every genre and Teacher Picks appear exactly once in Tabs 2 to 16
+// Tab 1 is always Spotlight; every genre and special tab appears at most once in Tabs 2 to 20
 // (SPEC 4.2). Blank or unknown slots take the next unused tab in default order. Older sheets with
 // only Tab 1 to 9 or 1 to 15 still list every genre, and Teacher Picks goes right after Spotlight.
 export function resolveTabOrder(tabValues, tabCells, issues) {
@@ -216,7 +223,7 @@ export function resolveTabOrder(tabValues, tabCells, issues) {
   const used = new Set();
   const slots = [];
   for (let i = 1; i < DEFAULT_TABS.length; i += 1) {
-    const genre = isTeacherPicksName(tabValues[i]) ? TEACHER_PICKS : genreFromName(tabValues[i]);
+    const genre = specialTabFromName(tabValues[i]) ?? genreFromName(tabValues[i]);
     if (genre && used.has(genre)) {
       issues.push({ type: 'duplicateTab', tab: 'Settings', cells: [tabCells[i]].filter(Boolean), tabNumber: i + 1, genre });
       slots.push(null);
@@ -227,13 +234,16 @@ export function resolveTabOrder(tabValues, tabCells, issues) {
       slots.push(null);
     }
   }
-  // Blank slots take genres only. Teacher Picks, when no row names it, goes right after Spotlight.
+  // Blank slots take genres only. Teacher Picks, when no row names it, goes right after Spotlight;
+  // the Phase 11 tabs, when no row names them, go at the end.
   const unused = GENRES.filter((g) => !used.has(g));
   for (const s of slots) {
     const tab = s ?? unused.shift();
     if (tab) order.push(tab);
   }
+  order.push(...unused);
   if (!used.has(TEACHER_PICKS)) order.splice(1, 0, TEACHER_PICKS);
+  for (const t of LATER_TABS) if (!used.has(t)) order.push(t);
   return order;
 }
 

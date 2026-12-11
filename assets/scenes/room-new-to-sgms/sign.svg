@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 220" aria-hidden="true">
+  <!-- New to SGMS sign: a black Wildcats sign with a purple paw print at each end. Palette: lilac wall #e9e1f4 to #b9a6d6, Wildcat purple #5b2a9d/#3b1a6b, black #17121c, white #fbf8ff, gold #f2c94c, outline #1a1022. Blank: the kiosk writes the title in #fbf8ff. The middle 80% is flat #17121c. -->
+  <path d="M200 0V26M1400 0V26" stroke="#1a1022" stroke-width="8" stroke-linecap="round"/>
+  <g fill="#5b2a9d" stroke="#1a1022" stroke-width="6"><circle cx="200" cy="28" r="10"/><circle cx="1400" cy="28" r="10"/></g>
+  <path d="M66 46H1534Q1572 46 1572 84V170Q1572 206 1534 206H66Q28 206 28 170V84Q28 46 66 46Z" fill="#1a1022" opacity="0.22" transform="translate(6 8)"/>
+  <path d="M66 38H1534Q1572 38 1572 76V166Q1572 204 1534 204H66Q28 204 28 166V76Q28 38 66 38Z" fill="#17121c" stroke="#1a1022" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M74 58H1526Q1552 58 1552 84V158Q1552 184 1526 184H74Q48 184 48 158V84Q48 58 74 58Z" fill="none" stroke="#5b2a9d" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
+  <g fill="#5b2a9d" stroke="#fbf8ff" stroke-width="3"><g transform="translate(110 124) scale(1.5)"><ellipse cx="0" cy="8" rx="11" ry="9"/><circle cx="-11" cy="-6" r="4.5"/><circle cx="-4" cy="-12" r="4.5"/><circle cx="4" cy="-12" r="4.5"/><circle cx="11" cy="-6" r="4.5"/></g><g transform="translate(1490 124) scale(1.5)"><ellipse cx="0" cy="8" rx="11" ry="9"/><circle cx="-11" cy="-6" r="4.5"/><circle cx="-4" cy="-12" r="4.5"/><circle cx="4" cy="-12" r="4.5"/><circle cx="11" cy="-6" r="4.5"/></g></g>
+</svg>
